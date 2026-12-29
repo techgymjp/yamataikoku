@@ -111,7 +111,7 @@ function tap(p) {
 function setPlan(site, to = SITES[site]) {
   const a = { x: S.x, y: S.y }, sea = findPath(a, to, 'sea'), land = findPath(a, to, 'land');
   plan = { site, to, sea: sea && land && sea.sea < .05 ? null : sea, land }; plan.path = plan.sea || plan.land; tab = 'Trip'; ui();
-  if (plan.path) { const w = Math.max(Math.abs(to.x - S.x) * PX / Math.max(.5, vw / vh), Math.abs(to.y - S.y) * PX); if ([to, S].some(p => { const q = toS(p); return !q.ok || q.x < 40 || q.y < 90 || q.x > vw - 40 || q.y > vh - 60; })) { view.yaw = 0; look({ x: (to.x + S.x) / 2, y: (to.y + S.y) / 2 }, clamp(w * 1.9 + 40, 60, 1000)); } }
+  if (plan.path) { const w = Math.max(Math.abs(to.x - S.x) * PX / Math.max(.5, vw / vh), Math.abs(to.y - S.y) * PX); if ([to, S].some(p => { const q = toS(p); return !q.ok || q.x < 40 || q.y < 90 || q.x > vw - 40 || q.y > vh - 60; })) { const k = clamp(vh / Math.max(80, vh - 130), 1, 1.7), d = clamp((w * 1.9 + 40) * k, 60, 1000); view.yaw = 0; look({ x: (to.x + S.x) / 2, y: (to.y + S.y) / 2 + d * .1 / PX * Math.min(1, 100 / vh * 2) }, d); } }
 }
 
 // ---- 時の流れ。一日 = 一分
