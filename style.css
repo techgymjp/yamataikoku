@@ -47,7 +47,8 @@ button.main small{color:#ffe6dc}
 dialog #toast{position:sticky;top:auto;bottom:10px;left:auto;transform:none;margin:0 auto 10px}
 #toast.on{opacity:1}
 #title{position:absolute;inset:0;display:flex;pointer-events:none;padding:max(22px,env(safe-area-inset-top)) clamp(18px,6vw,90px) clamp(22px,5vh,56px)}
-#title h1{font:400 48px/1.12 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;color:#fff7e0;background:var(--shu)}
+#title h1{word-break:keep-all;overflow-wrap:anywhere;font:400 48px/1.12 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;color:#fff7e0;background:var(--shu)}
+:lang(ru) #title h1,:lang(vi) #title h1{font-family:'Shippori Mincho',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.02em}
 #title.tate{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start}
 #title.tate h1{writing-mode:vertical-rl;font-size:clamp(44px,min(10.4vh,14vw),100px);padding:.32em .18em;white-space:nowrap}
 #title.yoko{flex-direction:column;justify-content:space-between;align-items:flex-start}
