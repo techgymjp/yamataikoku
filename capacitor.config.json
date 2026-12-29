@@ -1,0 +1,8 @@
+{
+  "appId": "jp.techgym.yamataikoku",
+  "appName": "邪馬台国への道",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f2c34"
+  }
+}

@@ -1,0 +1,25 @@
+// アイコン・起動画面・ストア用の絵を作る: node scripts/icons.js (playwright が要る)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), RES = R + '/android/app/src/main/res/';
+const b64 = f => `data:image/${f.endsWith('webp') ? 'webp' : 'jpeg'};base64,` + fs.readFileSync(R + '/assets/' + f).toString('base64');
+const hill = (y, a, k, c) => `<path fill="${c}" d="M0 ${y}${Array.from({ length: 41 }, (_, i) => `L${i * 25.6} ${(y - a * (Math.sin(i * k) * .5 + Math.sin(i * k * 2.3 + 1) * .3 + .4)).toFixed(1)}`).join('')}V1024H0z"/>`;
+const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123b4a"/><stop offset=".42" stop-color="#d98a4e"/><stop offset=".62" stop-color="#ffd98a"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b36a"/><stop offset=".3" stop-color="#2b7386"/><stop offset="1" stop-color="#0f3a4a"/></linearGradient>
+<linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#a82c1c"/><stop offset=".22" stop-color="#e2503a"/><stop offset=".48" stop-color="#b22f1f"/><stop offset=".75" stop-color="#e5563f"/><stop offset="1" stop-color="#bb3423"/></linearGradient><linearGradient id="p" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#b08d52"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffdf94" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#s)"/><circle cx="610" cy="560" r="330" fill="url(#g)"/><circle cx="610" cy="560" r="128" fill="#fff1c2"/>${hill(640, 90, .42, '#8a6f6a')}${hill(668, 70, .31, '#4f5f60')}<rect y="676" width="1024" height="348" fill="url(#w)"/>
+<path d="M0 760Q120 742 240 760T480 760T720 760T1024 756" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none"/><path d="M0 838Q140 818 280 838T560 838T840 838T1024 834" stroke="#fff" stroke-opacity=".16" stroke-width="9" fill="none"/>
+<path d="M170 850C240 760 360 738 512 736S790 764 860 850C760 890 270 890 170 850z" fill="#3f5c2c"/><path d="M214 834C280 766 380 750 512 748S740 770 812 834C700 800 330 800 214 834z" fill="#6f8a3e"/>
+<path d="M372 250h30v560h-30z" fill="url(#p)"/><circle cx="387" cy="236" r="27" fill="#f0c558"/><path d="M402 282C480 236 560 246 630 284S750 318 806 284C782 350 782 420 806 498C744 530 690 528 620 494S480 458 402 502z" fill="url(#f)"/><path d="M402 282C480 236 560 246 630 284S750 318 806 284" stroke="#ff9a80" stroke-width="7" fill="none" opacity=".7"/></svg>`;
+(async () => {
+  const b = await chromium.launch(), shot = async (w, h, html, f, tr) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.setContent(`<style>*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;overflow:hidden;position:relative}</style>${html}`); await p.evaluate(() => document.fonts.ready); fs.mkdirSync(path.dirname(f), { recursive: true }); await p.screenshot({ path: f, omitBackground: !!tr }); await p.close(); };
+  const full = '<div style="position:absolute;inset:0">' + art + '</div>', D = { ldpi: .75, mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+  if (process.argv[2] === 'art') { await shot(512, 512, full, process.argv[3]); return b.close(); }
+  await shot(512, 512, full, R + '/docs/store/icon-512.png'); fs.mkdirSync(R + '/resources', { recursive: true }); await shot(1024, 1024, full, R + '/resources/icon.png');
+  for (const [d, k] of Object.entries(D)) {
+    const m = `${RES}mipmap-${d}/`, i = 48 * k, a = 108 * k; await shot(i, i, `<div style="position:absolute;inset:0;border-radius:18%;overflow:hidden">${art}</div>`, m + 'ic_launcher.png', 1); await shot(i, i, `<div style="position:absolute;inset:0;border-radius:50%;overflow:hidden">${art}</div>`, m + 'ic_launcher_round.png', 1);
+    await shot(a, a, `<div style="position:absolute;inset:0;background:#123b4a"><div style="position:absolute;inset:4%">${art}</div></div>`.replace('inset:4%', 'inset:0'), m + 'ic_launcher_background.png'); await shot(a, a, '', m + 'ic_launcher_foreground.png', 1);
+  }
+  const S = { ldpi: [240, 320], mdpi: [320, 480], hdpi: [480, 800], xhdpi: [720, 1280], xxhdpi: [960, 1600], xxxhdpi: [1280, 1920] }, sp = (w, h) => `<div style="position:absolute;inset:0;background:#0f2c34;display:grid;place-items:center"><div style="width:${Math.min(w, h) * .42}px;height:${Math.min(w, h) * .42}px;border-radius:22%;overflow:hidden">${art}</div></div>`;
+  for (const [d, [w, h]] of Object.entries(S)) for (const n of ['', '-night']) { await shot(w, h, sp(w, h), `${RES}drawable-port${n}-${d}/splash.png`); await shot(h, w, sp(h, w), `${RES}drawable-land${n}-${d}/splash.png`); }
+  for (const n of ['', '-night']) await shot(320, 480, sp(320, 480), `${RES}drawable${n}/splash.png`);
+  await b.close();
+})();

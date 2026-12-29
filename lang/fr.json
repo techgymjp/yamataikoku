@@ -257,7 +257,13 @@
   "d5": "Choisir sur la carte",
   "zukT": "Atlas des drapeaux",
   "zukN": "Lieux marqués : {n}/{m}",
-  "zukC": "Drapeaux : {n}"
+  "zukC": "Drapeaux : {n}",
+  "toTitle": "Retour à l'accueil",
+  "redo": "Voir une pub et combattre à nouveau",
+  "redoS": "La cargaison n'est pas perdue. Reste {n}",
+  "redoN": "Revanches : {n}",
+  "adset": "Réglages des publicités",
+  "privacy": "Politique de confidentialité"
  },
  "dir": [
   "nord",

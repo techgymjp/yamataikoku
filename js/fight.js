@@ -3,23 +3,25 @@ const $ = i => document.getElementById(i), clamp = (v, a, b) => Math.max(a, Math
 const IM = {}, img = k => IM[k] || (IM[k] = Object.assign(new Image(), { src: `assets/scene/${k}.webp` }));
 export const KEYS = ['p_idle', 'p_w1', 'p_w2', 'p_hit', 'p_def', 'p_hurt', 'b_w1', 'b_w2', 'b_up', 'b_hit', 'b_hurt', 'archer'];
 const U = 62, REACH = 2.15, CUT = 1.35;                                       // 一メートルの大きさ、矛の届く間合い、刀の届く間合い
-let F = null; export const on = () => !!F;
+let F = null, sd = 1; const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // 賊の動きは種から決める(戦い直しで同じ賊が来る)
+ export const on = () => !!F;
 export const state = () => F;
 const PLAN = boat => boat ? [['b'], ['b', 'a'], ['b', 'b'], ['b', 'a', 'b']] : [['b'], ['b', 'b'], ['a', 'b'], ['b', 'b', 'a']];   // 寄せ手の組。最後に頭目
 
-export function start(o) { // o: {boat, weak, bg, t, snd, end(勝ったか, 残りの力, 受けた傷)}
-  KEYS.forEach(img); const bg = img(o.bg), hp = o.weak ? 4 : 5;
+export function start(o) { // o: {seed, resume(再開の前に通す所), boat, weak, bg, t, snd, end(勝ったか, 残りの力, 受けた傷)}
+  sd = o.seed | 0; KEYS.forEach(img); const bg = img(o.bg), hp = o.weak ? 4 : 5;
   F = { ...o, bg, t: 0, x: 2.2, hp, max: hp, st: 'idle', s: 0, face: 0, foes: [], arrows: [], fx: [], wave: -1, plan: PLAN(o.boat), vol: 0, volMax: o.weak ? 12 : 8, shield: 1, dir: 0, guard: false, shake: 0, stop: 0, hurt: 0, over: 0, walk: 0, paused: false, tip: 9, t_: o.t('fGood'), calm: matchMedia('(prefers-reduced-motion:reduce)').matches };
   const e = $('fight'), L = o.t; e.hidden = false; e.innerHTML = `<canvas id="fcv"></canvas><div class="fhud"><div class="fbar"><span>${L('vigor')}</span><i><u id="fhp"></u></i></div><div class="fbar foes"><span>${L('fFoe')}</span><i><u id="ffo"></u></i></div><button id="fps" aria-label="${L('pause')}">Ⅱ</button></div><p id="ftip">${L('fTip')}</p><div class="fkeys"><div><button id="fl" aria-label="←">◀</button><button id="fr" aria-label="→">▶</button></div><div><button id="fv">${L('fVol')}<u></u></button><button id="fg">${L('fGrd')}</button><button id="fa">${L('fAtk')}</button></div></div>`;
   const hold = (id, dn, up) => { const b = $(id), end = ev => { ev.preventDefault(); b.classList.remove('on'); up?.(); }; b.addEventListener('pointerdown', ev => { ev.preventDefault(); try { b.setPointerCapture(ev.pointerId); } catch {} b.classList.add('on'); dn(); }); for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(k, end); };
   hold('fl', () => F.dir = -1, () => { if (F?.dir === -1) F.dir = 0; }); hold('fr', () => F.dir = 1, () => { if (F?.dir === 1) F.dir = 0; });
-  hold('fa', thrust); hold('fg', () => guard(true), () => guard(false)); hold('fv', volley); $('fps').onclick = pause; e.oncontextmenu = ev => ev.preventDefault(); next(); size();
+  hold('fa', thrust); hold('fg', () => guard(true), () => guard(false)); hold('fv', volley); $('fps').onclick = ask; e.oncontextmenu = ev => ev.preventDefault(); next(); size();
 }
+export function ask() { if (F?.paused && F.resume) F.resume(() => pause(false)); else pause(); }
 export function pause(v) { if (!F) return; F.paused = typeof v === 'boolean' ? v : !F.paused; F.dir = 0; guard(false); $('fps').textContent = F.paused ? '▶' : 'Ⅱ'; $('fight').classList.toggle('stop', F.paused); }
 export function stop() { F = null; const e = $('fight'); e.hidden = true; e.innerHTML = ''; }
 const total = () => F.plan.flat().length + 3, left = () => F.plan.slice(F.wave + 1).flat().length + (F.boss ? 0 : 3) + F.foes.reduce((s, f) => s + (f.boss ? f.hp / 2 : f.hp > 0 ? 1 : 0), 0);
 function next() {
-  F.wave++; const g = F.plan[F.wave]; let k = 0; if (g) for (const q of g) F.foes.push({ k: q, x: 9.6 + k++ * 1.1, hp: q === 'a' ? 1 : 2, st: 'come', s: 0, w: Math.random(), wait: .5 + Math.random() * .7 });
+  F.wave++; const g = F.plan[F.wave]; let k = 0; if (g) for (const q of g) F.foes.push({ k: q, x: 9.6 + k++ * 1.1, hp: q === 'a' ? 1 : 2, st: 'come', s: 0, w: rnd(), wait: .5 + rnd() * .7 });
   else if (!F.boss) { F.boss = true; F.foes.push({ k: 'b', boss: 1, x: 10, hp: 6, st: 'come', s: 0, w: 0, wait: .6 }); }
 }
 function thrust() { if (!F || F.paused || F.over || F.st === 'hit' || F.hurt > .25) return; F.st = 'hit'; F.s = 0; F.done = false; F.guard = false; F.snd.play('swing'); }
@@ -37,7 +39,7 @@ function parry(f, heavy) { // 楯で受ける。直前に構えると相手が�
 function spark(x, y, c, n) { for (let i = 0; i < n; i++) F.fx.push({ x, y, vx: (Math.random() - .5) * 6, vy: Math.random() * 4, c, t: .35 + Math.random() * .25 }); }
 export function key(e, down) {
   if (!F) return false; const k = e.key.toLowerCase(), m = { arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r', z: 'a', j: 'a', ' ': 'a', enter: 'a', x: 'g', k: 'g', arrowdown: 'g', s: 'g', c: 'v', l: 'v', arrowup: 'v', p: 'p', escape: 'p' }[k]; if (!m) return false; if (e.target?.id === 'fps' && (k === ' ' || k === 'enter')) return false; e.preventDefault(); if (e.repeat) return true;
-  if (m === 'l' || m === 'r') { const d = m === 'l' ? -1 : 1; if (down) F.dir = d; else if (F.dir === d) F.dir = 0; } else if (m === 'g') guard(down); else if (down) m === 'a' ? thrust() : m === 'v' ? volley() : pause(); return true;
+  if (m === 'l' || m === 'r') { const d = m === 'l' ? -1 : 1; if (down) F.dir = d; else if (F.dir === d) F.dir = 0; } else if (m === 'g') guard(down); else if (down) m === 'a' ? thrust() : m === 'v' ? volley() : ask(); return true;
 }
 export function step(dt) {
   if (!F) return; if (F.paused) return draw(); dt = Math.min(dt, .05); if (F.stop > 0) { F.stop -= dt; return draw(); }
@@ -48,13 +50,13 @@ export function step(dt) {
   const near = F.foes.filter(f => f.hp > 0 && f.k === 'b').sort((a, b) => a.x - b.x); let busy = near.some(f => f.st === 'up' || f.st === 'cut');
   for (const f of F.foes) {
     f.s += dt; if (f.st === 'dead') continue; if (F.over) { f.st = f.st === 'cut' ? 'cut' : 'come'; continue; }
-    if (f.st === 'hurt') { if (f.s > .34) { f.st = 'come'; f.s = 0; f.wait = .25 + Math.random() * .5; } continue; }
+    if (f.st === 'hurt') { if (f.s > .34) { f.st = 'come'; f.s = 0; f.wait = .25 + rnd() * .5; } continue; }
     if (f.st === 'open') { if (f.s > 1.1) { f.st = 'come'; f.s = 0; } continue; }
-    if (f.k === 'a') { const X = 8.9 - (F.foes.indexOf(f) % 2) * .7; if (f.x > X) { f.x -= 2 * dt; f.w += 2 * dt; f.s = 0; } else if (f.s > f.wait + 1.5) { F.arrows.push({ x: f.x - .7, y: 1.42, v: -8.5 }); F.snd.play('bow'); f.s = 0; f.wait = .8 + Math.random() * 1.2; } continue; }
+    if (f.k === 'a') { const X = 8.9 - (F.foes.indexOf(f) % 2) * .7; if (f.x > X) { f.x -= 2 * dt; f.w += 2 * dt; f.s = 0; } else if (f.s > f.wait + 1.5) { F.arrows.push({ x: f.x - .7, y: 1.42, v: -8.5 }); F.snd.play('bow'); f.s = 0; f.wait = .8 + rnd() * 1.2; } continue; }
     const i = near.indexOf(f), d = f.x - F.x, want = CUT - .25 + i * 1.05;
-    if (f.st === 'come') { f.wait -= dt; if (d > want) { const v = (f.boss ? 2.1 : 2.4) * (i ? .8 : 1); f.x -= v * dt; f.w += v * dt; } else if (d < want - .5) { f.x += 1.4 * dt; f.w += dt; } if (!busy && !i && d < CUT + .15 && f.wait <= 0) { f.st = 'up'; f.s = 0; f.heavy = f.boss && Math.random() < .4; busy = true; F.snd.play('warn'); } }
+    if (f.st === 'come') { f.wait -= dt; if (d > want) { const v = (f.boss ? 2.1 : 2.4) * (i ? .8 : 1); f.x -= v * dt; f.w += v * dt; } else if (d < want - .5) { f.x += 1.4 * dt; f.w += dt; } if (!busy && !i && d < CUT + .15 && f.wait <= 0) { f.st = 'up'; f.s = 0; f.heavy = f.boss && rnd() < .4; busy = true; F.snd.play('warn'); } }
     else if (f.st === 'up') { if (f.s > (f.heavy ? .85 : f.boss ? .48 : .6)) { f.st = 'cut'; f.s = 0; f.did = false; F.snd.play('swing'); f.x -= .25; } }
-    else if (f.st === 'cut') { if (!f.did && f.s > .06) { f.did = true; if (f.x - F.x < CUT + .1) F.guard ? parry(f, f.heavy) : wound(f); } if (f.st === 'cut' && f.s > (f.heavy ? .75 : .5)) { f.st = 'come'; f.s = 0; f.wait = f.boss ? .35 + Math.random() * .6 : .6 + Math.random() * 1; } }
+    else if (f.st === 'cut') { if (!f.did && f.s > .06) { f.did = true; if (f.x - F.x < CUT + .1) F.guard ? parry(f, f.heavy) : wound(f); } if (f.st === 'cut' && f.s > (f.heavy ? .75 : .5)) { f.st = 'come'; f.s = 0; f.wait = f.boss ? .35 + rnd() * .6 : .6 + rnd(); } }
   }
   for (const a of F.arrows) { if (a.ally) { a.t += dt; if (a.t > .75) a.end = 1; continue; } a.x += a.v * dt; if (Math.abs(a.x - F.x - .35) < .16 && !a.end) { a.end = 1; F.guard ? parry(null, false) : wound(); } if (a.x < -1) a.end = 1; }
   F.arrows = F.arrows.filter(a => !a.end); for (const p of F.fx) { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= 12 * dt; } F.fx = F.fx.filter(p => p.t > 0); F.foes = F.foes.filter(f => f.st !== 'dead' || f.s < 1.1);

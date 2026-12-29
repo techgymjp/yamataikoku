@@ -257,7 +257,13 @@
   "d5": "Pilih sendiri di peta",
   "zukT": "Atlas bendera",
   "zukN": "Tempat berbendera: {n}/{m}",
-  "zukC": "Bendera: {n}"
+  "zukC": "Bendera: {n}",
+  "toTitle": "Kembali ke judul",
+  "redo": "Tonton iklan dan bertarung lagi",
+  "redoS": "Muatan tidak hilang. Sisa {n}",
+  "redoN": "Tarung ulang: {n}",
+  "adset": "Pengaturan iklan",
+  "privacy": "Kebijakan privasi"
  },
  "dir": [
   "utara",

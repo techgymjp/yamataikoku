@@ -257,7 +257,13 @@
   "d5": "Auf der Karte wählen",
   "zukT": "Fahnenatlas",
   "zukN": "Orte mit Fahne: {n}/{m}",
-  "zukC": "Fahnen: {n}"
+  "zukC": "Fahnen: {n}",
+  "toTitle": "Zum Titelbild",
+  "redo": "Werbung ansehen und erneut kämpfen",
+  "redoS": "Die Fracht bleibt erhalten. Noch {n}",
+  "redoN": "Neue Kämpfe: {n}",
+  "adset": "Werbeeinstellungen",
+  "privacy": "Datenschutzerklärung"
  },
  "dir": [
   "Norden",

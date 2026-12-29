@@ -257,7 +257,13 @@
   "d5": "Chagua mwenyewe kwenye ramani",
   "zukT": "Atlasi ya bendera",
   "zukN": "Mahali penye bendera: {n}/{m}",
-  "zukC": "Bendera: {n}"
+  "zukC": "Bendera: {n}",
+  "toTitle": "Rudi mwanzo",
+  "redo": "Tazama tangazo upigane tena",
+  "redoS": "Mizigo haipotei. Zimebaki {n}",
+  "redoN": "Mapigano ya marudio: {n}",
+  "adset": "Mipangilio ya matangazo",
+  "privacy": "Sera ya faragha"
  },
  "dir": [
   "kaskazini",

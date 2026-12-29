@@ -257,7 +257,13 @@
   "d5": "Choose on the map",
   "zukT": "Flag atlas",
   "zukN": "Places flagged: {n}/{m}",
-  "zukC": "Flags: {n}"
+  "zukC": "Flags: {n}",
+  "toTitle": "Back to title",
+  "redo": "Watch an ad and fight again",
+  "redoS": "Your cargo is not lost. {n} left",
+  "redoN": "Rematches: {n}",
+  "adset": "Ad settings",
+  "privacy": "Privacy policy"
  },
  "dir": [
   "North",

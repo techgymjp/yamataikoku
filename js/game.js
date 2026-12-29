@@ -1,12 +1,14 @@
 import { L, LANGS, code, detect, setLang, t, num } from './i18n.js';
 import * as snd from './audio.js';
 import * as Fight from './fight.js';
+import * as Ads from './ads.js';
 const $ = id => document.getElementById(id), KEY = 'yamataikoku2', KF = 'yamataikoku.flags', URL0 = 'https://techgymjp.github.io/yamataikoku/';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[Math.random() * a.length | 0];
 const LITE = matchMedia('(pointer:coarse)').matches || innerWidth < 820, PC = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const CREW = ['sei', 'yaku', 'sho', 'soku', 'bu', 'i'], CPS = LEGS.map(l => l.to), SEA = 10, LAND = 30, TOTAL = SEA + LAND, LI_WEI = .434;
 let S = null, tab = 'Trip', plan = null, moving = null, paused = false, fast = false, fight = null, pending = null, flags = [], friend = null, V = null, idle = true;
 try { flags = JSON.parse(localStorage.getItem(KF)) || []; } catch {}
+const ad = f => Ads.app ? Ads.inter().then(f) : f(), REDO = 5;   // 場面の切れ目の全画面広告(アプリだけ)。戦い直しは一度の旅で五回まで
 const save = () => { if (S) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 { const m = /[?&]f=(-?[\d.]+),(-?[\d.]+)/.exec(location.search); if (m) { const lon = +m[1], lat = +m[2]; if (lon > T.lon0 && lon < T.lon1 && lat > T.lat0 && lat < T.lat1) friend = { lon, lat, ...xy(lon, lat) }; } }
@@ -17,7 +19,7 @@ const fresh = () => ({ sea: 0, land: 0, food: 30, vigor: 100, silk: 12, trust: 4
 
 // ---- 地図の表示。立体(V)が使えないときは平面の地図で描く
 const cv = $('map'), cx = cv.getContext('2d'), flat = new Image(); let need = true, dpr = 1;
-const view = { x: 1240, y: 1000, d: 620, yaw: 0 };                  // x,y は地図の画素、d は視点までの距離(km)
+const VIEW0 = { x: 1240, y: 1000, d: 620, yaw: 0 }, view = { ...VIEW0 };                  // x,y は地図の画素、d は視点までの距離(km)
 const fog = document.createElement('canvas'); fog.width = MAPW / 4; fog.height = MAPH / 4; const fx = fog.getContext('2d');
 function clearFog(x, y, r = 30) { x /= 4; y /= 4; const g = fx.createRadialGradient(x, y, r * .4, x, y, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); fx.globalCompositeOperation = 'destination-out'; fx.fillStyle = g; fx.fillRect(x - r, y - r, 2 * r, 2 * r); if (V) V.fogT.needsUpdate = true; }
 function resetFog(on = true) { fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, fog.width, fog.height); if (on) { fx.fillStyle = 'rgba(226,226,203,.5)'; fx.fillRect(0, 0, fog.width, fog.height); } if (V) V.fogT.needsUpdate = true; if (S && on) for (const [x, y] of S.track) clearFog(x, y); need = true; }
@@ -69,7 +71,7 @@ function draw() {
 const lead = () => { const p = moving.path.pts, e = p[p.length - 1], l = Math.hypot(e.x - S.x, e.y - S.y) || 1, k = Math.min(l, view.d * .3) / l; return fight ? { x: S.x, y: S.y } : { x: S.x + (e.x - S.x) * k, y: S.y + (e.y - S.y) * k }; };   // 行く手が見えるよう少し先を映す
 let idleT = 0, lastF = 0, acc = 0, saveT = 0, uiT = 0;
 function frame(n) {
-  requestAnimationFrame(frame); let dt = (n - lastF) / 1000; if (LITE && dt < .03) return; lastF = n; dt = Math.min(dt, .25);
+  requestAnimationFrame(frame); if (Ads.app) { if (Ads.isShowing()) { lastF = n; return; } Ads.banner(!!(idle || paused || Fight.state()?.paused || dlg.open && dlg.dataset.k)); } let dt = (n - lastF) / 1000; if (LITE && dt < .03) return; lastF = n; dt = Math.min(dt, .25);
   if (vw < 2) resize(); if (Fight.on()) { if (!paused && !Fight.state().paused) { advance(dt / 60); } if (Fight.on()) { Fight.step(dt); return; } }   // 立ち回りの間は地図を描かず、力を回す
   if (S && !idle && !S.over && !paused && S.run) { advance(dt / 60 * (fast && !dlg.open ? 6 : 1)); if ((saveT += dt) > 5) { saveT = 0; save(); } }
   if (idle) { view.yaw += dt * .012; need = true; }
@@ -171,8 +173,8 @@ function collapse() {
 
 // ---- 対話
 const dlg = $('dlg'); let onEsc = null; dlg.addEventListener('cancel', e => { e.preventDefault(); onEsc?.(); });
-function show({ s = '', h, p = '', o = '', a, low, esc }) {
-  onEsc = esc || null; dlg.className = low ? 'low' : '';
+let redoT = 0; function show({ k = '', s = '', h, p = '', o = '', a, low, esc }) {
+  onEsc = esc || null; clearTimeout(redoT); dlg.dataset.k = k; dlg.className = low ? 'low' : '';
   dlg.innerHTML = `${s}<div class="in"><h2>${h}</h2>${o ? slips(o) : ''}<div>${p}</div><div class="acts">${a.map((x, i) => x[2] || `<button data-i="${i}"${i ? '' : ' class="main"'}>${x[0]}</button>`).join('')}</div></div>`;
   dlg.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { snd.play('tap'); const f = a[b.dataset.i][1]; dlg.close(); f(); });
   if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
@@ -210,9 +212,14 @@ function ambush(boat) {
   a.push([`${t('fRun')}<small>${t('fRunS')}</small>`, () => { if (Math.random() * 110 < S.vigor * .75) endFight(t('fRun'), t('fRunOk'), apply({ vigor: -8 })); else { const x = apply({ vigor: -8 }); show({ low: 1, h: t('fRun'), p: `${t('fRunNg')}<p class="eff">${x}</p>`, a: [[t('fFight'), brawl]] }); } }]);
   show({ low: 1, h: t(boat ? 'pirT' : 'banT'), p: t(boat ? 'pirP' : 'banP'), a });
 }
-function brawl() {
+function brawl() { fight.seed ??= Math.random() * 1e9 | 0; const lose = v => endFight(t('fLoseT'), t('fLoseP'), apply({ ...v, silk: -3, food: -5 }));
   const s = Math.floor(season() + 1e-9) % 4;
-  Fight.start({ boat: fight.boat, weak: sick('bu'), bg: fight.boat ? 'bg_sea' : `bg_forest${s}`, t, snd, end: (won, hp, hurt) => { const v = { vigor: -5 * hurt }; won ? endFight(t('fWinT'), t('fWinP'), apply({ ...v, silk: 2, food: 6, trust: 5 })) : endFight(t('fLoseT'), t('fLoseP'), apply({ ...v, silk: -3, food: -5 })); } });
+  Fight.start({ seed: fight.seed, resume: ad, boat: fight.boat, weak: sick('bu'), bg: fight.boat ? 'bg_sea' : `bg_forest${s}`, t, snd, end: (won, hp, hurt) => { const v = { vigor: -5 * hurt }; won ? endFight(t('fWinT'), t('fWinP'), apply({ ...v, silk: 2, food: 6, trust: 5 })) : Ads.canReward() && (S.redo || 0) < REDO ? rematch(() => lose(v)) : lose(v); } });
+}
+// 負けたとき、広告を最後まで見ると同じ賊ともう一度戦える(アプリだけ)。選ばなければ、しばらくして先へ進む
+function rematch(lose) {
+  const skip = () => { clearTimeout(redoT); if (dlg.open) dlg.close(); lose(); };
+  show({ low: 1, h: t('fLoseT'), p: '<div class="wait"><i></i></div>', a: [[`${t('redo')}<small>${t('redoS', { n: REDO - (S.redo || 0) })}</small>`, async () => { clearTimeout(redoT); if (await Ads.reward()) { S.redo = (S.redo || 0) + 1; brawl(); } else lose(); }], [t('go'), skip]] }); redoT = setTimeout(skip, 12000);
 }
 function endFight(h, p, x) { const d = fight?.look; fight = null; if (V) V.foe = null; snd.loop('war', false); snd.loop('bgm', true); show({ low: 1, h, p: `${p}<p class="eff">${x}</p>`, a: [[t('go'), () => { look(S, d); done(); }]] }); }
 
@@ -278,16 +285,16 @@ function judge() {
 const place = r => r.nd < 7 ? t('resAt', { p: now(r.near) }) : t('resNear', { p: now(r.near), d: d8(r.nb), n: Math.round(r.nd) });
 function report() {
   const r = S.res, f = flags[flags.length - 1], url = `${URL0}?f=${f.lon},${f.lat}`, all = Object.keys(TEXT).length;
-  const txt = t('shareText', { p: place(r), s: Math.round(S.sea), l: Math.round(S.land), a: r.a, b: 6 }) + '\n#techgym', K = [[t('k1'), t('k1r', { n: num(r.km), m: Math.round(r.li) })], [t('k2'), t('k2r', { d: d8(r.br) })], [t('k3'), t('k34r', { n: S.sea.toFixed(1) })], [t('k4'), t('k34r', { n: S.land.toFixed(1) })], [t('k5'), ''], [t('k6'), '']];
-  show({ h: t('resMine'), p: `<div class="sum big"><b>${place(r)}</b><br><span class="small">${f.lat}°N ${f.lon}°E</span></div>${r.stop ? `<p>${t('resStop')}</p>` : ''}
+  const txt = t('shareText', { p: place(r), s: Math.round(S.sea), l: Math.round(S.land), a: r.a, b: 6 }) + (S.redo ? ` ${t('redoN', { n: S.redo })}` : '') + '\n#techgym', K = [[t('k1'), t('k1r', { n: num(r.km), m: Math.round(r.li) })], [t('k2'), t('k2r', { d: d8(r.br) })], [t('k3'), t('k34r', { n: S.sea.toFixed(1) })], [t('k4'), t('k34r', { n: S.land.toFixed(1) })], [t('k5'), ''], [t('k6'), '']];
+  show({ k: 'res', h: t('resMine'), p: `<div class="sum big"><b>${place(r)}</b><br><span class="small">${f.lat}°N ${f.lon}°E</span></div>${r.stop ? `<p>${t('resStop')}</p>` : ''}
     <div class="acts share"><button class="main" id="sh">${t('share')}</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}">${t('shareX')}</a><button id="cp">${t('copy')}</button></div>
     <h3>${t('resFit', { a: r.a, b: 6 })}</h3><ul class="fit">${K.map(([a, b], i) => `<li><i class="k${r.k[i]}">${t(['no', 'near', 'yes'][r.k[i]])}</i><span><b>${a}</b>${b ? `<br><span class="small">${b}</span>` : ''}</span></li>`).join('')}</ul>
     <h3>${t('resTheory')}</h3><p>${r.th ? `<b>${L.theory[r.th][0]}</b><br>${L.theory[r.th][1]}` : t('resNoTheory')}</p>
-    <p class="small" style="margin-top:12px">${t('resDist')} ${num(S.km)}km　${t('resNotes')} ${Object.keys(S.lore).length}/${all}</p>
-    <div class="acts"><button id="zk">${t('zukT')}<small>${t('zukN', zukN())}</small></button></div><h3>${t('after')}</h3>${slips(TEXT.sonogo.o)}<p>${L.text.sonogo[1]}</p><p class="small" style="margin-top:12px">${t('resOpen')}</p>`, a: [[t('viewMap'), done], [t('playAgain'), () => begin(fresh())]] });
+    <p class="small" style="margin-top:12px">${t('resDist')} ${num(S.km)}km　${t('resNotes')} ${Object.keys(S.lore).length}/${all}${S.redo ? `　${t('redoN', { n: S.redo })}` : ''}</p>
+    <div class="acts"><button id="zk">${t('zukT')}<small>${t('zukN', zukN())}</small></button></div><h3>${t('after')}</h3>${slips(TEXT.sonogo.o)}<p>${L.text.sonogo[1]}</p><p class="small" style="margin-top:12px">${t('resOpen')}</p>`, a: [[t('viewMap'), done], [t('playAgain'), () => ad(() => begin(fresh()))], [t('toTitle'), () => ad(toTitle)]] });
   dlg.querySelector('[data-i="0"]').classList.remove('main');
   const copy = async () => { try { await navigator.clipboard.writeText(txt + '\n' + url); toast(t('copied')); $('cp').textContent = t('copied'); } catch { prompt(t('copy'), txt + '\n' + url); } };
-  $('sh').onclick = async () => { if (navigator.share) { try { await navigator.share({ text: txt, url }); } catch (e) { if (e.name !== 'AbortError') copy(); } } else copy(); }; $('cp').onclick = copy; $('zk').onclick = () => { snd.play('tap'); dlg.close(); zukan(); dlg.querySelector('.acts [data-i]').onclick = () => { dlg.close(); report(); }; };
+  $('sh').onclick = async () => { const P = Ads.plug('Share'); if (P) { try { await P.share({ text: txt, url }); } catch {} } else if (navigator.share) { try { await navigator.share({ text: txt, url }); } catch (e) { if (e.name !== 'AbortError') copy(); } } else copy(); }; $('cp').onclick = copy; $('zk').onclick = () => { snd.play('tap'); dlg.close(); zukan(); dlg.querySelector('.acts [data-i]').onclick = () => { dlg.close(); report(); }; };
 }
 
 // ---- 画面
@@ -323,18 +330,22 @@ const VIEW = {
   Notes() { const A = Object.keys(TEXT); return `<h2>${t('notesT')} ${A.filter(k => S.lore[k]).length}/${A.length}</h2>` + ['Route', 'Custom', 'State', 'Envoy'].map(c => { const g = A.filter(k => TEXT[k].c === c), u = g.filter(k => !S.lore[k]).length; return `<h3>${t('c' + c)}</h3>` + g.filter(k => S.lore[k]).map(k => `<details><summary>${L.text[k][0]}</summary><div>${slips(TEXT[k].o)}<p>${L.text[k][1]}</p></div></details>`).join('') + (u ? `<p class="small">${t('notesLeft', { n: u })}</p>` : ''); }).join(''); },
   Crew() { return `<h2>${t('crewT')}</h2><div class="crew">${CREW.map(k => `<div class="${sick(k) ? 'ill' : ''}"><b>${L.crew[k][0]}</b><br>${sick(k) ? t('ill') : L.crew[k][1]}</div>`).join('')}${S.been.kuya ? `<div><b>${t('jisaiT')}</b><br>${t(S.jisai ? 'jisaiP' : 'jisaiGone')}</div>` : ''}</div><h3>${t('goodsT')}</h3><p>${t('goodsP')}</p><div class="acts"><button data-f="zukan">${t('zukT')}<small>${t('zukN', zukN())}</small></button><button data-f="how">${t('howto')}</button><button data-f="quit">${t('quit')}</button></div>`; },
 };
-const F = { dir: whither, zukan: () => zukan(), next: () => setPlan(CPS[S.cp]), nop: () => { plan = null; ui(); }, stop: () => { moving = null; ui(); }, flag: askFlag, report, again: () => begin(fresh()), how: () => howto(), quit: () => show({ h: t('quitQ'), p: t('quitP'), a: [[t('go'), done], [t('quitY'), () => begin(fresh())]], esc: () => dlg.close() }) };
+const F = { dir: whither, zukan: () => zukan(), next: () => setPlan(CPS[S.cp]), nop: () => { plan = null; ui(); }, stop: () => { moving = null; ui(); }, flag: askFlag, report, again: () => ad(() => begin(fresh())), how: () => howto(), quit: () => show({ h: t('quitQ'), p: t('quitP'), a: [[t('go'), done], [t('quitY'), () => ad(() => begin(fresh()))]], esc: () => dlg.close() }) };
 function ui() {
   if (!S || idle) return; hk = sk = ''; hud(); need = true; ambience();
   $('tabs').innerHTML = Object.keys(VIEW).map(k => `<button data-t="${k}" aria-selected="${k === tab}">${t('tab' + k)}</button>`).join('');
   const b = $('body'), same = b.dataset.t === tab, y = b.scrollTop; b.innerHTML = VIEW[tab](); b.dataset.t = tab; b.scrollTop = same && tab !== 'Trip' ? y : 0;
-  $('pause').textContent = t(paused ? 'resume' : 'pause'); $('fast').textContent = t(fast ? 'normal' : 'fast'); $('mute').textContent = t(snd.muted ? 'unmute' : 'mute'); $('lleft').textContent = t('left'); $('here').textContent = t('here'); $('zin').ariaLabel = t('zin'); $('zout').ariaLabel = t('zout'); cv.ariaLabel = t('mapAria'); $('msea').querySelector('span').textContent = t('sea'); $('mland').querySelector('span').textContent = t('land'); $('veil').hidden = !paused; $('veil').textContent = t('paused'); $('pause').hidden = $('fast').hidden = !!S.over;
+  $('pause').textContent = t(paused ? 'resume' : 'pause'); $('fast').textContent = t(fast ? 'normal' : 'fast'); $('mute').textContent = t(snd.muted ? 'unmute' : 'mute'); $('lleft').textContent = t('left'); $('here').textContent = t('here'); $('zin').ariaLabel = t('zin'); $('zout').ariaLabel = t('zout'); cv.ariaLabel = t('mapAria'); $('msea').querySelector('span').textContent = t('sea'); $('mland').querySelector('span').textContent = t('land'); $('veil').hidden = !paused; $('veil').innerHTML = `<div><span>${t('paused')}</span><button class="main" id="vr">${t('resume')}</button><button id="vt">${t('toTitle')}</button></div>`; $('vr').onclick = unpause; $('vt').onclick = () => ad(toTitle); $('pause').hidden = $('fast').hidden = !!S.over;
 }
 $('panel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.t) { snd.play('tap'); tab = d.t; ui(); } else if (d.f) F[d.f](); else if (d.a && !moving) ACT[d.a](); else if (d.go) go(plan[d.go]); });
 $('panel').addEventListener('change', e => { const o = e.target; if (o.name) S.read[o.name] = o.value; else if (o.id === 'ron') S.read.on = o.checked; save(); ui(); $(o.id)?.focus(); });
-$('pause').onclick = () => { paused = !paused; ui(); }; $('fast').onclick = () => { fast = !fast; ui(); }; $('mute').onclick = () => { snd.setMute(!snd.muted); ui(); };
+const unpause = () => ad(() => { if (paused) { paused = false; ui(); } }); $('pause').onclick = () => { if (paused) return unpause(); paused = true; ui(); }; $('fast').onclick = () => { fast = !fast; ui(); }; $('mute').onclick = () => { snd.setMute(!snd.muted); ui(); };
 for (const k of ['keydown', 'keyup']) addEventListener(k, e => Fight.key(e, k === 'keydown'));
-document.addEventListener('visibilitychange', () => { if (document.hidden && Fight.on()) Fight.pause(true); snd.suspend(document.hidden); save(); });
+document.addEventListener('visibilitychange', () => { if (Ads.isShowing()) return; if (document.hidden && Fight.on()) Fight.pause(true); if (Ads.app && document.hidden && S && !idle && !S.over && S.run && !paused) { paused = true; ui(); } snd.suspend(document.hidden); save(); });
+// Android の戻るボタン。旅の間は一時停止、題と結果の画面ではアプリを終える
+Ads.plug('App')?.addListener('backButton', () => {
+  if (Ads.isShowing()) return; if (Fight.on()) return Fight.state().paused || Fight.pause(true); if (dlg.open && dlg.dataset.k !== 'res') return onEsc?.(); if (!S || idle || S.over) return Ads.plug('App').exitApp(); if (!paused) { paused = true; ui(); }
+});
 // 旗の図鑑。旗をいちばん近い土地にまとめ、まだの地は「？」で並べる
 const LANDS = Object.keys(SITES);
 const zuk = () => { const m = {}; flags.forEach((f, i) => { const p = xy(f.lon, f.lat), n = LANDS.slice().sort((a, b) => kmBetween(p, SITES[a]) - kmBetween(p, SITES[b]))[0]; (m[n] = m[n] || []).push({ ...f, i: i + 1, p, km: kmBetween(p, SITES[n]), br: bearing(SITES[n], p) }); }); return m; };
@@ -344,7 +355,7 @@ function zukan() {
   const card = id => { const l = m[id], b = l.reduce((x, f) => f.a > x.a ? f : x), th = L.theory[id]; return `<details class="zk"><summary><span><b>${name(id)}</b><small>${b.km < 7 ? now(id) : t('resNear', { p: now(id), d: d8(b.br), n: Math.round(b.km) })}</small></span><i>${t('resFit', { a: b.a, b: 6 })}<small>${t('zukC', { n: l.length })}</small></i></summary><div>${th ? `<p><b>${th[0]}</b><br>${th[1]}</p>` : ''}<p>${survey(id)}</p><ul class="log">${l.slice().reverse().map(f => `<li>${f.t ? `${f.t}　` : ''}${f.lat}°N ${f.lon}°E　${f.a}/6${f.s != null ? `<br><span class="small">${t('sea')} ${t('days', { n: f.s })}　${t('land')} ${t('days', { n: f.l })}</span>` : ''}</li>`).join('')}</ul></div></details>`; };
   show({ h: t('zukT'), p: `<div class="zmap" style="aspect-ratio:${XW}/${YH};background-size:${MAPW / XW * 100}% auto;background-position:100% 100%">${LANDS.filter(id => !m[id]).map(id => `<i style="${pos(SITES[id])}"></i>`).join('')}${flags.map(f => `<u style="${pos(xy(f.lon, f.lat))}"></u>`).join('')}</div><p class="eff">${t('zukN', zukN())}</p>${ids.length ? ids.map(card).join('') : `<p>${t('flagsNone')}</p>`}<ul class="zq">${LANDS.filter(id => !m[id]).map(() => '<li>？</li>').join('')}</ul>`, a: [[t('close'), () => {}]], esc: () => dlg.close() });
 }
-function howto() { const o = L.how.slice(); o.splice(2, 0, PC ? L.howPc : L.howTouch); show({ h: t('howto'), p: o.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join(''), a: [[t('close'), () => {}]], esc: () => dlg.close() }); }
+function howto() { const top = idle, shut = () => { if (top) ad(() => {}); }, o = L.how.slice(); o.splice(2, 0, PC ? L.howPc : L.howTouch); show({ k: 'how', h: t('howto'), p: o.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join('') + (Ads.app ? `<div class="acts foot">${Ads.needPrivacy() ? `<button id="adset">${t('adset')}</button>` : ''}<a class="btn" target="_blank" rel="noopener" href="https://techgym.jp/privacy-policy${code === 'ja' ? '' : '-en'}/">${t('privacy')}</a></div><p class="small">${window.APP_VERSION}</p>` : ''), a: [[t('close'), shut]], esc: () => { dlg.close(); shut(); } }); if ($('adset')) $('adset').onclick = Ads.privacyForm; }
 function setFlags() { if (V) V.setFlags([...(S?.flag ? [S.flag] : []), ...(friend ? [friend] : []), ...flags.map(f => xy(f.lon, f.lat))].map(p => ({ x: p.x * PX, z: p.y * PX }))); }
 
 function begin(s) {
@@ -353,9 +364,13 @@ function begin(s) {
   if (S.over) report();
   else if (!S.run) show({ s: scene('shore', PROP.boat(100, 142, .9) + at('wei', 190, 184, 1.05, { box: 1, beard: 1 }) + at('wei', 240, 184, .95, { scroll: 1, robe: '#3a4f7a' }) + at('wei', 288, 184, .95, { robe: '#3e6a52' }) + at('guard', 336, 184, .98)), h: t('openT'), o: TEXT.shishi.o, p: `${t('openP')}<p>${t('openP2')}</p>`, a: [[t('depart'), () => { S.run = 1; done(); }]] });
 }
+function toTitle() { // 旅は残したまま、題の画面へ
+  save(); if (Fight.on()) Fight.stop(); if (dlg.open) dlg.close(); for (const x of snd.playing()) snd.loop(x, false); S = moving = plan = pending = fight = aim = null; idle = true; paused = fast = false; if (V) { V.foe = null; V.storm = false; }
+  for (const i of ['hud', 'tools', 'panel', 'sky', 'veil']) $(i).hidden = true; $('title').hidden = false; Object.assign(view, VIEW0); resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); title();
+}
 function title() {
   const v = /^(ja|zh-Hant)$/.test(code); $('name').textContent = t('title'); $('title').className = v ? 'tate' : 'yoko'; $('how').textContent = t('howto'); const old = load(), ok = old?.track && old.run && !old.over; $('cont').hidden = !ok; $('cont').textContent = t('cont'); $('new').textContent = t(ok ? 'restart' : 'start'); $('new').className = ok ? '' : 'main'; $('langl').textContent = t('lang');
-  $('cont').onclick = () => { snd.wake(); snd.play('tap'); begin(old); }; $('new').onclick = () => { snd.wake(); snd.play('tap'); begin(fresh()); }; $('how').onclick = () => { snd.wake(); howto(); }; $('zuk').textContent = t('zukT'); $('zuk').hidden = !flags.length; $('zuk').onclick = () => { snd.wake(); zukan(); }; need = true;
+  $('cont').onclick = () => { snd.wake(); snd.play('tap'); ad(() => begin(old)); }; $('new').onclick = () => { snd.wake(); snd.play('tap'); ad(() => begin(fresh())); }; $('how').onclick = () => { snd.wake(); howto(); }; $('zuk').textContent = t('zukT'); $('zuk').hidden = !flags.length; $('zuk').onclick = () => { snd.wake(); zukan(); }; need = true;
 }
 async function boot() {
   await setLang(detect()).catch(() => setLang('ja')); $('name').textContent = t('title'); $('title').className = /^(ja|zh-Hant)$/.test(code) ? 'tate' : 'yoko';
@@ -367,8 +382,8 @@ async function boot() {
     try { const { View3D } = await import('./view3d.js'), v = new View3D($('gl'), fog, LITE); await v.load(blob); V = v; } catch (e) { console.warn('3D', e); V = null; $('gl').hidden = true; flat.onload = () => need = true; flat.src = 'assets/terrain.jpg'; }
   } catch (e) { console.error(e); $('ldt').textContent = t('loadfail'); return; }
   $('gl').addEventListener('webglcontextlost', () => location.reload());
-  resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); $('load').hidden = true; $('menu').hidden = false; title(); requestAnimationFrame(frame);
+  resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); $('load').hidden = true; $('menu').hidden = false; Ads.init(snd.suspend); title(); requestAnimationFrame(frame);
   { const l = SCENES(), nx = () => { const u = l.shift(); if (u) { const i = new Image(); i.onload = i.onerror = nx; i.src = u; } }; nx(); nx(); }   // 情景の絵を先に取り寄せておく
-  if (location.hash === '#test') window.G = { snd, EVENTS, JISAI_END, CPSC, ui, sites, get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, Fight, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };
+  if (location.hash === '#test') window.G = { Ads, toTitle, snd, EVENTS, JISAI_END, CPSC, ui, sites, get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, Fight, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };   // @web-only
 }
 boot();

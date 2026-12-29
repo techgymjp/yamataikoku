@@ -257,7 +257,13 @@
   "d5": "Haritadan kendim seçerim",
   "zukT": "Bayrak atlası",
   "zukN": "Bayrak dikilen yerler: {n}/{m}",
-  "zukC": "Bayrak: {n}"
+  "zukC": "Bayrak: {n}",
+  "toTitle": "Başlık ekranına dön",
+  "redo": "Reklam izle ve yeniden savaş",
+  "redoS": "Yük kaybedilmez. Kalan: {n}",
+  "redoN": "Yeniden savaş: {n}",
+  "adset": "Reklam ayarları",
+  "privacy": "Gizlilik politikası"
  },
  "dir": [
   "kuzey",

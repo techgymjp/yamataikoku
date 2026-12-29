@@ -257,7 +257,13 @@
   "d5": "Scegli sulla mappa",
   "zukT": "Atlante delle bandiere",
   "zukN": "Luoghi con bandiera: {n}/{m}",
-  "zukC": "Bandiere: {n}"
+  "zukC": "Bandiere: {n}",
+  "toTitle": "Torna al titolo",
+  "redo": "Guarda un annuncio e combatti di nuovo",
+  "redoS": "Il carico non va perso. Restano {n}",
+  "redoN": "Rivincite: {n}",
+  "adset": "Impostazioni annunci",
+  "privacy": "Informativa sulla privacy"
  },
  "dir": [
   "nord",

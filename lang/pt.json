@@ -257,7 +257,13 @@
   "d5": "Escolher no mapa",
   "zukT": "Atlas de bandeiras",
   "zukN": "Lugares com bandeira: {n}/{m}",
-  "zukC": "Bandeiras: {n}"
+  "zukC": "Bandeiras: {n}",
+  "toTitle": "Voltar ao início",
+  "redo": "Ver um anúncio e lutar de novo",
+  "redoS": "A carga não se perde. Restam {n}",
+  "redoN": "Revanches: {n}",
+  "adset": "Definições de anúncios",
+  "privacy": "Política de privacidade"
  },
  "dir": [
   "Norte",

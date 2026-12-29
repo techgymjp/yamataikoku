@@ -257,7 +257,13 @@
   "d5": "Tự chọn trên bản đồ",
   "zukT": "Tập bản đồ cờ",
   "zukN": "Nơi đã cắm cờ: {n}/{m}",
-  "zukC": "Số cờ: {n}"
+  "zukC": "Số cờ: {n}",
+  "toTitle": "Về màn hình đầu",
+  "redo": "Xem quảng cáo và đánh lại",
+  "redoS": "Hàng không bị mất. Còn {n} lần",
+  "redoN": "Đánh lại: {n} lần",
+  "adset": "Cài đặt quảng cáo",
+  "privacy": "Chính sách quyền riêng tư"
  },
  "dir": [
   "bắc",
