@@ -163,7 +163,7 @@ function daily() {
   if (Math.random() < .55) { const l = EVENTS.filter(e => e.w === (atSea() ? 'sea' : S.boat ? '' : 'land') && !S.ev[e.id] && (e.id !== 'jisai1' || (S.jisai && S.been.kuya))); if (l.length) event(pick(l)); }
 }
 function sight() { for (const id in SITES) if (!S.seen[id] && kmBetween(S, SITES[id]) < 34) { S.seen[id] = 1; sites(); if (!CPS.includes(id)) toast(t('smoke')); } }
-const sites = () => { if (V) V.sites = Object.keys(SITES).filter(id => idle || S?.seen[id] || CPS.includes(id)).map(id => ({ x: SITES[id].x * PX, z: SITES[id].y * PX })); };
+const sites = () => { if (V) V.sites = Object.keys(SITES).filter(id => idle || S?.seen[id] || CPS.includes(id)).map(id => ({ id, x: SITES[id].x * PX, z: SITES[id].y * PX })); };
 function collapse() {
   const id = Object.keys(S.been).sort((a, b) => kmBetween(S, SITES[a]) - kmBetween(S, SITES[b]))[0]; moving = plan = null; pending = null;
   show({ s: scene('shore', PROP.hut(310, 160, 1) + at('kneel', 120, 184, 1) + at('woman', 210, 184, 1)), h: t('fallT'), p: t('fallP', { p: name(id) }), a: [[t('fallA'), () => { S.boat = false; S.vigor = 45; Object.assign(S, { x: SITES[id].x, y: SITES[id].y, at: id }); S.food = Math.max(S.food, 10); S.silk = Math.max(0, S.silk - 2); addTime(2); S.track.push([S.x, S.y]); look(S, 60); done(); }]] }); S.vigor = 1;

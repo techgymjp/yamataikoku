@@ -1,5 +1,6 @@
 // 三世紀の推定地形を立体で描く。1単位 = 1km。x は東、z は南。
 import * as THREE from './vendor/three.module.min.js';
+import { AT, SIZE } from './atlas.js';
 const WK = 1242, HK = 905;
 const VERT = `
 uniform sampler2D tD; uniform vec2 uC; uniform float uR, uEx; varying vec3 vP; varying float vF;
@@ -26,11 +27,11 @@ void main(){
  float lv=log2(max(uD,14.)/30.), lk=floor(lv), cs=1./(8.6*exp2(lk)); vec4 cr=mix(texture2D(tC,R1*p*cs),texture2D(tC,R1*p*cs*.5),smoothstep(.45,1.,lv-lk));
  float f=smoothstep(12.,80.,m+(n1-.5)*80.+(n2-.5)*60.+slope*260.+(cr.r-.5)*26.);
  // 陸の色: 春夏秋冬。照葉樹(常緑)と落葉樹がまじる
- vec3 plain=mix(vec3(.36,.43,.19),vec3(.46,.47,.26),n1)*uSe.x+mix(vec3(.24,.38,.12),vec3(.35,.44,.17),n1)*uSe.y+mix(vec3(.66,.52,.21),vec3(.50,.45,.20),n1)*uSe.z+mix(vec3(.52,.45,.31),vec3(.43,.40,.27),n1)*uSe.w;
- plain*=.80+.40*n3; float share=.26+.40*smoothstep(150.,800.,m)+(n2-.5)*.5, dec=clamp((cr.g-.5)*2.6*mid+share,0.,1.), q=fract(cr.g*7.+n2);
- vec3 ever=mix(vec3(.085,.17,.075),vec3(.16,.26,.10),n2), fall=mix(vec3(.62,.17,.07),vec3(.76,.50,.12),smoothstep(.2,.8,q));
+ vec3 plain=mix(vec3(.36,.43,.19),vec3(.46,.47,.26),n1)*uSe.x+mix(vec3(.22,.32,.14),vec3(.33,.38,.19),n1)*uSe.y+mix(vec3(.55,.46,.25),vec3(.44,.41,.23),n1)*uSe.z+mix(vec3(.52,.45,.31),vec3(.43,.40,.27),n1)*uSe.w;
+ float tf=texture2D(tC,R2*p*cs*2.7).r; plain*=(.80+.40*n3)*mix(1.,.72+.52*tf,mid); float share=.26+.40*smoothstep(150.,800.,m)+(n2-.5)*.5, dec=clamp((cr.g-.5)*2.6*mid+share,0.,1.), q=fract(cr.g*7.+n2);
+ vec3 ever=mix(vec3(.085,.17,.075),vec3(.16,.26,.10),n2), fall=mix(vec3(.46,.19,.10),vec3(.58,.41,.15),smoothstep(.2,.8,q));
  vec3 leaf=mix(vec3(.23,.35,.11),vec3(.32,.42,.17),q)*uSe.x+vec3(.13,.25,.08)*uSe.y+fall*uSe.z+mix(vec3(.30,.25,.20),vec3(.38,.32,.25),q)*uSe.w;
- leaf=mix(leaf,vec3(.74,.55,.57),uSe.x*.85*smoothstep(.90,.95,cr.g)*smoothstep(700.,300.,m)*mid);
+ leaf=mix(leaf,vec3(.66,.52,.50),uSe.x*.55*smoothstep(.80,.88,cr.g)*smoothstep(.45,.8,cr.r)*smoothstep(700.,300.,m)*mid);
  vec3 forest=mix(ever,leaf,dec), rock=mix(vec3(.38,.36,.31),vec3(.52,.50,.45),n3);
  forest*=mix(1.,.42+.86*cr.r,mid);
  vec3 g=mix(plain,forest,f); g=mix(g,rock,smoothstep(1500.,2100.,m+(n2-.5)*500.)*.8+smoothstep(.42,.62,slope)*.35);
@@ -49,7 +50,7 @@ void main(){
  float ao=clamp(.5+(h0*4.-hx-hz-hx2-hz2)/(e*1.6),.35,1.15)*mix(1.,.55+.6*cr.r,f*mid);
  g*=uSunC*df*1.16+uAmb*ao;
  // 川
- float w=max(fwidth(rv),.03); float r=smoothstep(-w,w,rv+.05+(n3-.5)*.10*near); vec3 rc=mix(vec3(.14,.31,.34)*lit,uHaze*.86,pow(1.-V.y,3.))*(.8+.35*n2); g=mix(g,rc,r*step(.05,sd));
+ float w=max(fwidth(rv),.03); float r=smoothstep(-w,w,rv+.06+uD*.0016+(n3-.5)*.10*near); vec3 rc=mix(vec3(.14,.31,.34)*lit,uHaze*.86,pow(1.-V.y,3.))*(.8+.35*n2); g=mix(g,rc,r*step(.05,sd));
  // 海
  float dp=clamp(m/2500.,0.,1.), off=clamp(-sd/8.,0.,1.);
  vec3 s=mix(vec3(.20,.52,.50),vec3(.055,.27,.36),smoothstep(0.,.35,off)); s=mix(s,vec3(.02,.13,.24),smoothstep(.02,.45,sqrt(dp)*off+dp)); s=mix(s,vec3(.015,.07,.15),smoothstep(.35,.95,sqrt(dp)));
@@ -98,40 +99,26 @@ function bake(parts) {
   }
   const o = new THREE.BufferGeometry(); for (const [k, a] of [['position', P], ['normal', N], ['color', C]]) o.setAttribute(k, new THREE.Float32BufferAttribute(a, 3)); return o;
 }
-const crown = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .30 * (Math.abs(Math.sin(x * 12.9 + y * 78.2 + z * 37.7) * 437.5) % 1 - .5); p.setXYZ(i, x * k, y * k, z * k); n.setXYZ(i, x, y, z); } return g; })();
-function shade(g) { const p = g.attributes.position, c = g.attributes.color; for (let i = 0; i < p.count; i++) { const k = .45 + .6 * Math.min(1, Math.max(0, (p.getY(i) - .25) / .95)); c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k); } return g; }
 const box = new THREE.BoxGeometry(1, 1, 1), cyl = (a, b, h, n = 10) => new THREE.CylinderGeometry(a, b, h, n), ball = new THREE.SphereGeometry(1, 10, 8);
-function person(robe, o = {}) {
-  const p = [[cyl(.13, .34, 1.05, 12), robe, 0, .55, 0], [cyl(.24, .2, .34, 12), robe, 0, 1.12, 0], [cyl(.27, .27, .09, 12), o.belt || '#1d1b20', 0, .86, 0], [ball, o.skin || '#c98f63', 0, 1.45, 0, .17, .2, .17],
-    [cyl(.07, .12, .62, 8), robe, -.27, .98, .1, 1, 1, 1, -.5, 0, -.25], [cyl(.07, .12, .62, 8), robe, .27, .98, .1, 1, 1, 1, -.5, 0, .25]];
-  if (o.hat) p.push([cyl(.17, .19, .1, 10), '#17161b', 0, 1.6, 0], [box, '#17161b', 0, 1.74, -.02, .17, .24, .15]); else p.push([ball, '#1c1a1f', 0, 1.53, -.02, .18, .15, .18], [ball, '#1c1a1f', 0, 1.7, -.03, .07, .08, .07], [cyl(.185, .185, .05, 10), o.band || '#f5efd9', 0, 1.53, 0]);
-  if (o.spear) p.push([cyl(.02, .02, 2.3, 6), '#6b4a2a', .42, 1.15, .22], [cyl(0, .06, .26, 6), '#cfd6d8', .42, 2.42, .22]);
-  if (o.pack) p.push([box, '#c9a03c', 0, 1.08, -.33, .42, .4, .26]);
-  return p;
+// 一枚絵(Blender で描いたもの)を、地面の傾きに合わせた奥行きで立てる
+const SV = `uniform vec2 uS; uniform float uTan, uLift; attribute vec4 iUV, iG; attribute vec3 iP, iT; varying vec2 vU; varying vec3 vT; varying float vF;
+void main(){ vec4 c=viewMatrix*vec4(iP,1.); vec2 q=vec2((position.x-iG.z)*abs(iG.x)*sign(iG.x),(iG.w-position.y)*iG.y); vec4 a=vec4(c.x+q.x,c.y+q.y,c.z,1.); float dz=max(0.,-q.y)*uTan+uLift*abs(iG.x);
+ vec4 b=projectionMatrix*vec4(a.xy,a.z+dz,1.); gl_Position=projectionMatrix*a; gl_Position.z=b.z/b.w*gl_Position.w; vF=-c.z; vT=iT; vU=(iUV.xy+position.xy*iUV.zw)/uS; }`;
+const SF = `uniform sampler2D tA; uniform vec3 uLit,uHaze,uFireC; uniform float uD,uStorm,uCut; varying vec2 vU; varying vec3 vT; varying float vF;
+void main(){ vec4 t=texture2D(tA,vU,-.8); if(t.a<uCut) discard; vec3 c=t.rgb*vT*uLit; c=mix(c,c*vec3(.45,.52,.60),uStorm*.75); c=mix(c,mix(uHaze,uHaze*vec3(.30,.33,.38),uStorm),smoothstep(1.1,3.8,vF/uD)*.95); gl_FragColor=vec4(c,uCut>.2?1.:t.a); }`;
+class Cards {
+  constructor(view, n, solid) {
+    const g = this.g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3)); g.setIndex([0, 2, 1, 0, 3, 2]); this.a = {}; for (const [k, w] of [['iP', 3], ['iT', 3], ['iUV', 4], ['iG', 4]]) g.setAttribute(k, this.a[k] = new THREE.InstancedBufferAttribute(new Float32Array(n * w), w));
+    this.max = n; this.n = 0; const m = this.m = new THREE.ShaderMaterial({ vertexShader: SV, fragmentShader: SF, transparent: !solid, depthWrite: !!solid, side: THREE.DoubleSide, uniforms: { tA: { value: view.atlas }, uS: { value: new THREE.Vector2(...SIZE) }, uTan: { value: 1.4 }, uLift: { value: solid ? .02 : .06 }, uLit: { value: new THREE.Vector3(1, 1, 1) }, uHaze: view.mat.uniforms.uHaze, uD: view.mat.uniforms.uD, uStorm: view.mat.uniforms.uStorm, uCut: { value: solid ? .45 : .01 } } }), o = this.o = new THREE.Mesh(g, m); o.frustumCulled = false; view.scene.add(o); this.reset();
+  }
+  reset() { this.n = 0; }
+  add(k, x, y, z, u, flip, t = 1, t2 = t, t3 = t) { // u: 一メートルの大きさ
+    const c = AT[k]; if (!c || this.n >= this.max) return; const i = this.n++, w = c[6] * u, { iP, iT, iUV, iG } = this.a; iP.setXYZ(i, x, y, z); iT.setXYZ(i, t, t2, t3); iUV.setXYZW(i, c[0], c[1], c[2], c[3]); iG.setXYZW(i, flip ? -w : w, w * c[3] / c[2], c[4], c[5]);
+  }
+  done() { for (const k in this.a) { this.a[k].clearUpdateRanges(); this.a[k].addUpdateRange(0, this.n * this.a[k].itemSize); this.a[k].needsUpdate = true; } this.g.instanceCount = this.n; this.o.visible = this.n > 0; }
 }
-const put = (parts, x, y, z, s = 1, ry = 0) => parts.map(([g, c, a = 0, b = 0, d = 0, sx = 1, sy = sx, sz = sx, rx = 0, r = 0, rz = 0]) => { const k = Math.cos(ry), n = Math.sin(ry); return [g, c, x + (a * k + d * n) * s, y + b * s, z + (d * k - a * n) * s, sx * s, sy * s, sz * s, rx, r + ry, rz]; });
-function hullGeo() {
-  const P = [], n = 14, sec = i => { const t = i / n * 2 - 1, w = .78 * Math.pow(1 - Math.abs(t) ** 2.6, .6), y = .62 + .75 * t * t; return [[-w, y, t * 3.1], [-w * .72, .15 + .35 * t * t, t * 2.8], [0, -.12 + .45 * t * t * t * t, t * 2.55], [w * .72, .15 + .35 * t * t, t * 2.8], [w, y, t * 3.1]]; };
-  for (let i = 0; i < n; i++) { const a = sec(i), b = sec(i + 1); for (let k = 0; k < 4; k++) for (const v of [a[k], a[k + 1], b[k], a[k + 1], b[k + 1], b[k], a[k], b[k], a[k + 1], a[k + 1], b[k], b[k + 1]]) P.push(...v); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g;
-}
-function sailGeo() { const g = new THREE.PlaneGeometry(2.3, 2.7, 8, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .42 * (1 - (p.getX(i) / 1.15) ** 2)); g.computeVertexNormals(); return g; }
-function boatParts(sail, crew) {
-  const h = hullGeo(), r = [[h, '#7a4a2a'], [box, '#9b6a3c', 0, .42, 0, 1.05, .06, 4.2], [cyl(.05, .07, 4, 8), '#4c3324', 0, 2.3, .3], [sailGeo(), sail, 0, 2.75, .34], [cyl(.035, .035, 2.5, 6), '#5a4224', 0, 4.1, .34, 1, 1, 1, 0, 0, Math.PI / 2], [cyl(.035, .035, 2.5, 6), '#5a4224', 0, 1.4, .34, 1, 1, 1, 0, 0, Math.PI / 2]];
-  for (let i = 0; i < 4; i++) r.push([box, '#9c7f45', 0, 1.85 + i * .55, .75, 2, .03, .03]);
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) r.push([cyl(.025, .025, 1.7, 5), '#5a4224', s * 1.15, .35, -1.5 + i * .85, 1, 1, 1, 0, 0, s * 1.05]);
-  return r.concat(crew);
-}
-const HUT = [[cyl(.05, 1, 1.15, 14), '#a07f49', 0, .57, 0], [cyl(.06, .5, .6, 10), '#7f6236', 0, .98, 0, 1.05, 1, 1.05], [box, '#231a12', 0, .22, .84, .36, .46, .3]];
-const roof = new THREE.CylinderGeometry(.75, .75, 1.7, 3, 1); roof.rotateX(Math.PI / 2); roof.rotateZ(Math.PI);roof.rotateZ(Math.PI/1);
-const legs = (w, d, h, c = '#5a4224') => [-1, 1].flatMap(a => [-1, 1].map(b => [cyl(.06, .07, h, 6), c, a * w, h / 2, b * d]));
-const STORE = [...legs(.45, .6, .9), [box, '#a98650', 0, 1.2, 0, 1.1, .62, 1.4], [cyl(.04, .95, .8, 4), '#7a5d30', 0, 1.9, 0, 1, 1, 1.15, 0, Math.PI / 4]];
-const TOWER = [...legs(.42, .42, 2.3), [box, '#a98650', 0, 2.35, 0, 1.15, .12, 1.15], [box, '#8d6d3d', 0, 2.65, 0, 1.05, .45, 1.05], [cyl(.04, 1, .75, 4), '#7a5d30', 0, 3.3, 0, 1, 1, 1, 0, Math.PI / 4]];
-function village() {
-  const r = [...put(HUT, -1.6, 0, .6), ...put(HUT, 1.5, 0, 1, .85, .7), ...put(HUT, -.2, 0, 1.9, .8, -.4), ...put(HUT, 1.9, 0, -.9, .75, 1), ...put(STORE, -.1, 0, -.5, .85), ...put(STORE, -1.9, 0, -1.3, .75, .5), ...put(TOWER, .9, 0, -2, .8)];
-  for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; if (Math.abs(a - Math.PI / 2) < .2) continue; r.push([cyl(.05, .07, .7, 5), '#6b5230', Math.cos(a) * 3.3, .3, Math.sin(a) * 3.1]); }
-  return bake(r);
-}
+// 里の絵と大きさ。原文の戸数に合わせ、多い国ほど里を重ねる
+const TOWN = { taiho: ['v0', 1.25, 2], mahan: ['v2', 1, 1], naju: ['v1', 1, 1], kuya: ['v2', 1, 1], tsushima: ['v1', .95, 0], iki: ['v2', .95, 1], matsuro: ['v2', 1, 1], ito: ['v2', .9, 0], na: ['v3', 1.25, 5], fumi: ['v1', .95, 0], kunu: ['v3', .95, 2], makimuku: ['v3', 1.2, 3], yoshi: ['v3', 1.05, 2], yamato: ['v2', 1, 2], kibi: ['v2', 1, 2], izumo: ['v2', 1, 1] };
 const flagGeo = () => { const g = new THREE.PlaneGeometry(1.7, 1, 8, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) + .85) * 3.4) * .14); g.computeVertexNormals(); return bake([[g, '#c5402c', .88, 3.3, 0], [cyl(.05, .06, 4, 8), '#efe6cf', 0, 2, 0], [ball, '#e3b93f', 0, 4.05, 0, .12]]); };
 
 export class View3D {
@@ -147,27 +134,22 @@ export class View3D {
     const n = 256, d = new Uint8Array(n * n * 4), lat = k => { const a = Array.from({ length: k * k }, () => Math.random()); return (x, y) => { x = x / n * k; y = y / n * k; const i = x | 0, j = y | 0, s = q => q * q * (3 - 2 * q), u = s(x - i), v = s(y - j), f = (a_, b) => a[(b % k) * k + a_ % k]; return (f(i, j) * (1 - u) + f(i + 1, j) * u) * (1 - v) + (f(i, j + 1) * (1 - u) + f(i + 1, j + 1) * u) * v; }; };
     for (let ch = 0; ch < 3; ch++) { const o = [8, 16, 32, 64].map(lat); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d[(y * n + x) * 4 + ch] = 255 * (o[0](x, y) * .45 + o[1](x, y) * .28 + o[2](x, y) * .17 + o[3](x, y) * .1); }
     const nt = new THREE.DataTexture(d, n, n); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.magFilter = THREE.LinearFilter; nt.minFilter = THREE.LinearMipmapLinearFilter; nt.generateMipmaps = true; nt.needsUpdate = true;
-    const CN = this.lite ? 256 : 512, K = 24, cd = new Uint8Array(CN * CN * 4), ch = new Float32Array(CN * CN), cg = Array.from({ length: K * K }, () => [Math.random(), Math.random(), Math.random(), .75 + Math.random() * .5]);
-    for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) { const u = x / CN * K, v = y / CN * K, i = u | 0, j = v | 0; let b = 9, r = 0; for (let q = -1; q < 2; q++) for (let k = -1; k < 2; k++) { const g = cg[((j + q + K) % K) * K + (i + k + K) % K], l = Math.hypot(i + k + g[0] - u, j + q + g[1] - v) / g[3]; if (l < b) { b = l; r = g[2]; } } const o = y * CN + x; ch[o] = Math.sqrt(Math.max(0, 1 - b * b * 1.35)); cd[o * 4] = 255 * ch[o]; cd[o * 4 + 1] = 255 * r; }
-    for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) { const o = y * CN + x, k = CN / K * .22, gx = ch[y * CN + (x + CN - 1) % CN] - ch[y * CN + (x + 1) % CN], gy = ch[((y + CN - 1) % CN) * CN + x] - ch[((y + 1) % CN) * CN + x]; cd[o * 4 + 2] = 255 * Math.max(0, Math.min(1, .5 + gx * k)); cd[o * 4 + 3] = 255 * Math.max(0, Math.min(1, .5 + gy * k)); }
+    // 樹冠の型。木ごとの丸みに、枝葉のこぶを二段重ねる
+    const CN = this.lite ? 512 : 1024, K = 20, cd = new Uint8Array(CN * CN * 4), ch = new Float32Array(CN * CN), lay = k => { const c = Float32Array.from({ length: k * k * 4 }, () => Math.random()); return (x, y) => { const u = x / CN * k, v = y / CN * k, i = u | 0, j = v | 0; let b = 9, d = 0; for (let q = -1; q < 2; q++) for (let e = -1; e < 2; e++) { const o = (((j + q + k) % k) * k + (i + e + k) % k) * 4, l = ((i + e + c[o] - u) ** 2 + (j + q + c[o + 1] - v) ** 2) / (.55 + .75 * c[o + 3]); if (l < b) { b = l; d = c[o + 2]; } } lay.id = d; return Math.max(0, 1 - b * 1.25); }; }, A1 = lay(K), A2 = lay(K * 3), A3 = lay(K * 8);
+    for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) { const o = y * CN + x, a = Math.sqrt(A1(x, y)), id = lay.id, b = Math.sqrt(A2(x, y)), id2 = lay.id, c = A3(x, y), h = ch[o] = a * .55 + b * (.12 + .18 * a) + c * .15; cd[o * 4] = 255 * Math.min(1, h * 1.02); cd[o * 4 + 1] = 255 * (id * .8 + id2 * .2); }
+    for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) { const o = y * CN + x, k = CN / K * .13, gx = ch[y * CN + (x + CN - 1) % CN] - ch[y * CN + (x + 1) % CN], gy = ch[((y + CN - 1) % CN) * CN + x] - ch[((y + 1) % CN) * CN + x]; cd[o * 4 + 2] = 255 * Math.max(0, Math.min(1, .5 + gx * k)); cd[o * 4 + 3] = 255 * Math.max(0, Math.min(1, .5 + gy * k)); }
     const ct = new THREE.DataTexture(cd, CN, CN); ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.magFilter = THREE.LinearFilter; ct.minFilter = THREE.LinearMipmapLinearFilter; ct.generateMipmaps = true; ct.anisotropy = this.lite ? 1 : 4; ct.needsUpdate = true;
     const N = this.lite ? 110 : 260, geo = new THREE.PlaneGeometry(2, 2, N, N);
     this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, defines: this.lite ? {} : { HQ: 1 }, uniforms: { tD: { value: t }, tN: { value: nt }, tF: { value: this.fogT }, uC: { value: new THREE.Vector2() }, uR: { value: 100 }, uEx: { value: 3 }, uT: { value: 0 }, uD: { value: 100 }, uStorm: { value: 0 }, uCam: { value: this.cam.position }, tC: { value: ct }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Vector3() }, uAmb: { value: new THREE.Vector3() }, uHaze: { value: new THREE.Vector3() }, uFire: { value: new THREE.Vector3() }, uNight: { value: 0 }, uSe: { value: new THREE.Vector4(1, 0, 0, 0) } } });
     const m = new THREE.Mesh(geo, this.mat); m.frustumCulled = false; this.scene.add(m); this.N = N;
     const M = this.lam = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), mesh = g => { const o = new THREE.Mesh(g, M); o.visible = false; o.frustumCulled = false; this.scene.add(o); return o; };
-    const wei = (c, o) => person(c, { hat: 1, skin: '#d9a67a', ...o });
-    this.boat = mesh(bake(boatParts('#ead9ad', [...put(wei('#8f2f2a'), 0, .45, 1.5, .8), ...put(wei('#3a4f7a'), -.3, .45, .9, .75), ...put(wei('#3e6a52'), .3, .45, .8, .75), ...put(person('#e6dcc0'), -.4, .45, -.6, .75, 1.5), ...put(person('#e6dcc0'), .4, .45, -.9, .75, -1.5), ...put(person('#6b5a42', { band: '#2b2320' }), 0, .6, -2.2, .7, 3)])));
-    this.crew = [wei('#8f2f2a'), wei('#3a4f7a', { pack: 1 }), wei('#3e6a52'), wei('#7a5a2c', { pack: 1 }), person('#4a5560', { spear: 1, belt: '#a63a2a', band: '#59646e' }), person('#e6dcc0', { pack: 1 })].map(p => mesh(bake(p)));
-    const fb = bake(boatParts('#3b2f33', [...put(person('#3b3340', { spear: 1, band: '#a63a2a' }), -.25, .45, 1.4, .85), ...put(person('#4a3b2e', { spear: 1, band: '#a63a2a' }), .3, .45, .7, .85), ...put(person('#3b3340', { band: '#a63a2a' }), 0, .45, -1, .8)])), fp = bake(person('#3b3340', { spear: 1, band: '#a63a2a' }));
-    this.fBoats = [mesh(fb), mesh(fb)]; this.fMen = Array.from({ length: 6 }, () => mesh(fp));
+    const ai = new Image(); ai.src = `assets/map-${this.lite ? 's' : 'l'}.webp`; await ai.decode(); const at = this.atlas = new THREE.Texture(ai); at.flipY = false; at.premultiplyAlpha = false; at.minFilter = THREE.LinearMipmapLinearFilter; at.anisotropy = this.lite ? 1 : 4; at.needsUpdate = true;
+    this.wood = new Cards(this, this.lite ? 1500 : 9000, true); this.town = new Cards(this, 420); this.folk = new Cards(this, 40);
     const arrow = bake([[cyl(.02, .02, 1, 5), '#e8d7a8', 0, 0, 0, 1, 1, 1, Math.PI / 2]]); this.arrows = Array.from({ length: 14 }, () => mesh(arrow));
-    this.vil = new THREE.InstancedMesh(village(), M, 60); this.vil.count = 0; this.vil.frustumCulled = false; this.scene.add(this.vil);
     this.flagG = flagGeo(); this.flags = [];
-    const tree = shade(bake([[cyl(.05, .09, .4, 5), '#6a5644', 0, .2, 0], [crown, '#d8d8d8', 0, .64, 0, .5, .42, .5], [crown, '#f2f2f2', .27, .82, .16, .33, .31, .35, 0, 1], [crown, '#c4c4c4', -.3, .74, -.14, .35, .33, .33, 0, 2], [crown, '#ffffff', -.04, 1.0, .04, .31, .27, .31, 0, 3]])), pine = shade(bake([[cyl(.04, .08, .5, 5), '#7a5a48', 0, .25, 0], [cyl(.0, .44, .62, 7), '#d0d0d0', 0, .6, 0], [cyl(0, .35, .55, 7), '#e8e8e8', 0, .92, 0, 1, 1, 1, 0, .5], [cyl(0, .24, .46, 7), '#ffffff', 0, 1.24, 0, 1, 1, 1, 0, 1]]));
-    const inst = (g, n, m = M) => { const o = new THREE.InstancedMesh(g, m, n); o.count = 0; o.frustumCulled = false; this.scene.add(o); return o; }, TN = this.lite ? 420 : 2600;
+    const inst = (g, n, m = M) => { const o = new THREE.InstancedMesh(g, m, n); o.count = 0; o.frustumCulled = false; this.scene.add(o); return o; }, TN = this.lite ? 400 : 2600;
     const disc = new THREE.CircleGeometry(1, this.lite ? 8 : 14); disc.rotateX(-Math.PI / 2); this.shm = new THREE.MeshBasicMaterial({ color: '#0b1512', transparent: true, opacity: .3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    this.trees = inst(tree, TN); this.pines = inst(pine, TN); this.shT = inst(disc, TN, this.shm); this.shP = inst(disc, 80, this.shm); this.tk = '';
-    this.field = inst(bake([[box, '#6f5b3c', 0, .02, 0, 2, .07, 1.5], [box, '#ffffff', -.48, .04, 0, .88, .07, 1.32], [box, '#ececec', .48, .04, 0, .88, .07, 1.32]]), 240);
+    this.shT = inst(disc, TN, this.shm); this.shP = inst(disc, 80, this.shm); this.tk = '';
     // 煙(0) 灯(1) 花びら・落ち葉・雪(2)
     const pts = (n, mode, blend) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aS', new THREE.BufferAttribute(Float32Array.from({ length: n * 4 }, () => Math.random()), 4)); const m = new THREE.ShaderMaterial({ vertexShader: PV, fragmentShader: PF, transparent: true, depthWrite: false, depthTest: mode < 1.5, blending: blend || THREE.NormalBlending, uniforms: { uT: { value: 0 }, uPx: { value: 1 }, uV: { value: 1 }, uMode: { value: mode }, uBox: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector3() }, uC2: { value: new THREE.Vector3() }, uA: { value: 1 }, uBoxS: { value: 1 } } }), o = new THREE.Points(g, m); o.frustumCulled = false; o.visible = false; this.scene.add(o); return o; };
     this.smoke = pts(60 * 5, 0); this.fires = pts(60, 1, THREE.AdditiveBlending); this.air = pts(this.lite ? 70 : 220, 2); this.airA = 0; this.old = null;
@@ -187,15 +169,17 @@ export class View3D {
   project(x, z, up = 0) { const p = this._p || (this._p = new THREE.Vector3()); p.set(x, this.height(x, z) + up, z).applyMatrix4(this.cam.matrixWorldInverse); const ok = p.z < -this.cam.near; p.applyMatrix4(this.cam.projectionMatrix); return { x: (p.x + 1) / 2 * this.w, y: (1 - p.y) / 2 * this.h, ok }; }
   pick(px, py) { const o = this.cam.position, d = new THREE.Vector3(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.cam).sub(o).normalize(); if (d.y > -.02) return null; let h = 0, x, z; for (let i = 0; i < 6; i++) { const t = (h - o.y) / d.y; x = o.x + d.x * t; z = o.z + d.z * t; h = this.height(x, z); } return { x, z }; }
   setFlags(list) { this.flags.forEach(f => this.scene.remove(f)); this.flags = list.map(p => { const m = new THREE.Mesh(this.flagG, this.lam); m.position.set(p.x, 0, p.z); this.scene.add(m); return m; }); }
-  plant() { // 見えている範囲の木を置き直す
-    const v = this.v, g = Math.max(.8, v.d / (this.lite ? 20 : 48)), sb = Math.round(this.sunA * 5), k = `${Math.round(v.x / g / 3)},${Math.round(v.z / g / 3)},${g.toFixed(1)},${sb},${this.w4.map(x => Math.round(x * 12))}`; if (k === this.tk) return; this.tk = k;
-    const T = this.trees, P = this.pines, H = this.shT, m = new THREE.Matrix4(), c = this._c || (this._c = new THREE.Color()), max = H.instanceMatrix.count, W = this.w4; let n = 0, a_ = 0, b_ = 0;
-    const mix = (x, y, z, w) => { const o = [0, 0, 0]; [x, y, z, w].forEach((q, i) => q.forEach((e, j) => o[j] += e * W[i])); return o; };
-    if (v.d < 130) { const R = this.lite ? 14 : 33, ci = Math.round(v.x / g / 3) * 3, cj = Math.round(v.z / g / 3) * 3; for (let j = -R; j <= R && n < max; j++) for (let i = -R; i <= R && n < max; i++) { const a = ci + i, b = cj + j, r = Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1, q = Math.abs(Math.sin(a * 39.35 + b * 11.13) * 24634.63) % 1, x = (a + r) * g, z = (b + q) * g, w = this.raw(x, z); if (w[1] < .7 || w[2] > -.35 || w[0] > 190 || r + w[0] / 200 < .42) continue; if (this.sites.some(s => Math.hypot(s.x - x, s.z - z) < v.d * .055)) continue;
-      const u = (r * 7 + q * 5) % 1, y = this.height(x, z), pn = u > .86, dc = !pn && u < .42 + w[0] / 500, s = v.d * (this.lite ? .0105 : .0085) * (.6 + q * .8), t = r * 9 % 1;
-      const col = pn ? mix([.07, .16, .06], [.06, .15, .05], [.08, .15, .05], [.16, .23, .17]) : dc ? mix(u > .39 ? [.74, .47, .52] : [.24, .38, .08], [.10, .24, .05], t < .4 ? [.62, .10, .03] : t < .75 ? [.72, .28, .04] : [.74, .48, .06], [.30, .25, .20]) : mix([.09, .19, .05], [.07, .18, .04], [.10, .17, .05], [.16, .22, .15]);
-      const M = pn ? P : T, o = pn ? b_++ : a_++; m.makeRotationY(q * 6.28).scale(this._v.set(s * (dc ? 1 - W[3] * .25 : 1), s * (pn ? 1.15 : 1), s)).setPosition(x, y - s * .1, z); M.setMatrixAt(o, m); M.setColorAt(o, c.setRGB(...col)); this.cast(H, n++, x, z, s * .5, .9); } }
-    T.count = a_; P.count = b_; H.count = n; for (const o of [T, P, H]) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
+  plant() { // 見えている範囲に木を立てる。森は密に、野はまばらに
+    const v = this.v, L = this.lite, R = L ? 19 : 48, g = Math.max(.55, v.d / (L ? 27 : 70)), sb = Math.round(this.sunA * 5), fx = v.x - Math.sin(v.yaw) * v.d * .18, fz = v.z - Math.cos(v.yaw) * v.d * .18, ci = Math.round(fx / g / 4) * 4, cj = Math.round(fz / g / 4) * 4, W = this.w4, k = `${ci},${cj},${g.toFixed(1)},${sb},${W.map(x => Math.round(x * 12))},${this.sites.length}`; if (k === this.tk) return; this.tk = k;
+    const H = this.shT, C = this.wood; C.reset(); let n = 0; const h1 = (a, b) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1, h2 = (a, b) => Math.abs(Math.sin(a * 39.35 + b * 11.13) * 24634.63) % 1, near = this.sites.filter(o => Math.hypot(o.x - v.x, o.z - v.z) < v.d * 2);
+    if (v.d < 130) for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
+      const e = Math.hypot(i, j) / R; if (e > 1) continue; const a = ci + i, b = cj + j, r = h1(a, b), q = h2(a, b), x = (a + r) * g, z = (b + q) * g, w = this.raw(x, z); if (w[1] < .5 || w[2] > -.3) continue;
+      const m = w[0] * w[0] / 26, gr = Math.sin(x * .9 + Math.sin(z * .7) * 2) * Math.sin(z * .8 + Math.sin(x * .6) * 2), f = Math.max(0, Math.min(1, (m - 18) / 60)), p = (.03 + .16 * Math.max(0, gr - .3) + .85 * f) * (1 - Math.max(0, e - .6) * 2.4) * (v.d > 90 ? (130 - v.d) / 40 : 1), u = h1(b * 1.7 + 3, a * 1.3); if (u > p) continue; if (near.some(o => Math.abs(o.x - x) < v.d * .13 && Math.abs(o.z - z) < v.d * .10)) continue;
+      const y = this.height(x, z), y2 = (r * 7 + q * 5) % 1, s8 = (r * 13 + q * 3) % 1; let ss = 0, c = W[0]; while (ss < 3 && s8 > c) c += W[++ss];
+      const dec = y2 < .34 + m / 2600, pn = !dec && y2 > .86, cd = !dec && !pn && m > 260 && y2 > .70, kind = dec ? (ss === 0 ? (q > .93 ? 't_sk' : 't_sp') : ss === 1 ? 't_su' : ss === 2 ? (r > .45 ? 't_a1' : 't_a2') : 't_wi') : pn ? (r > .5 ? 't_p0' : 't_p1') : cd ? 't_c' : `t_e${(q * 3) | 0}`, sz = Math.max(v.d, 14) * (L ? .0042 : .0027) * (.75 + q * .55) * (f > .5 ? 1.05 : .95), t = .84 + r * .3;
+      const tn = { t_sk: [.74, .72, .74], t_a1: [.70, .82, .90], t_a2: [.74, .80, .85], t_su: [.86, .80, .95], t_sp: [.84, .78, .92] }[kind] || [.94, .92, 1]; C.add(kind, x, y, z, sz, q > .5, t * tn[0], t * tn[1], t * tn[2]); if (f < .55 && n < H.instanceMatrix.count) this.cast(H, n++, x, z, sz * 3, .9);
+    }
+    C.done(); H.count = n; H.instanceMatrix.needsUpdate = true;
   }
   cast(H, i, x, z, r, tall) { const L = this.mat.uniforms.uSun.value, len = Math.min(3, 1 / Math.max(.3, L.y)) * tall, a = Math.atan2(L.z, -L.x), h = Math.hypot(L.x, L.z) || 1, k = r * len * .8, cx = x - L.x / h * k, cz = z - L.z / h * k, m = this._m; m.makeRotationY(a).scale(this._v.set(r * (1 + len * .5), 1, r)).setPosition(cx, this.height(cx, cz) + r * .06, cz); H.setMatrixAt(i, m); }
   light(t) { // 日と月のめぐり、季節の色
@@ -204,13 +188,19 @@ export class View3D {
     const n = u.uNight.value = Math.max(0, Math.min(1, f < .5 ? 1 - f / .06 : f > .9 ? 1 - Math.max(0, f - .97) * 8 : (f - .58) / .1)); this.scene.background.setRGB(...hz.map(x => x * (1 - u.uStorm.value * .67)), THREE.SRGBColorSpace);
     this.sun.position.copy(u.uSun.value); this.sun.color.setRGB(sc[0] * st, sc[1] * st, sc[2] * st); this.hemi.color.setRGB(am[0], am[1], am[2]); this.hemi.groundColor.setRGB(am[0] * .55, am[1] * .5, am[2] * .35); this.shm.opacity = .36 * (1 - n * .6) * (1 - u.uStorm.value * .7);
   }
-  hamlet() { // 里が増えたら、煙・灯・田を置き直す
-    if (this.old === this.sites) return; this.old = this.sites; const A = this.smoke.geometry.attributes.position, B = this.fires.geometry.attributes.position, n = Math.min(60, this.sites.length);
-    this.sites.forEach((o, i) => { if (i >= 60) return; const y = this.height(o.x, o.z); B.setXYZ(i, o.x, y, o.z); for (let k = 0; k < 5; k++) A.setXYZ(i * 5 + k, o.x, y, o.z); }); A.needsUpdate = B.needsUpdate = true; this.smoke.geometry.setDrawRange(0, n * 5); this.fires.geometry.setDrawRange(0, n); this.fk = '';
+  hamlet() { // 里が増えたら、煙・灯・釣り舟を置き直す
+    if (this.old === this.sites) return; this.old = this.sites; const A = this.smoke.geometry.attributes.position, B = this.fires.geometry.attributes.position, n = Math.min(60, this.sites.length); this.fk = '';
+    this.sites.forEach((o, i) => { if (i >= 60) return; const y = this.height(o.x, o.z); B.setXYZ(i, o.x, y, o.z); for (let k = 0; k < 5; k++) A.setXYZ(i * 5 + k, o.x, y, o.z); }); A.needsUpdate = B.needsUpdate = true; this.smoke.geometry.setDrawRange(0, n * 5); this.fires.geometry.setDrawRange(0, n);
+    this.fish = []; this.sites.forEach((o, i) => { let m = 0; for (let k = 0; k < 24 && m < 2; k++) { const a = i * 2.1 + k * 2.4, d = 2.4 + k * .28, x = o.x + Math.cos(a) * d, z = o.z + Math.sin(a) * d, w = this.raw(x, z)[1]; if (w < -.35 && w > -5) { this.fish.push([x, z, k]); m++; } } });
   }
-  paddy(vs) { const k = vs.toFixed(2) + this.w4.map(x => Math.round(x * 12)); if (k === this.fk) return; this.fk = k; const F = this.field, W = this.w4, C = [[.26, .33, .27], [.20, .42, .07], [.70, .47, .08], [.47, .40, .27]]; let n = 0; const col = [0, 1, 2].map(j => C.reduce((s, c, i) => s + c[j] * W[i], 0));
-    this.sites.forEach((o, i) => { for (let j = 0; j < 6 && n < 240; j++) { const a = i * 1.7 + (j % 3) * .42 - .4, d = vs * (4.7 + (j / 3 | 0) * 1.7), x = o.x + Math.cos(a) * d, z = o.z + Math.sin(a) * d, w = this.raw(x, z), y = this.height(x, z); if (w[1] < .4 || w[2] > -.2 || Math.abs(this.height(x + vs, z) - this.height(x - vs, z)) > vs * .55) continue; this._m.makeRotationY(-i * 1.7).scale(this._v.set(vs * .95, vs, vs * .95)).setPosition(x, y + vs * .04, z); F.setMatrixAt(n, this._m); const q = .86 + (i * 7 + j * 3) % 5 * .07; F.setColorAt(n++, this._c2.setRGB(col[0] * q, col[1] * q, col[2] * q)); } });
-    F.count = n; F.instanceMatrix.needsUpdate = true; if (F.instanceColor) F.instanceColor.needsUpdate = true; }
+  towns(vs) { // 里と田畑。奥から順に描く
+    const v = this.v, T = this.town, W = this.w4, u = vs * .30, se = W.indexOf(Math.max(...W)), on = v.d < 240, sn = Math.sin(v.yaw), cs = Math.cos(v.yaw), L = []; T.reset(); if (!on) return T.done();
+    this.sites.forEach((o, i) => { if (Math.hypot(o.x - v.x, o.z - v.z) > v.d * 4) return; const [k, z, sub] = TOWN[o.id] || ['v1', .8 + (i * 7 % 5) * .07, 0], R = AT[k] ? AT[k][6] * u * z : 1, far = v.d > 95, put = (key, x, y, q, t = 1) => { const w = this.raw(x, y); if (key[0] !== 'v' || q !== z) { if (w[1] < .35 || w[2] > -.12 || Math.abs(this.height(x + vs, y) - this.height(x - vs, y)) > vs * .9) return; } L.push([x * sn + y * cs, key, x, this.height(x, y), y, u * q, t]); };
+      put(k, o.x, o.z, z); if (far) return; for (let j = 0; j < 2 + sub; j++) { const a = i * 1.7 + j * 2.25 + .5, d = R * .5 + AT.f0[6] * u * .52; put('f' + se, o.x + Math.cos(a) * d, o.z + Math.sin(a) * d * 1.05, .92, .94 + (j % 3) * .05); }
+      for (let j = 0; j < sub; j++) { const a = i + j * 1.26 + 1.5, d = R * (.92 + (j % 2) * .28); put('v1', o.x + Math.cos(a) * d, o.z + Math.sin(a) * d, .62 + (j % 3) * .06); } });
+    if (v.d < 110) for (const [x, z, k] of this.fish) if (Math.hypot(x - v.x, z - v.z) < v.d * 2.4) { const a = this.t * .03 + k, X = x + Math.cos(a) * .25, Z = z + Math.sin(a * 1.3) * .25; L.push([X * sn + Z * cs, 'fish', X, vs * .03 * Math.sin(this.t * 1.5 + k), Z, u * 1.5, 1, k % 2]); }
+    L.sort((a, b) => a[0] - b[0]); for (const [, k, x, y, z, q, t, f] of L) T.add(k, x, y, z, q, f, t); T.done();
+  }
   drift(px) { // 春は花びら、秋は落ち葉、冬は雪
     const W = this.w4, u = this.air.material.uniforms, w = this.raw(this.v.x, this.v.z)[1], land = Math.max(0, Math.min(1, (w + 2.5) / 2)), k = W[3] > .02 ? 3 : W[2] > .02 ? 2 : 0, want = this.v.d > 260 || this.calm ? 0 : k === 3 ? W[3] * .9 : (k === 2 ? W[2] : W[0]) * land * .9;
     this.airA += (want - this.airA) * .04; this.air.visible = this.airA > .02; if (!this.air.visible) return; const n = 1 - .6 * this.mat.uniforms.uNight.value, C = k === 3 ? [[.96, .98, 1], [.90, .94, 1]] : k === 2 ? [[.80, .26, .08], [.86, .58, .14]] : [[.98, .80, .85], [.95, .70, .78]];
@@ -220,13 +210,17 @@ export class View3D {
     this.t += dt; const v = this.v, u = this.mat.uniforms, t = this.t; this._v = this._v || new THREE.Vector3(); this._m = this._m || new THREE.Matrix4(); this._c2 = this._c2 || new THREE.Color(); this.aim(); this.light(); this.hamlet();
     const R = Math.min(1300, v.d * 3.6), st = R / this.N * .9; u.uR.value = R; u.uC.value.set(Math.round(v.x / st) * st, Math.round(v.z / st) * st); u.uT.value = t; u.uD.value = v.d; u.uStorm.value += ((this.storm ? 1 : 0) - u.uStorm.value) * Math.min(1, dt * 2);
     this.plant(); const p = this.party, s = Math.min(v.d * .017, 5), y = this.height(p.x, p.z), rough = 1 + u.uStorm.value * 2.5; let sn = 0; u.uFire.value.set(p.x, p.z, p.hide || p.boat ? 0 : u.uNight.value);
-    this.boat.visible = p.boat && !p.hide; if (p.boat) { this.boat.position.set(p.x, y + s * (.05 + .1 * Math.sin(t * 1.7) * rough), p.z); this.boat.rotation.set(Math.sin(t * 1.3) * .05 * rough, p.ang, Math.sin(t * 1.9) * .05 * rough); this.boat.scale.setScalar(s * .85); if (!p.hide) this.cast(this.shP, sn++, p.x, p.z, s * 1.5, .5); }
-    this.crew.forEach((m, i) => { m.visible = !p.boat && !p.hide; if (!m.visible) return; const r = i >> 1, a = (i % 2 - .5) * 1.1, b = -r * 1.35 + 1.2, k = Math.cos(p.ang), n = Math.sin(p.ang), x = p.x + (a * k + b * n) * s, z = p.z + (b * k - a * n) * s; m.position.set(x, this.height(x, z) + (p.go ? Math.abs(Math.sin(t * 6 + i)) * .12 * s : 0), z); m.rotation.y = p.ang + (p.go ? Math.sin(t * 6 + i) * .08 : 0); m.scale.setScalar(s); this.cast(this.shP, sn++, x, z, s * .34, 1.7); });
-    const F = this.foe, q = F ? Math.min(1, F.t = (F.t || 0) + dt * .8) : 0, hit = F?.mode === 'charge' ? .55 + .45 * Math.cos(t * 3) : 1;
-    [...this.fBoats, ...this.fMen].forEach((m, i) => { const bt = i < 2, j = bt ? i : i - 2; m.visible = !!F && F.boat === bt; if (!m.visible) return; const a = bt ? (j ? 1 : -1) * 1.0 + p.ang : j / 6 * 6.28 + .4, d = s * (bt ? 6.5 : 4.2) * (1 + (1 - q) * 2.5) * (.62 + .38 * hit), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; m.position.set(x, this.height(x, z) + (bt ? s * .1 * Math.sin(t * 1.6 + j) : 0), z); m.rotation.y = Math.atan2(p.x - x, p.z - z) + (bt ? .5 * (j ? 1 : -1) : 0); m.scale.setScalar(s * .85); this.cast(this.shP, sn++, x, z, s * (bt ? 1.4 : .3), bt ? .5 : 1.7); });
+    const C = this.folk, sy = Math.sin(v.yaw), cy = Math.cos(v.yaw), L = [], tw = (dx, dz) => { const r = dx * cy - dz * sy, a = -(dx * sy + dz * cy); return [r, a]; }, face = (k, x, z, ang, q, i) => { const [r, a] = tw(Math.sin(ang), Math.cos(ang)), fl = r < 0, e = Math.max(0, Math.min(4, Math.round(Math.atan2(a, Math.abs(r)) / (Math.PI / 4)) + 2)); L.push([x * sy + z * cy, i ? k + (a > .15 ? '_b' : '_a') : k + e, x, z, q, fl]); }; C.reset();
+    const F = this.foe, q = F ? Math.min(1, F.t = (F.t || 0) + dt * .8) : 0, U = s * 1.35; C.o.position.y = 0;
+    if (!p.hide) {
+      if (p.boat) { face('b', p.x, p.z, p.ang, U * .62); this.cast(this.shP, sn++, p.x, p.z, s * 1.6, .4); }
+      else ['p_guard', 'p_wei', 'p_wei_box', 'p_wei_green', 'p_wei_blue', 'p_man'].forEach((k, i) => { const r = i >> 1, a = (i % 2 - .5) * 1.25, b = -r * 1.5 + 1.4, kc = Math.cos(p.ang), n = Math.sin(p.ang); face(k, p.x + (a * kc + b * n) * s, p.z + (b * kc - a * n) * s, p.ang, U, i + 1); });
+      if (F) for (let i = 0; i < (F.boat ? 2 : 5); i++) { const a = F.boat ? (i ? 1 : -1) * 1.0 + p.ang : i / 5 * 6.28 + .4, d = s * (F.boat ? 8 : 5) * (1 + (1 - q) * 2.5), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; F.boat ? face('e', x, z, Math.atan2(p.x - x, p.z - z) + .5 * (i ? 1 : -1), U * .62) : face('p_foe', x, z, Math.atan2(p.x - x, p.z - z), U, 1); }
+    }
+    L.sort((a, b) => a[0] - b[0]).forEach(([, k, x, z, q2, f], i) => C.add(k, x, this.height(x, z) + (k[0] === 'p' ? (p.go ? Math.abs(Math.sin(t * 6 + x * 9)) * .07 * s : 0) : s * .07 * Math.sin(t * 1.7 + x) * rough), z, q2, f)); C.done();
     this.arrows.forEach((m, i) => { m.visible = F?.mode === 'arrow'; if (!m.visible) return; const a = i * 2.4, f = (t * .9 + i * .137) % 1, d = s * 6 * (1 - f); m.position.set(p.x + Math.sin(a) * d, this.height(p.x, p.z) + s * (.8 + 7 * f * (1 - f)), p.z + Math.cos(a) * d); m.lookAt(p.x + Math.sin(a) * (d - s), this.height(p.x, p.z) + s * (.8 + 7 * (f + .16) * (1 - f - .16)), p.z + Math.cos(a) * (d - s)); m.scale.setScalar(s); });
-    const mm = new THREE.Matrix4(), vs = Math.max(.35, Math.min(v.d * .0085, 4)); this.sites.forEach((o, i) => { mm.makeScale(vs, vs, vs).setPosition(o.x, this.height(o.x, o.z) - vs * .05, o.z); this.vil.setMatrixAt(i, mm); if (v.d < 240 && sn < 80) this.cast(this.shP, sn++, o.x, o.z, vs * 2.9, .25); }); this.shP.count = sn; this.shP.instanceMatrix.needsUpdate = true; this.vil.count = v.d > 240 ? 0 : this.sites.length; this.vil.instanceMatrix.needsUpdate = true;
-    this.paddy(vs); this.field.visible = v.d < 170; const px = this.h * this.pr / (2 * Math.tan(21 * Math.PI / 180)), nt = u.uNight.value;
+    const vs = Math.max(.32, Math.min(v.d * .0088, 4) / (1 + Math.max(0, v.d - 60) / 110)); this.shP.count = sn; this.shP.instanceMatrix.needsUpdate = true; this.towns(vs); { const S = u.uSunC.value, A = u.uAmb.value, pt = Math.atan2(this.cam.position.y - y, Math.hypot(this.cam.position.x - v.x, this.cam.position.z - v.z)); for (const c of [this.wood, this.town, this.folk]) { c.m.uniforms.uLit.value.set(S.x * .60 + A.x, S.y * .60 + A.y, S.z * .60 + A.z).multiplyScalar(c === this.wood ? 1.6 : 1.04); c.m.uniforms.uTan.value = 1 / Math.tan(Math.max(.35, pt)); } }
+    const px = this.h * this.pr / (2 * Math.tan(21 * Math.PI / 180)), nt = u.uNight.value;
     for (const [o, on] of [[this.smoke, v.d < 170], [this.fires, nt > .02]]) { o.visible = on && this.sites.length > 0; if (o.visible) { const q = o.material.uniforms; q.uT.value = t; q.uPx.value = px; q.uV.value = vs; } }
     { const q = .9 - nt * .62; this.smoke.material.uniforms.uC.value.set(q, q, q * 1.02); this.smoke.material.uniforms.uA.value = .42; this.fires.material.uniforms.uC.value.set(1, .56, .18); this.fires.material.uniforms.uA.value = nt * .95; }
     this.drift(px);
