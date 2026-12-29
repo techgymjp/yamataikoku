@@ -273,7 +273,7 @@ for i in range(4): JOB[f'bg_forest{i}'] = (lambda i=i: forest(i), 0)
 def pack():
     """透明な縁を落とし、棚に並べて一枚にする"""
     I = []
-    for k in [x for x in JOB if x not in 'be' and x[:3] != 'bg_' and x[:5] != 'prop_'] + [f'{x}{i}' for x in 'be' for i in range(5)]:
+    for k in [x for x in JOB if x not in 'be' and x[:3] != 'bg_' and x[:5] != 'prop_'] + [f'{x}{i}' for x in 'be' for i in range(5)] + sorted(os.path.basename(f)[:-4] for f in __import__('glob').glob(f'{TMP}/a_*.png')):   # a_ は render_fauna.py の動物
         p = f'{TMP}/{k}.png'; 
         if not os.path.exists(p): print('なし', k); continue
         W0, W1, Z0, Z1, px = json.load(open(p[:-3] + 'json')); im = Image.open(p); b = im.getchannel('A').point(lambda a: 255 * (a > 6)).getbbox(); im = im.crop(b); I.append((k, im, -W0 * px - b[0], Z1 * px - b[1], px))

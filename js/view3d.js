@@ -1,6 +1,7 @@
 // 三世紀の推定地形を立体で描く。1単位 = 1km。x は東、z は南。
 import * as THREE from './vendor/three.module.min.js';
 import { AT, SIZE } from './atlas.js';
+import { Fauna } from './fauna.js';
 const WK = 1242, HK = 905;
 const VERT = `
 uniform sampler2D tD; uniform vec2 uC; uniform float uR, uEx; varying vec3 vP; varying float vF;
@@ -144,7 +145,8 @@ export class View3D {
     const m = new THREE.Mesh(geo, this.mat); m.frustumCulled = false; this.scene.add(m); this.N = N;
     const M = this.lam = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), mesh = g => { const o = new THREE.Mesh(g, M); o.visible = false; o.frustumCulled = false; this.scene.add(o); return o; };
     const ai = new Image(); ai.src = `assets/map-${this.lite ? 's' : 'l'}.webp`; await ai.decode(); const at = this.atlas = new THREE.Texture(ai); at.flipY = false; at.premultiplyAlpha = false; at.minFilter = THREE.LinearMipmapLinearFilter; at.anisotropy = this.lite ? 1 : 4; at.needsUpdate = true;
-    this.wood = new Cards(this, this.lite ? 1500 : 9000, true); this.town = new Cards(this, 420); this.folk = new Cards(this, 40);
+    this.wood = new Cards(this, this.lite ? 1500 : 9000, true); this.town = new Cards(this, 420); this.folk = new Cards(this, 40); this.wild = new Cards(this, this.lite ? 90 : 220);
+    this.fauna = new Fauna(this, (x, z) => [T.lon0 + x / WK * (T.lon1 - T.lon0), T.lat1 - z / HK * (T.lat1 - T.lat0)]);
     const arrow = bake([[cyl(.02, .02, 1, 5), '#e8d7a8', 0, 0, 0, 1, 1, 1, Math.PI / 2]]); this.arrows = Array.from({ length: 14 }, () => mesh(arrow));
     this.flagG = flagGeo(); this.flags = [];
     const inst = (g, n, m = M) => { const o = new THREE.InstancedMesh(g, m, n); o.count = 0; o.frustumCulled = false; this.scene.add(o); return o; }, TN = this.lite ? 400 : 2600;
@@ -170,11 +172,11 @@ export class View3D {
   pick(px, py) { const o = this.cam.position, d = new THREE.Vector3(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.cam).sub(o).normalize(); if (d.y > -.02) return null; let h = 0, x, z; for (let i = 0; i < 6; i++) { const t = (h - o.y) / d.y; x = o.x + d.x * t; z = o.z + d.z * t; h = this.height(x, z); } return { x, z }; }
   setFlags(list) { this.flags.forEach(f => this.scene.remove(f)); this.flags = list.map(p => { const m = new THREE.Mesh(this.flagG, this.lam); m.position.set(p.x, 0, p.z); this.scene.add(m); return m; }); }
   plant() { // 見えている範囲に木を立てる。森は密に、野はまばらに
-    const v = this.v, L = this.lite, R = L ? 19 : 48, g = Math.max(.55, v.d / (L ? 27 : 70)), sb = Math.round(this.sunA * 5), fx = v.x - Math.sin(v.yaw) * v.d * .18, fz = v.z - Math.cos(v.yaw) * v.d * .18, ci = Math.round(fx / g / 4) * 4, cj = Math.round(fz / g / 4) * 4, W = this.w4, k = `${ci},${cj},${g.toFixed(1)},${sb},${W.map(x => Math.round(x * 12))},${this.sites.length}`; if (k === this.tk) return; this.tk = k;
-    const H = this.shT, C = this.wood; C.reset(); let n = 0; const h1 = (a, b) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1, h2 = (a, b) => Math.abs(Math.sin(a * 39.35 + b * 11.13) * 24634.63) % 1, near = this.sites.filter(o => Math.hypot(o.x - v.x, o.z - v.z) < v.d * 2);
+    const v = this.v, L = this.lite, R = L ? 19 : 48, g = Math.max(.55, v.d / (L ? 27 : 70)), sb = Math.round(this.sunA * 5), fx = v.x - Math.sin(v.yaw) * v.d * .18, fz = v.z - Math.cos(v.yaw) * v.d * .18, ci = Math.round(fx / g / 4) * 4, cj = Math.round(fz / g / 4) * 4, W = this.w4, k = `${ci},${cj},${g.toFixed(1)},${sb},${W.map(x => Math.round(x * 12))},${this.sites.length},${this.fauna.key}`; if (k === this.tk) return; this.tk = k;
+    const H = this.shT, C = this.wood; C.reset(); let n = 0; const h1 = (a, b) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1, h2 = (a, b) => Math.abs(Math.sin(a * 39.35 + b * 11.13) * 24634.63) % 1, herd = this.fauna.spots(), hr = v.d * .052, near = this.sites.filter(o => Math.hypot(o.x - v.x, o.z - v.z) < v.d * 2);
     if (v.d < 130) for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
       const e = Math.hypot(i, j) / R; if (e > 1) continue; const a = ci + i, b = cj + j, r = h1(a, b), q = h2(a, b), x = (a + r) * g, z = (b + q) * g, w = this.raw(x, z); if (w[1] < .5 || w[2] > -.3) continue;
-      const m = w[0] * w[0] / 26, gr = Math.sin(x * .9 + Math.sin(z * .7) * 2) * Math.sin(z * .8 + Math.sin(x * .6) * 2), f = Math.max(0, Math.min(1, (m - 18) / 60)), p = (.03 + .16 * Math.max(0, gr - .3) + .85 * f) * (1 - Math.max(0, e - .6) * 2.4) * (v.d > 90 ? (130 - v.d) / 40 : 1), u = h1(b * 1.7 + 3, a * 1.3); if (u > p) continue; if (near.some(o => Math.abs(o.x - x) < v.d * .13 && Math.abs(o.z - z) < v.d * .10)) continue;
+      const m = w[0] * w[0] / 26, gr = Math.sin(x * .9 + Math.sin(z * .7) * 2) * Math.sin(z * .8 + Math.sin(x * .6) * 2), f = Math.max(0, Math.min(1, (m - 18) / 60)), p = (.03 + .16 * Math.max(0, gr - .3) + .85 * f) * (1 - Math.max(0, e - .6) * 2.4) * (v.d > 90 ? (130 - v.d) / 40 : 1), u = h1(b * 1.7 + 3, a * 1.3); if (u > p) continue; if (near.some(o => Math.abs(o.x - x) < v.d * .13 && Math.abs(o.z - z) < v.d * .10)) continue; if (herd.some(o => Math.abs(o.x + hr * .4 - x) < hr * 1.3 && Math.abs(o.z + hr * .35 - z) < hr)) continue;
       const y = this.height(x, z), y2 = (r * 7 + q * 5) % 1, s8 = (r * 13 + q * 3) % 1; let ss = 0, c = W[0]; while (ss < 3 && s8 > c) c += W[++ss];
       const dec = y2 < .34 + m / 2600, pn = !dec && y2 > .86, cd = !dec && !pn && m > 260 && y2 > .70, kind = dec ? (ss === 0 ? (q > .93 ? 't_sk' : 't_sp') : ss === 1 ? 't_su' : ss === 2 ? (r > .45 ? 't_a1' : 't_a2') : 't_wi') : pn ? (r > .5 ? 't_p0' : 't_p1') : cd ? 't_c' : `t_e${(q * 3) | 0}`, sz = Math.max(v.d, 14) * (L ? .0042 : .0027) * (.75 + q * .55) * (f > .5 ? 1.05 : .95), t = .84 + r * .3;
       const tn = { t_sk: [.74, .72, .74], t_a1: [.70, .82, .90], t_a2: [.74, .80, .85], t_su: [.86, .80, .95], t_sp: [.84, .78, .92] }[kind] || [.94, .92, 1]; C.add(kind, x, y, z, sz, q > .5, t * tn[0], t * tn[1], t * tn[2]); if (f < .55 && n < H.instanceMatrix.count) this.cast(H, n++, x, z, sz * 3, .9);
@@ -209,7 +211,7 @@ export class View3D {
   render(dt) {
     this.t += dt; const v = this.v, u = this.mat.uniforms, t = this.t; this._v = this._v || new THREE.Vector3(); this._m = this._m || new THREE.Matrix4(); this._c2 = this._c2 || new THREE.Color(); this.aim(); this.light(); this.hamlet();
     const R = Math.min(1300, v.d * 3.6), st = R / this.N * .9; u.uR.value = R; u.uC.value.set(Math.round(v.x / st) * st, Math.round(v.z / st) * st); u.uT.value = t; u.uD.value = v.d; u.uStorm.value += ((this.storm ? 1 : 0) - u.uStorm.value) * Math.min(1, dt * 2);
-    this.plant(); const p = this.party, s = Math.min(v.d * .017, 5), y = this.height(p.x, p.z), rough = 1 + u.uStorm.value * 2.5; let sn = 0; u.uFire.value.set(p.x, p.z, p.hide || p.boat ? 0 : u.uNight.value);
+    this.fauna.scan(); this.plant(); const p = this.party, s = Math.min(v.d * .017, 5), y = this.height(p.x, p.z), rough = 1 + u.uStorm.value * 2.5; let sn = 0; u.uFire.value.set(p.x, p.z, p.hide || p.boat ? 0 : u.uNight.value);
     const C = this.folk, sy = Math.sin(v.yaw), cy = Math.cos(v.yaw), L = [], tw = (dx, dz) => { const r = dx * cy - dz * sy, a = -(dx * sy + dz * cy); return [r, a]; }, face = (k, x, z, ang, q, i) => { const [r, a] = tw(Math.sin(ang), Math.cos(ang)), fl = r < 0, e = Math.max(0, Math.min(4, Math.round(Math.atan2(a, Math.abs(r)) / (Math.PI / 4)) + 2)); L.push([x * sy + z * cy, i ? k + (a > .15 ? '_b' : '_a') : k + e, x, z, q, fl]); }; C.reset();
     const F = this.foe, q = F ? Math.min(1, F.t = (F.t || 0) + dt * .8) : 0, U = s * 1.35; C.o.position.y = 0;
     if (!p.hide) {
@@ -219,7 +221,7 @@ export class View3D {
     }
     L.sort((a, b) => a[0] - b[0]).forEach(([, k, x, z, q2, f], i) => C.add(k, x, this.height(x, z) + (k[0] === 'p' ? (p.go ? Math.abs(Math.sin(t * 6 + x * 9)) * .07 * s : 0) : s * .07 * Math.sin(t * 1.7 + x) * rough), z, q2, f)); C.done();
     this.arrows.forEach((m, i) => { m.visible = F?.mode === 'arrow'; if (!m.visible) return; const a = i * 2.4, f = (t * .9 + i * .137) % 1, d = s * 6 * (1 - f); m.position.set(p.x + Math.sin(a) * d, this.height(p.x, p.z) + s * (.8 + 7 * f * (1 - f)), p.z + Math.cos(a) * d); m.lookAt(p.x + Math.sin(a) * (d - s), this.height(p.x, p.z) + s * (.8 + 7 * (f + .16) * (1 - f - .16)), p.z + Math.cos(a) * (d - s)); m.scale.setScalar(s); });
-    const vs = Math.max(.32, Math.min(v.d * .0088, 4) / (1 + Math.max(0, v.d - 60) / 110)); this.shP.count = sn; this.shP.instanceMatrix.needsUpdate = true; this.towns(vs); { const S = u.uSunC.value, A = u.uAmb.value, pt = Math.atan2(this.cam.position.y - y, Math.hypot(this.cam.position.x - v.x, this.cam.position.z - v.z)); for (const c of [this.wood, this.town, this.folk]) { c.m.uniforms.uLit.value.set(S.x * .60 + A.x, S.y * .60 + A.y, S.z * .60 + A.z).multiplyScalar(c === this.wood ? 1.6 : 1.04); c.m.uniforms.uTan.value = 1 / Math.tan(Math.max(.35, pt)); } }
+    const vs = Math.max(.32, Math.min(v.d * .0088, 4) / (1 + Math.max(0, v.d - 60) / 110)); this.shP.count = sn; this.shP.instanceMatrix.needsUpdate = true; this.towns(vs); this.fauna.draw(this.wild, dt, Math.min(v.d * (this.lite ? .021 : .0185), 5)); { const S = u.uSunC.value, A = u.uAmb.value, pt = Math.atan2(this.cam.position.y - y, Math.hypot(this.cam.position.x - v.x, this.cam.position.z - v.z)); for (const c of [this.wood, this.town, this.folk, this.wild]) { c.m.uniforms.uLit.value.set(S.x * .60 + A.x, S.y * .60 + A.y, S.z * .60 + A.z).multiplyScalar(c === this.wood ? 1.6 : c === this.wild ? 1.3 : 1.04); c.m.uniforms.uTan.value = 1 / Math.tan(Math.max(.35, pt)); } }
     const px = this.h * this.pr / (2 * Math.tan(21 * Math.PI / 180)), nt = u.uNight.value;
     for (const [o, on] of [[this.smoke, v.d < 170], [this.fires, nt > .02]]) { o.visible = on && this.sites.length > 0; if (o.visible) { const q = o.material.uniforms; q.uT.value = t; q.uPx.value = px; q.uV.value = vs; } }
     { const q = .9 - nt * .62; this.smoke.material.uniforms.uC.value.set(q, q, q * 1.02); this.smoke.material.uniforms.uA.value = .42; this.fires.material.uniforms.uC.value.set(1, .56, .18); this.fires.material.uniforms.uA.value = nt * .95; }
