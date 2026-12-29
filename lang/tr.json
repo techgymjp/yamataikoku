@@ -1,0 +1,903 @@
+{
+ "ui": {
+  "title": "Yamatai Yolu: Kraliçenin Kayıp Başkenti",
+  "start": "Yola çık",
+  "cont": "Devam et",
+  "restart": "Yolculuğa baştan başla",
+  "howto": "Nasıl oynanır",
+  "close": "Kapat",
+  "lang": "Dil",
+  "loading": "Yükleniyor",
+  "loadfail": "Yüklenemedi. Bağlantınızı kontrol edip sayfayı yeniden açın.",
+  "sea": "Deniz",
+  "land": "Kara",
+  "left": "Kalan süre",
+  "of": "{a}/{b} gün",
+  "days": "{n} gün",
+  "food": "Yiyecek",
+  "vigor": "Güç",
+  "silk": "İpek",
+  "trust": "Güven",
+  "time": "Gün",
+  "pause": "Duraklat",
+  "resume": "Sürdür",
+  "paused": "Duraklatıldı",
+  "fast": "Hızlı",
+  "normal": "Normal",
+  "here": "Konum",
+  "zin": "Yaklaş",
+  "zout": "Uzaklaş",
+  "mute": "Sesi kapat",
+  "unmute": "Sesi aç",
+  "mapAria": "Üçüncü yüzyılın tahmini arazisinin üç boyutlu haritası. Bir yer seçince yol görünür",
+  "tabTrip": "Gezi",
+  "tabRoute": "Güzergâh",
+  "tabRead": "Yorum",
+  "tabNotes": "Notlar",
+  "tabCrew": "Heyet",
+  "next": "Sıradaki hedef",
+  "showRoute": "Yolu gör",
+  "goalFind": "Aranan",
+  "goalQueen": "Kraliçenin başkenti",
+  "goalHint": "Geriye 1300 li'den fazla kaldı. Toprakları inceleyin ve burası dediğiniz yere bayrağı dikin.",
+  "toPlace": "Hedef: {p}",
+  "unknown": "Adsız köy",
+  "wild": "Kırlar",
+  "water": "Su üstü",
+  "bySea": "Tekneyle git",
+  "bySeaLand": "Tekne ve yaya git",
+  "byLand": "Yürüyerek git",
+  "about": "Yaklaşık {n} gün · {k} km",
+  "cancel": "Vazgeç",
+  "noway": "Oraya giden yol yok.",
+  "lowfood": "Yiyecek yetmiyor. Önceden satın alın ya da yolda balık tutun.",
+  "moving": "Yoldasınız. Hedef: {p}.",
+  "movingUnknown": "Bilinmeyen topraklara gidiyorsunuz.",
+  "stop": "Burada dur",
+  "onboat": "Teknede",
+  "camp": "Konak yeri",
+  "tapmap": "Haritada bir yer seçin; yol ve gün sayısı görünür.",
+  "aSurvey": "Bu toprağı incele",
+  "aSurveyS": "Eski metinle karşılaştır",
+  "aSurveyed": "İncelendi",
+  "aWalk": "Köyü gez, âdetleri gör",
+  "aBuy": "Pazardan yiyecek al",
+  "aBuyS": "1 top ipek = {n} günlük yiyecek",
+  "aRest": "Dinlen",
+  "aRestS": "1 gün. Güç döner, hastalık geçer",
+  "aBone": "Kemik yakıp deniz falına bak",
+  "aCamp": "Balık tut, ot topla",
+  "aCampS": "1 gün. Yiyecek artar",
+  "calm": "sakin",
+  "rough": "dalgalı",
+  "omen": "Önümüzdeki {n} gün deniz {a}. Sonraki dört gün: {b}.",
+  "boneT": "Kemik falı",
+  "boneP": "Kemikte beliren çatlakları okuyorsunuz.",
+  "flag": "Bayrağı buraya dik",
+  "flagS": "Burayı kraliçenin başkenti say, yolculuğu bitir",
+  "flagSea": "Bayrak dikmek için karaya çıkın.",
+  "flagQ": "Burayı Yamatai ülkesi sayıyor musunuz?",
+  "flagP": "Bayrağı dikince yolculuk burada biter.",
+  "flagYes": "Bayrağı dik",
+  "flagNo": "Aramaya devam",
+  "go": "Yola devam",
+  "enter": "Ülkeye gir",
+  "depart": "Hareket et",
+  "added": "Gezi notlarına eklendi.",
+  "by": "Görevli: {p}",
+  "textLi": "Metin",
+  "measured": "Ölçülen",
+  "li": "{n} li'den fazla",
+  "liX": "{n} li",
+  "km": "yaklaşık {n} km",
+  "perLi": "1 li ≈ {n} m",
+  "orderNote": "Kayıttaki sıraya göre önce buradan geçilir: {p}.",
+  "arrived": "Vardınız: {p}",
+  "here2": "Burası: {p}",
+  "nowIs": "Bugünkü yeri: {p}.",
+  "korea": "Han topraklarında bir iskele. Eyalet elçilerine alışkınlar; su ve pirinç hazır.",
+  "village": "Yedi ülkenin ötesinde ayrıntısı yazılmamış ülkeler var.",
+  "smoke": "Köyün dumanı görünüyor",
+  "quiet": "Sakin bir gündü",
+  "poorRice": "Tarla az, pirinç pahalı",
+  "seaOver": "Deniz yolu kayıttaki on günü aştı",
+  "landOver": "Kara yolu kayıttaki bir ayı aştı",
+  "healed": "Köyde dinlenildi, hastalık geçti",
+  "kuyaX": "Wa denizcileri ve kıçta oturan \"jisai\" tekneye alındı. Pirinç de yüklendi.",
+  "itoX": "Baş denetçi yükü yokladı. Kraliçeye gidecek ferman ve armağanlarda tek bir hataya bile yer yok.",
+  "openT": "Daifang eyaleti",
+  "openP": "Siz Wei'nin memuru, Jianzhong subayı Ti Jun'sunuz. Valinin buyruğuyla fermanı ve altın mührü Wa kraliçesine götürüyorsunuz.",
+  "openP2": "Önce kayıtta geçen yedi ülkeyi sırayla dolaşın. Yolculuk kırk gün sürer. Bir gün bir dakikada geçer.",
+  "p2T": "Geriye 1300 li'den fazla",
+  "p2P": "Eyaletten Fumi'ye 10.700 li'den, kraliçenin ülkesine 12.000 li'den fazla. Geriye 1300 li'den biraz fazlası kalıyor.",
+  "p2A": "Yolda ölçülen li ile: yaklaşık {n} km",
+  "p2B": "Wei'nin resmî li'si ile: yaklaşık 560 km",
+  "p2C": "Hangi li ile yazıldı? Güney gerçekten güney mi? Buradan sonra özgürce gezin ve başkent dediğiniz yere bayrak dikin.",
+  "p2Go": "Kraliçenin başkentini ara",
+  "fallT": "Güç tükendi",
+  "fallP": "Heyet kımıldayamaz oldu. Yöre halkının yardımıyla iki gün şurada kaldınız: {p}.",
+  "fallA": "Ayağa kalk",
+  "sickT": "Biri ateşlendi",
+  "sickP": "Yüksek ateş: {p}. Bu hâlde görev yapılamaz.",
+  "sickA": "Bir gün dinlendir",
+  "sickAr": "Ateş düştü. Yeniden yürünebilir.",
+  "sickB": "Tahtırevanla taşı",
+  "sickBr": "Sonraki köyde dinlendirilene kadar hasta görevini yapamaz.",
+  "routeT": "Yol kaydı",
+  "routeSum": "Gidilen: {a} / 12.000+ li",
+  "routeAvg": "Ölçüme göre 1 li ortalama {n} m",
+  "routeNote": "Wei'nin resmî li'si yaklaşık 434 m'dir. Güzergâh kaydındaki li daha kısadır, yönler de gerçeğe uymaz. Yamatai tartışması bu tutarsızlıktan doğdu.",
+  "remain": "Kalan 1300+ li",
+  "coast": "Kıyı boyunca deniz yolu",
+  "cross": "Deniz geçişi",
+  "walkway": "Kara yolu",
+  "readT": "Eski metin nasıl okunmalı?",
+  "readLock": "Fumi'ye varınca kalan 1300 li'nin nasıl okunacağını seçip başkentin olabileceği alanı haritaya çizebilirsiniz.",
+  "readP": "Seçtiğiniz okumaya göre başkentin olabileceği alan haritada altın renginde çizilir.",
+  "rDist": "Uzaklık",
+  "rLi": "Yolda ölçülen li ile say (yaklaşık {n} km)",
+  "rWei": "Wei'nin resmî li'si ile say (yaklaşık 560 km)",
+  "rDay": "Kalan kara günlerinde yürünebilen yere kadar",
+  "rDir": "Yön",
+  "rAny": "Yön fark etmez",
+  "rS": "Kayıttaki gibi güney",
+  "rE": "\"Güney\" aslında \"doğu\"",
+  "rShow": "Alanı haritada göster",
+  "evid": "İncelenen yerler",
+  "evidNone": "Henüz yok. Bir ülke ya da köye varınca \"Bu toprağı incele\"yi seçin.",
+  "notesT": "Gezi notları",
+  "notesLeft": "Henüz görülmemiş kayıt sayısı: {n}.",
+  "cRoute": "Güzergâh",
+  "cCustom": "Âdetler",
+  "cState": "Yönetim",
+  "cEnvoy": "Elçiler",
+  "crewT": "Elçilik heyeti",
+  "ill": "Hasta yatıyor",
+  "jisaiT": "Jisai",
+  "jisaiP": "Geminin selametini üstlenen Wa'lı",
+  "jisaiGone": "Gemiden indi",
+  "goodsT": "Emanetler",
+  "goodsP": "Ferman, mor kordonlu altın mühür, yüz tunç ayna, beş chi'lik iki kılıç, sekiz liang altın. Hepsi kraliçeye gidecek; kullanılamaz.",
+  "flagsT": "Diktiğiniz bayraklar",
+  "flagsNone": "Henüz yok.",
+  "quit": "Bu yolculuğu bırak, baştan başla",
+  "quitQ": "Baştan başlansın mı?",
+  "quitP": "Bu yolculuğun kaydı silinir. Diktiğiniz bayraklar kalır.",
+  "quitY": "Baştan başla",
+  "stormT": "Fırtına",
+  "stormP": "Gök yarılıyor, dalgalar tekneyi havaya kaldırıyor. Denizciler kıça üşüşüyor: \"Jisai yasaklara uymadı. Denize atın!\"",
+  "stormP2": "Gök yarılıyor, dalgalar tekneyi havaya kaldırıyor. Kıçta artık jisai yok.",
+  "st1": "Denizcileri yatıştır, jisai'yi koru",
+  "st1s": "Çok güç harcanır",
+  "st1r": "Baş elçi kıçın önüne dikildi: \"Bu adamın suçu yok.\" Az sonra rüzgâr dindi.",
+  "st2": "Yükü atıp tekneyi hafiflet",
+  "st2s": "Yiyecek ve ipek gider",
+  "st2r": "Pirinç çuvalları ve ipek dalgalara karıştı. Tekne dalganın sırtına bindi.",
+  "st3": "Jisai'yi ilk kıyıda indireceğine söz ver",
+  "st3s": "Bundan sonra fırtına zararı artar",
+  "st3r": "Denizciler geri çekildi. Ama teknede uğursuzluğu üstlenecek kimse kalmadı.",
+  "st4": "Yelkeni indirip dayan",
+  "st4r": "Durmadan su boşaltarak dalgaları güç bela aştınız.",
+  "stGo": "Yelkeni onarıp ilerle",
+  "pirT": "Korsanlar!",
+  "pirP": "Ada ardından iki kara kayık, kürekleri uyum içinde yaklaşıyor. Hedefleri aynalar ve ipek.",
+  "banT": "Haydutlar!",
+  "banP": "Otlar yarıldı; yüzlerini bezle örtmüş adamlar yolu kesti. Hedefleri aynalar ve ipek.",
+  "fFight": "Savaş",
+  "fPay": "2 top ipek verip geçiş iste",
+  "fRun": "Kaç",
+  "fRunS": "Güç ne kadar yüksekse kaçış o kadar kolay",
+  "fPayR": "Haydutlar ipeği kapışa kapışa uzaklaştı.",
+  "fRunOk": "Yükü koruyarak kaçmayı başardınız.",
+  "fRunNg": "Yetiştiler. Savaşmaktan başka çare yok.",
+  "fRound": "Düşmanı izleyip karşılığını seçin",
+  "fCharge": "Düşman kılıç savurarak dosdoğru üstünüze geliyor",
+  "fArrow": "Düşman yaylarını geriyor, ok yağdıracak",
+  "fWait": "Düşman durdu, bir araya toplanıp sıradaki hamleyi konuşuyor",
+  "fSpear": "Mızrak uzat",
+  "fShield": "Kalkan diz",
+  "fBow": "Ok at",
+  "fGood": "Tam isabet",
+  "fBad": "Oyuna geldiniz",
+  "fLate": "Siz duraksarken darbe indi",
+  "fFoe": "Düşman gücü",
+  "fWinT": "Düşman püskürtüldü",
+  "fWinP": "Haydutlar yüklerini atıp dağıldı. Muhafız başı soluklanıp güldü.",
+  "fLoseT": "Yük yağmalandı",
+  "fLoseP": "Haydutlar yükü kapıp kayboldu. Yalnız ferman ve altın mühür korunabildi.",
+  "gateT": "Kraliçenin başkenti",
+  "gateP": "Burayı kraliçenin başkenti sayıp bayrağı diktiniz. Gözetleme kuleleri ve kazık surlar görünüyor, kapı ağır ağır açılıyor.",
+  "timeT": "Kırk gün doldu",
+  "timeP": "On gün deniz, bir ay kara. Kayıttaki süre tükendi. Heyet bu toprağı kraliçenin başkenti sayıp bayrağı dikti.",
+  "gateA": "Saraya ilerle",
+  "queenT": "Perdenin ardında",
+  "queenP": "Perdenin ardında bir ayna soluk soluk parladı. Yalnızca bir gölge seçiliyor. Tek bir erkek kraliçenin sözünü iletmeye çıkıyor: \"Uzak denizleri aşıp geldiniz, hoş geldiniz.\"",
+  "queenA": "Fermanı ve altın mührü sun",
+  "wangT": "Wei dostu Wa kraliçesi",
+  "wangA": "Dönüş raporunu yaz",
+  "resT": "Dönüş raporu",
+  "resMine": "Benim Yamatai'm",
+  "resNear": "{p}: yaklaşık {n} km, yön: {d}",
+  "resAt": "{p}",
+  "resTheory": "Buraya yakın kuram",
+  "resNoTheory": "Yamatai'yi bu çevreye yerleştiren güçlü bir kuram görünmüyor. Belki de yeni bir kuramın başlangıcıdır.",
+  "resFit": "Metinle uyum {a}/{b}",
+  "resStop": "Fumi'ye varmadan günler tükendi.",
+  "k1": "Kalan 1300+ li",
+  "k1r": "Fumi'den yaklaşık {n} km. 1 li ≈ {m} m",
+  "k2": "Güneye varılır",
+  "k2r": "Fumi'den yön: {d}",
+  "k3": "Denizde on gün",
+  "k4": "Karada bir ay",
+  "k34r": "{n} gün",
+  "k5": "Doğu denizinin ötesinde yine ülke var",
+  "k6": "Güneyinde Kunu ülkesine yer var",
+  "yes": "Uyuyor",
+  "near": "Aşağı yukarı",
+  "no": "Uymuyor",
+  "resDist": "Gidilen yol",
+  "resNotes": "Gezi notları",
+  "resOpen": "Yamatai'nin yeri bugün hâlâ kesinleşmiş değil.",
+  "after": "Sonrası",
+  "share": "Sonucu paylaş",
+  "copy": "Metni kopyala",
+  "copied": "Kopyalandı",
+  "shareX": "X'te paylaş",
+  "viewMap": "Haritayı gör",
+  "playAgain": "Yeniden yola çık",
+  "shareText": "Benim bulduğum Yamatai: 【{p}】! Denizde {s} gün, karada {l} gün, metinle uyum {a}/{b}. Sen bayrağını nereye dikersin?",
+  "friend": "Arkadaşın tahmini",
+  "friendT": "Gelen bayrak"
+ },
+ "dir": [
+  "kuzey",
+  "kuzeydoğu",
+  "doğu",
+  "güneydoğu",
+  "güney",
+  "güneybatı",
+  "batı",
+  "kuzeybatı"
+ ],
+ "crew": {
+  "sei": [
+   "Baş elçi Ti Jun",
+   "Ferman ve mühür onda"
+  ],
+  "yaku": [
+   "Tercüman",
+   "Dilleri birbirine bağlar"
+  ],
+  "sho": [
+   "Kâtip",
+   "Görülenleri yazar"
+  ],
+  "soku": [
+   "Ölçüm memuru",
+   "Yön ve mesafe ölçer"
+  ],
+  "bu": [
+   "Muhafız başı",
+   "Yükü ve insanları korur"
+  ],
+  "i": [
+   "Hekim",
+   "Hastalık ve yorgunluğu giderir"
+  ]
+ },
+ "how": [
+  [
+   "Amaç",
+   "Wei'nin elçilik heyeti olarak \"Wa Ülkesi Kaydı\"na dayanıp Yamatai'yi arayın. Kesin bir doğru cevap yok. \"Burası\" dediğiniz yere bayrağı dikince yolculuk biter."
+  ],
+  [
+   "İlerleyiş",
+   "Daifang eyaletinden sırayla Kuyakan, Tsushima, Iki, Matsuro, Ito, Na ve Fumi'ye gidilir. Fumi'den sonraki 1300 küsur li'de istediğiniz yere gidebilirsiniz."
+  ],
+  [
+   "Zaman",
+   "\"Denizde on gün, karada bir ay\", yola çıkıştan başkente kadarki toplam süre sayılır. Bir gün bir dakikadır. Kırk günde, yani kırk dakikada yolculuk biter ve bayrak bulunduğunuz yere dikilir. Duraklatabilir, hızlandırabilirsiniz."
+  ],
+  [
+   "Yiyecek, güç, ipek, güven",
+   "Yiyecek günde 1 azalır; bitince güç düşer. Güç tükenirse iki gün kaybedersiniz. İpek alışveriş ve pazarlıkta kullanılır. Güven, köylülerin size inancıdır."
+  ],
+  [
+   "Fırtına ve haydutlar",
+   "Denizde fırtına ve korsanlar, karada haydutlar çıkar. Saldırıya mızrakla, oka kalkanla, durakladıklarında yayla karşılık verin. Metinde \"hırsızlık yapmazlar\" denir; haydutlar oyunun kurgusudur."
+  ],
+  [
+   "Toprakları inceleme",
+   "Vardığınız ülke ve köyleri inceleyince metinle örtüşen ipuçları bulursunuz. \"Yorum\" sekmesinde li uzunluğu ve yön okumasına göre başkentin olabileceği alanı çizebilirsiniz."
+  ],
+  [
+   "Arazi hakkında",
+   "Üçüncü yüzyılın kıyı çizgisi ve nehirleri, yükselti verisi ve eski arazi araştırmalarından tahmin edildi. Dağlar görünsün diye yükseltildi. Kesin bir canlandırma değildir. Yükselti: AWS Terrain Tiles. Metin: Chen Shou, \"Üç Krallık Kayıtları\", Wei Kitabı, Doğu Barbarları bölümü, Wa maddesi. Ti Jun dışındaki heyet üyeleri kurgudur."
+  ]
+ ],
+ "howTouch": [
+  "Kontroller",
+  "Gideceğiniz yere dokunun. Haritayı tek parmakla kaydırın, iki parmakla yaklaştırıp döndürün."
+ ],
+ "howPc": [
+  "Kontroller",
+  "Gideceğiniz yere tıklayın. Sürükleyerek haritayı kaydırın, tekerlekle yaklaştırın, sağ tuşla sürükleyip döndürün. Ok tuşları, + ve − tuşları ile Enter da kullanılır."
+ ],
+ "text": {
+  "jo": [
+   "Wa halkının yaşadığı yer",
+   "Wa halkı Daifang eyaletinin güneydoğusunda, büyük denizin ortasındadır. Dağlık adalarda ülkeler ve kasabalar kurar. Eskiden yüzü aşkın ülke vardı, Han döneminde saraya gelenler oldu; bugün elçi ve tercümanla ilişki kurulanlar otuz ülkedir."
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Eyaletten Wa'ya kıyı boyunca gemiyle gidilir. Han ülkeleri geçilip kâh güneye kâh doğuya ilerlenerek Wa'nın kuzey kıyısı sayılan Kuyakan'a varılır. Yedi bin li'den fazladır."
+  ],
+  "tsushima": [
+   "Tsushima",
+   "İlk kez deniz aşılıp bin küsur li sonra Tsushima'ya varılır. Baş görevlisi hiko, yardımcısı hinamori'dir. Issız bir adadır, dört yüz li'den geniştir. Dağları sarp, ormanları sıktır; yolları kuş ve geyik patikası gibidir. Binden fazla hane vardır. İyi tarlası yoktur; deniz ürünü yer, tahıl almak için güneye ve kuzeye tekneyle giderler."
+  ],
+  "iki": [
+   "Iki",
+   "Yine güneye doğru bin li'den fazla deniz aşılır. Denizin adı Hanhai'dir. Iki ülkesine varılır. Görevlileri yine hiko ve hinamori'dir. Üç yüz li'liktir, bambu ve ağaç çalılıkları çoktur. Üç bin kadar aile vardır. Biraz tarlası olsa da yetmez; burada da tahıl almaya güneye ve kuzeye gidilir."
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Yine deniz aşılıp bin küsur li sonra Matsuro'ya varılır. Dört binden fazla hane dağla deniz arasında yaşar. Ot ve ağaç öyle sıktır ki yürürken öndeki görülmez. Balık ve deniz kulağı yakalamayı severler; derin sığ demeden herkes dalıp toplar."
+  ],
+  "ito": [
+   "Ito",
+   "Güneydoğuya karadan beş yüz li gidilince Ito'ya varılır. Baş görevli niki, yardımcılar semoko ve hekoko'dur. Binden fazla hane vardır. Kuşaklardır kralları olmuştur; hepsi kraliçe ülkesine bağlıdır. Eyalet elçileri gidip gelirken hep burada konaklar."
+  ],
+  "na": [
+   "Na",
+   "Güneydoğuya yüz li gidilince Na ülkesine varılır. Baş görevli shimako, yardımcı hinamori'dir. Yirmi binden fazla hane vardır."
+  ],
+  "fumi": [
+   "Fumi",
+   "Doğuya yüz li gidilince Fumi ülkesine varılır. Baş görevli tamo, yardımcı hinamori'dir. Binden fazla aile vardır."
+  ],
+  "toma": [
+   "Toma",
+   "Güneye gidilerek Toma ülkesine varılır. Gemiyle yirmi gündür. Baş görevli mimi, yardımcı miminari'dir. Elli bin kadar hane vardır."
+  ],
+  "yama": [
+   "Yamatai",
+   "Güneye gidilerek Yamatai (metinde Yamaichi) ülkesine varılır; kraliçenin başkent kurduğu yerdir. Denizde on gün, karada bir aydır. Baş görevli ikima, sonra mimasho, mimakaki ve nakatei gelir. Yetmiş bin kadar hane vardır."
+  ],
+  "li": [
+   "12.000 li'den fazla",
+   "Eyaletten kraliçe ülkesine on iki bin li'den fazladır. (Fumi'ye kadarki mesafeler toplanınca 10.700 li'den fazla eder. Geriye 1300 li'den biraz fazlası kalır.)"
+  ],
+  "bou": [
+   "Yirmi bir yan ülke",
+   "Kraliçe ülkesinin kuzeyindekilerin hane sayısı ve yolu kabaca yazılabilir, öteki ülkeler ise uzaktır, ayrıntısı bilinmez. Shima'dan Na'ya yirmi bir ülkedir; kraliçenin sınırı burada biter."
+  ],
+  "kunu": [
+   "Kunu",
+   "Onun güneyinde Kunu ülkesi vardır. Başında bir erkek kral bulunur, görevlileri arasında Kukochihiku vardır. Kraliçeye boyun eğmez."
+  ],
+  "kaikei": [
+   "Kuaiji ve Dongye'nin doğusu",
+   "Yol hesaplanırsa burası tam Kuaiji ve Dongye'nin doğusuna düşmelidir."
+  ],
+  "higashi": [
+   "Doğu denizinin ötesi",
+   "Kraliçe ülkesinin doğusunda, bin li'den fazla deniz aşınca yine ülkeler vardır. Hepsi Wa soyundandır."
+  ],
+  "shuju": [
+   "Cüceler, Çıplaklar ve Kara Dişliler",
+   "Onun güneyinde boyu üç dört chi olan insanların yaşadığı Cüceler Ülkesi vardır. Kraliçe ülkesinden dört bin li'den uzaktır. Daha güneydoğuda Çıplaklar Ülkesi ile Kara Dişliler Ülkesi bulunur; gemiyle bir yıl sürdüğü söylenir."
+  ],
+  "meguri": [
+   "Wa toprağını dolaşınca",
+   "Wa toprağı hakkındaki bilgiler birleştirilince, deniz içindeki adalar üzerinde kimi ayrı kimi sıra sıra uzandığı, çevresini dolaşınca beş bin li kadar tuttuğu görülür."
+  ],
+  "bunshin": [
+   "Yüzde ve bedende dövme",
+   "Erkekler, büyük küçük, yüzlerine ve bedenlerine dövme yapar. Balık ve kabuklu için dalarken büyük balıkları ve su kuşlarını uzak tutmak içindi, zamanla süs oldu. Ülkeden ülkeye sağda solda oluşu ve büyüklüğü değişir, mevkiye göre de fark vardır."
+  ],
+  "koromo": [
+   "Giysi ve saç",
+   "Erkekler başlık takmaz, topuzları görünür; başlarına pamuklu bez sararlar. Giysileri geniş kumaşların bağlanmasından ibarettir, neredeyse hiç dikilmez. Kadınlar saçlarını salar, arkada kıvırıp bağlar. Giysileri tek kat bir örtü gibidir; ortasında delik açılır, baştan geçirilir."
+  ],
+  "ine": [
+   "Pirinç ve ipek böceği",
+   "Pirinç ve rami eker, dut yetiştirip ipek böceği beslerler. İplik eğirip ince keten benzeri bez, ipek ve ipek pamuğu yaparlar."
+  ],
+  "gyuba": [
+   "Öküzsüz, atsız toprak",
+   "Bu toprakta öküz, at, kaplan, leopar, koyun ve saksağan yoktur."
+  ],
+  "hei": [
+   "Mızrak, kalkan, ahşap yay",
+   "Silahları mızrak, kalkan ve ahşap yaydır. Yayın altı kısa, üstü uzundur. Bambu oklara demir ya da kemik uç takarlar."
+  ],
+  "hadashi": [
+   "Çiğ sebze, yalın ayak, zencefre",
+   "Wa toprağı ılıktır, kış yaz çiğ sebze yenir. Herkes yalın ayaktır. Evlerde odalar vardır; ana baba ve kardeşler ayrı yerlerde uyur. Bedenlerine zencefre ve kızıl boya sürerler; bu, Orta Ülke'de pudra sürmek gibidir."
+  ],
+  "teshoku": [
+   "Ayaklı kap ve elle yemek",
+   "Yiyip içerken yüksek ayaklı kaplar kullanır, elle yerler."
+  ],
+  "mo": [
+   "Yas ve suda arınma",
+   "Ölü tabuta konur ama dış sanduka yoktur. Toprak yığıp mezar tepesi yaparlar. On günden fazla yas tutulur, bu sürede et yenmez. Yas sahibi ağlar, ötekiler şarkı söyleyip dans eder, içki içer. Gömme bitince aile topluca suya girip arınır."
+  ],
+  "jisai": [
+   "Jisai",
+   "Denizi aşıp Orta Ülke'ye giderken her zaman bir kişiye saçını taratmaz, bitini ayıklatmaz, giysisini kirli bıraktırır, et yedirmez, kadınlara yaklaştırmaz; yas tutan biri gibi yaşatırlar. Buna jisai denir. Yolculuk iyi geçerse ona köle ve mal verirler; hastalık çıkar ya da fırtına koparsa yasaklara uymadı diye öldürmek isterler."
+  ],
+  "sanbutsu": [
+   "İnci, yeşim, zencefre",
+   "İnci ve yeşil yeşim çıkar, dağlarında zencefre vardır. Kâfur ağacı, meşe türleri gibi ağaçlar, cüce ve okluk bambular yetişir."
+  ],
+  "shoga": [
+   "Zencefil, turunç, biber, myoga",
+   "Zencefil, tachibana turuncu, Japon biberi ve myoga vardır, ama yemeğe tat vermek için kullanmayı bilmezler. Maymunlar ve kara sülünler yaşar."
+  ],
+  "boku": [
+   "Kemik falı",
+   "Bir işe başlarken ya da yola çıkarken kemik yakıp uğuruna bakarlar. Önce neyin sorulduğunu söylerler. Sözleri Orta Ülke'nin kaplumbağa kabuğu falına benzer; ateşin açtığı çatlaklardan belirtiyi okurlar."
+  ],
+  "sake": [
+   "İçkiye düşkünlük",
+   "Toplantılarda davranışta baba oğul, erkek kadın ayrımı yoktur. İnsanlar içkiyi sever."
+  ],
+  "haku": [
+   "El çırparak selam",
+   "Büyüklere saygı gösterirken yalnızca el çırparlar; bu diz çöküp selamlamanın yerini tutar. Uzun yaşarlar; yüz, seksen, doksan yaşında olanlar vardır."
+  ],
+  "ho": [
+   "Hırsızlık yok, dava az",
+   "Hırsızlık yapmazlar, davaları azdır. Yasayı çiğneyenin suçu hafifse karısı ve çocukları, ağırsa bütün evi ve soyu elinden alınır. Mevki sırası vardır; alttakiler üsttekilere uyar."
+  ],
+  "michi": [
+   "Yolda karşılaşınca otlara çekilmek",
+   "Sıradan biri yolda bir büyükle karşılaşınca geri geri otların arasına girer. Söz iletirken çömelir ya da diz çöker, saygıyla iki elini yere koyar. Karşılık sesi \"ai\"dir; \"baş üstüne\" demek gibidir."
+  ],
+  "ichi": [
+   "Vergi ve pazar",
+   "Vergi toplarlar; bunun için büyük ambarlar vardır. Her ülkede pazar kurulur, herkes elinde olmayanı değiş tokuşla alır. Denetimi daiwa adlı görevliye verilmiştir."
+  ],
+  "sotsu": [
+   "Baş denetçi",
+   "Kraliçe ülkesinin kuzeyine özel olarak bir baş denetçi konmuştur; ülkeler ondan çekinir. Daima Ito'da görev yapar; Orta Ülke'deki eyalet müfettişi gibidir."
+  ],
+  "tsu": [
+   "İskelede yoklama",
+   "Kral başkente, Daifang eyaletine ya da Han ülkelerine elçi gönderdiğinde ve eyalet elçileri Wa'ya geldiğinde, hepsinin yükü limanda yoklanır. Yazı ve armağanlar kraliçeye ulaştırılırken hataya izin yoktur."
+  ],
+  "himiko": [
+   "Himiko",
+   "Eskiden kral erkekti ve bu yetmiş seksen yıl sürdü; sonra Wa karıştı, yıllarca savaşıldı. Bunun üzerine ortaklaşa bir kadını hükümdar yaptılar. Adı Himiko'dur. Ruhlar yoluna hizmet eder, insanların gönlünü çeler. Yaşı ilerlemiştir, kocası yoktur; küçük erkek kardeşi ülkeyi yönetmesine yardım eder."
+  ],
+  "kyu": [
+   "Saray ve gözetleme kuleleri",
+   "Kraliçe olduğundan beri onu gören azdır. Bin hizmetçi kadın hizmet eder; yalnız bir erkek yemek götürmek ve sözünü iletmek için girip çıkar. Saray ve kuleler sağlam kazık surlarla çevrilidir, silahlı kişiler sürekli nöbet tutar."
+  ],
+  "keisho": [
+   "Wei dostu Wa kraliçesi",
+   "(Ferman) Şimdi seni Wei dostu Wa hükümdarı ilan ediyor, mor kordonlu altın mührü veriyoruz. Mühürleyip Daifang valisine emanet ettik, sana teslim edecek. Halkını huzur içinde tut, sadakatle çalış."
+  ],
+  "kagami": [
+   "Yüz tunç ayna",
+   "(Ferman) Elli top beyaz ipek, sekiz liang altın, beş chi'lik iki kılıç, yüz tunç ayna, ellişer jin inci ve kurşun sülüğeni veriyoruz. Hepsini ülkendeki herkese göster; devletimizin sizi gözettiğini bilsinler."
+  ],
+  "shishi": [
+   "Zhengshi'nin birinci yılındaki elçiler",
+   "Zhengshi'nin birinci yılında (240) vali Gong Zun, Jianzhong subayı Ti Jun ile başkalarını ferman ve mühürle Wa ülkesine gönderdi; bunlar Wa kralına teslim edildi. Ayrıca altın, ipekli kumaş, brokar, yün dokuma, kılıç, ayna ve başka armağanlar bağışlandı. Wa kralı elçiyle bir mektup sunup fermandaki lütfa teşekkür etti."
+  ],
+  "sonogo": [
+   "Sonrasında Wa",
+   "Zhengshi'nin sekizinci yılında (247) kraliçe Himiko, Kunu'nun erkek kralıyla çatışıyordu. Himiko öldü ve çapı yüz adımı aşan büyük bir mezar tepesi yapıldı. Bir erkek kral geçirdiler ama ülke ona uymadı; Himiko'nun soyundan on üç yaşındaki Iyo tahta çıkarılınca ülke sonunda duruldu."
+  ]
+ },
+ "site": {
+  "taiho": [
+   "Daifang eyaleti",
+   "Güney Kore'de Seul çevresinden Hwanghae bölgesine uzanır. Haritada Hwanghae tarafında gösterilir"
+  ],
+  "mahan": [
+   "Mahan iskelesi",
+   "Güney Chungcheong kıyısı"
+  ],
+  "naju": [
+   "Yeongsan Nehri iskelesi",
+   "Güney Jeolla, Naju çevresi"
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Kore, Gimhae çevresi (Kore Yarımadası'nın güney ucu)"
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Nagasaki ili, Tsushima Adası"
+  ],
+  "iki": [
+   "Iki",
+   "Nagasaki ili, Iki Adası (Harunotsuji kalıntıları vb.)"
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Saga ili, Karatsu çevresi"
+  ],
+  "ito": [
+   "Ito",
+   "Fukuoka ili, Itoshima çevresi (Mikumo-Minamishoji kalıntıları vb.)"
+  ],
+  "na": [
+   "Na",
+   "Hakata, Fukuoka şehri (Hie-Naka kalıntıları vb.)"
+  ],
+  "fumi": [
+   "Fumi",
+   "Fukuoka ili, Kasuya'ya bağlı Umi çevresi"
+  ],
+  "shima": [
+   "Shima",
+   "Itoshima, Fukuoka"
+  ],
+  "ihaki": [
+   "Iwaki",
+   "Ukiha, Fukuoka"
+  ],
+  "iya": [
+   "Iya",
+   "Asakura, Fukuoka"
+  ],
+  "toki": [
+   "Toki",
+   "Ogi / Taku, Saga"
+  ],
+  "mina": [
+   "Mina",
+   "Kurume / Ogori, Fukuoka"
+  ],
+  "koko": [
+   "Koko",
+   "Usuki / Tsukumi, Oita"
+  ],
+  "fuko": [
+   "Fuko",
+   "Saga"
+  ],
+  "sana": [
+   "Sana",
+   "Saga"
+  ],
+  "toso": [
+   "Toso",
+   "Tosu, Saga"
+  ],
+  "sono": [
+   "Sono",
+   "Omura, Nagasaki"
+  ],
+  "haya": [
+   "Haya",
+   "Beppu / Kitsuki, Oita"
+  ],
+  "yoshi": [
+   "Kanasono",
+   "Yoshinogari, Kanzaki, Saga"
+  ],
+  "ki": [
+   "Ki",
+   "Hita, Oita"
+  ],
+  "usa": [
+   "Igo",
+   "Usa, Oita"
+  ],
+  "kina": [
+   "Kina",
+   "Oita"
+  ],
+  "yamato": [
+   "Yama",
+   "Yame / Miyama, Fukuoka"
+  ],
+  "kuji": [
+   "Kuji",
+   "Kusu / Kokonoe, Oita"
+  ],
+  "hari": [
+   "Hari",
+   "Haki (Asakura) / Chikuzen, Fukuoka"
+  ],
+  "kii": [
+   "Kii",
+   "Kiyama, Saga"
+  ],
+  "una": [
+   "Una",
+   "Bungo-Ono, Oita"
+  ],
+  "kunu": [
+   "Kunu",
+   "Kikuchi, Kumamoto"
+  ],
+  "saito": [
+   "Hyuga",
+   "Miyazaki ili, Saito şehri, Saitobaru"
+  ],
+  "makimuku": [
+   "Makimuku",
+   "Nara ili, Sakurai, Makimuku kalıntıları"
+  ],
+  "kibi": [
+   "Kibi",
+   "Okayama ili, Kurashiki, Tatetsuki kalıntıları"
+  ],
+  "awa": [
+   "Awa",
+   "Tokushima ili, Kinobe Dağı eteği"
+  ],
+  "kumamoto": [
+   "Hi",
+   "Kumamoto Ovası"
+  ],
+  "hitoyoshi": [
+   "Kuma",
+   "Kumamoto ili, Hitoyoshi Havzası"
+  ],
+  "osumi": [
+   "Osumi",
+   "Kagoshima ili, Osumi"
+  ],
+  "satsuma": [
+   "Satsuma",
+   "Kagoshima ili, Satsuma"
+  ],
+  "nagato": [
+   "Nagato",
+   "Yamaguchi ili, Shimonoseki, Ayaragi-go kalıntıları"
+  ],
+  "suo": [
+   "Suo",
+   "Yamaguchi ili, Hofu şehri"
+  ],
+  "izumo": [
+   "Izumo",
+   "Shimane ili, Izumo, Nishidani mezar tepeleri"
+  ],
+  "iyo": [
+   "Iyo",
+   "Ehime ili, Matsuyama, Bunkyo kalıntıları"
+  ],
+  "tosa": [
+   "Tosa",
+   "Kochi ili, Nankoku, Tamura kalıntıları"
+  ],
+  "tomo": [
+   "Tomo",
+   "Hiroshima ili, Fukuyama, Tomo çevresi"
+  ],
+  "harima": [
+   "Harima",
+   "Hyogo ili, Harima"
+  ],
+  "naniwa": [
+   "Naniwa",
+   "Osaka, Uemachi Platosu"
+  ],
+  "owari": [
+   "Owari",
+   "Aichi ili, Asahi kalıntıları"
+  ]
+ },
+ "survey": {
+  "yamato": "Çamurlu iç denize bakan bir plato. \"Yamato\" diye okunabilen yer adı hâlâ duruyor.",
+  "yoshi": "Çifte hendek, gözetleme kulesi ve kazık sur izleri. \"Saray, kule, sur\" anlatımıyla örtüşüyor. İpek kumaş da çıktı.",
+  "usa": "Doğuda deniz açılıyor, ötesinde Shikoku dağları görünüyor. \"Doğuda bin li'den fazla deniz aşınca yine ülke vardır.\"",
+  "saito": "Güneşin doğduğu denize bakan ılık bir plato. Kyushu'nun doğu kıyısından güneye inince varılır.",
+  "makimuku": "Dağlarla çevrili bir havza. Büyük yapı izleri ve dört bir yandan getirilmiş çanak çömlek. Yakında Hashihaka denen büyük bir mezar tepesi var.",
+  "kibi": "Adalarla dolu iç denize bakan tepede, döneminin en büyük mezarlarından biri. İçinde bol zencefre kullanılmış.",
+  "awa": "Dağdan kızıl zencefre çıkarılıyor. \"O dağlarda zencefre vardır.\"",
+  "izumo": "Köşeleri dışa uzanan büyük mezarlar sıralanıyor. Çeşitli yörelerin çömlekleri toplanmış, zencefre de kullanılmış.",
+  "ito": "Kral mezarlarından pek çok tunç ayna çıktı. Büyüklerinin çapı 46 cm'yi aşıyor.",
+  "na": "Tunç döken atölyeler sıralanıyor. Çok sonraları yakındaki Shikanoshima adasında bir altın mühür bulunacak.",
+  "iki": "Hendekle çevrili büyük bir yerleşim ve iskele izleri var.",
+  "tosa": "Uzun süre gelişmiş büyük bir yerleşim.",
+  "owari": "Doğu denizine açılan büyük bir yerleşim. Bundan ötesi doğu ülkeleri.",
+  "other": "Köy huzurlu, ama kraliçenin başkenti dedirtecek bir şey bulunamadı.",
+  "iya": "Büyük bir ırmağın kıyısında, kat kat hendeklerle çevrili bir yerleşim. Bereketli pirinç tarlaları uzanıyor."
+ },
+ "theory": {
+  "yamato": [
+   "Chikugo Yamato kuramı",
+   "Yer adı benzerliğine dayanır; sonraları Arai Hakuseki savunmuş, Meiji'den sonra da yandaş bulmuştur. Ancak yetmiş bin haneyi barındıracak büyük bir yerleşim izi bulunamamıştır."
+  ],
+  "yoshi": [
+   "Saga Yoshinogari kuramı",
+   "\"Saray, kule, sur\" anlatımıyla örtüşen hendekli yerleşim bulununca bir anda ilgi topladı. Yine de üçüncü yüzyılın ortasında parlak döneminin geçmekte olduğu görüşü de var."
+  ],
+  "usa": [
+   "Buzen Usa kuramı",
+   "Başkenti Usa Tapınağı'nın toprağında arar. \"Kraliçe ülkesinin doğusunda, deniz aşınca yine ülke vardır\" sözü Suo ve Iyo denizlerinin manzarasına tam uyar. Yön ise metindeki \"güney\" ile uyuşmaz."
+  ],
+  "saito": [
+   "Hyuga Saitobaru kuramı",
+   "\"Güneye deniz yolu\"nu olduğu gibi izler; Kyushu'nun doğu kıyısından güneye inilerek varılır. Saitobaru'daki büyük mezarlar çoğunlukla sonraki döneme aittir; üçüncü yüzyıl başkentine kanıt zayıftır."
+  ],
+  "makimuku": [
+   "Yamato Makimuku kuramı",
+   "\"Güney\"i \"doğu\"nun yanlışı sayıp İç Deniz'den doğuya gider. Makimuku'da çeşitli yörelerin çömlekleri toplanır; büyük yapı izleri ve Hashihaka mezarı vardır. Kalan 1300 li, Wei'nin resmî li'siyle (yaklaşık 434 m) bu uzaklığa yakındır."
+  ],
+  "kibi": [
+   "Kibi kuramı",
+   "Üçüncü yüzyıl başına dek döneminin en büyük mezarlarından Tatetsuki'yi yapan ve sonraki haniwa'ların öncüsü özel kap altlıklarını doğuran yöre. Yandaşı azdır ama güçlü bir bölgesel güç olduğu kesindir."
+  ],
+  "awa": [
+   "Awa kuramı",
+   "\"O dağlarda zencefre vardır\" sözünü ipucu alır. Anan'daki Wakasugiyama kalıntılarında Yayoi döneminden beri zencefre cevheri çıkarılıyordu. Bilim dünyasında azınlık görüşüdür."
+  ],
+  "iya": [
+   "Chikugo Irmağı Asakura kuramı",
+   "Tsukushi Ovası'nın kilit noktasında, çok hendekli Hiratsuka-Kawazoe kalıntıları bulunur. Asakura çevresindeki yer adlarının dizilişi Yamato'dakine benzediği için kimi araştırmacılar Yamatai'nin doğuya taşındığını düşünür."
+  ]
+ },
+ "ev": {
+  "umibito": [
+   "Denize dalanlar",
+   "Dalgalar arasında başlar belirip kayboluyor. Derin sığ demeden dalıyor, kucaklarında deniz kulaklarıyla çıkıyorlar.",
+   "Bir parça ipekle takas et",
+   "Kayığınızı iri deniz kulakları ve balıkla doldurdular.",
+   "El sallayıp geç",
+   "Dalgıçlar da beyaz dişlerini göstererek el salladı."
+  ],
+  "bunshin": [
+   "Denizcilerin dövmeleri",
+   "Denizcilerin yüzünde ve kollarında lacivert desenler var. Kâtip nedenini sorunca biri suyu işaret etti.",
+   "Büyük balıklara karşı mı diye sor",
+   "Denizci başını salladı. Büyük balık ve su kuşlarını kovan bir işaretmiş, artık süs de sayılıyor; her ülkede biçimi ve yanı farklıymış.",
+   "Deseni kopyala",
+   "Kâtip deseni çizerken denizci gururla kolunu uzattı."
+  ],
+  "shuju": [
+   "Uzak güneyin öyküsü",
+   "Durgun bir gecede yaşlı kaptan güneyi gösterip anlatıyor: boyu üç dört chi olan insanların ülkesi, onun ötesinde de çıplakların ve kara dişlilerin ülkeleri varmış.",
+   "Yazıya geçirt",
+   "\"Gemiyle bir yıl\" sözünü duyunca herkes birbirine baktı. Kâtibin fırçası durmuyor.",
+   "Sözü kesip uyu",
+   "Dalga sesiyle güzel bir uyku çektiniz."
+  ],
+  "jisai1": [
+   "Kıçtaki adam",
+   "Kıçta saçı uzamış, kir içinde bir adam oturuyor. Et yemiyor, kimseyle konuşmuyor. Wa'lılar ona \"jisai\" diyor.",
+   "Geleneğe saygı duy, dokunma",
+   "Tercüman anlatıyor: sağ salim varılırsa ona mal verilirmiş, bela gelirse yasaklara uymadı diye suçlanırmış.",
+   "Su ve tarak vermeye çalış",
+   "Wa'lılar sapsarı kesilip sizi durdurdu. Kendine çekidüzen verirse gemiye bela gelirmiş."
+  ],
+  "kusa": [
+   "Öndeki görünmüyor",
+   "Ot ve ağaç öyle sık ki üç adım öndekinin sırtı seçilmiyor. Yol bir hayvan patikası kadar dar.",
+   "Muhafızlara yol açtır",
+   "Muhafız başı otları mızrağıyla biçti; hava kararmadan çıktınız.",
+   "Seslenerek ilerle",
+   "Uzun sürdü ama kimse kaybolmadı."
+  ],
+  "geko": [
+   "Otlara çekilen adam",
+   "Karşıdan gelen adam heyeti görür görmez geri geri otlara girdi ve iki elini yere koydu.",
+   "Tercümanla yol sor",
+   "Adam \"ai\" dedi; \"baş üstüne\" demekmiş. Kestirme yolu gösterdi.",
+   "Elinden tutup kaldır",
+   "Adam büsbütün korktu. Mevki sırasını bozmak burada iyilik sayılmıyor."
+  ],
+  "shoga": [
+   "Kokulu otlar dağı",
+   "Yol kenarında zencefil, myoga, Japon biberi, hatta tachibana var. Ama köylüler bunları yemeğe katmayı bilmiyormuş. Ağaçtan bir maymun bakıyor, bir kara sülün koşup geçiyor.",
+   "Toplayıp akşam kazanına at",
+   "Memleketi hatırlatan koku iştah açtı. Tadına bakan kılavuzun gözleri faltaşı gibi oldu.",
+   "Kara sülünü kovala",
+   "Muhafız başı onu tek atışta vurdu."
+  ],
+  "gyuba": [
+   "Yükü insan taşır",
+   "Ne öküz var ne at. Bütün armağanlar insan sırtında. Ayna sandıkları omuzlara gömülüyor.",
+   "Yükü paylaştır, sık mola ver",
+   "Taşıyıcıların adımları yeniden açıldı.",
+   "İpek verip adam tut",
+   "Yakın köyden gençler geldi, yük kuş gibi taşındı."
+  ],
+  "san": [
+   "Kızıl taş",
+   "Kılavuz yamaçtan kızıl bir taş aldı: zencefre. İnci ve yeşim de çıkarmış. Kâtip ağaç ve bambu adlarını sıralıyor.",
+   "Ürünleri ayrıntılı yaz",
+   "Kâfur ağacı, meşeler, cüce bambu. Eyalet valisi de sevinecek.",
+   "İpekle biraz zencefre al",
+   "Kraliçeye armağana eklenebilir. Köylüler de memnun."
+  ],
+  "nusumi": [
+   "Geri gelen bohça",
+   "Tanımadığınız bir adam, düşürdüğünüz ipek bohçayı yarım gün yürüyüp getirdi. Bağı bile çözülmemiş.",
+   "Teşekkür için bir top ver",
+   "Adam sevinçle el çırptı. Burada hırsızlık yapılmaz, dava da az olurmuş.",
+   "Teşekkür edip al",
+   "Adam yalnızca \"ai\" deyip döndü gitti."
+  ],
+  "koromo": [
+   "Dikişsiz giysi",
+   "Erkekler geniş bir kumaşı bedenine sarıp bağlıyor. Kadınlar kumaşın ortasındaki delikten başını geçiriyor. Topuzuna pamuklu bez sarmış bir adam başlıklarınıza merakla bakıyor.",
+   "Baştan geçme giysiyi dene",
+   "Kâtip başını geçirince bütün köy güldü. Serin ve rahat.",
+   "İpek dokumayla karşılaştır",
+   "Neredeyse hiç dikiş olmadığını ölçüleriyle birlikte yazdınız."
+  ],
+  "teshoku": [
+   "Ayaklı kaplarda sofra",
+   "Ayaklı kaplarda pirinç, balık ve çiğ sebze. Yemek çubuğu yok. Ev sahibi parmaklarıyla alıp iştahla ağzına götürüyor.",
+   "Onun gibi elle ye",
+   "Ev sahibi çok sevindi, bir tabak daha sebze uzattı.",
+   "Yanındaki çubukları kullan",
+   "Sofra biraz sessizleşti. Ev sahibi çubuklara şaşkınlıkla bakıyor."
+  ],
+  "hadashi": [
+   "Zencefre süren insanlar",
+   "Kışın bile çiğ sebze yiyor, yalın ayak geziyorlar. Bedene zencefre sürmek, başkentlilerin pudra sürmesi gibiymiş.",
+   "Biraz zencefre sürdür",
+   "Baş elçinin yanağında kızıl bir çizgi. Çocuklar sevinçle el çırptı.",
+   "Ayakkabını çıkarıp yürü",
+   "Toprak ılıktı. Uzun yoldan yorulan ayaklar rahatladı."
+  ],
+  "mo": [
+   "Yas evi",
+   "Aynı evden hem ağlama hem şarkı ve dans sesi geliyor. Ölü tabutuyla toprak tepeye gömülüyor, ev halkı topluca suya giriyor.",
+   "Et yeme, şarkı ve içkiye katıl",
+   "Yas sahibi ağlıyor, konuklar şarkıyla uğurluyor. Buranın cenazesi böyle.",
+   "Sunu olarak et uzat",
+   "İnsanlar yüz çevirdi. Yasta et yenmezmiş. Tercüman uzun uzun özür diledi."
+  ],
+  "sake": [
+   "İçki sofrası",
+   "Gün batınca içki çıktı. Baba oğul, kadın erkek, sıra gözetmeden oturup içiyor. Herkes içkiyi seviyor.",
+   "Sonuna kadar eşlik et",
+   "Ertesi gün yataktan kalkamadınız ama köylülerle can ciğer oldunuz.",
+   "Yalnız bir kadeh al",
+   "Teşekkür edip erkenden yattınız."
+  ],
+  "haku": [
+   "El çırpan insanlar",
+   "Bir büyük geçerken insanlar ayakta el çırptı. Yaşı doksanı aşkınmış. Size doğru geliyor.",
+   "Onlar gibi el çırp",
+   "Büyüğün gözleri gülümsedi. Burada el çırpmak diz çöküp selamlamanın yerini tutar.",
+   "Wei usulü selam ver",
+   "Büyük şaşırdı ama saygınız anlaşıldı."
+  ],
+  "ine": [
+   "Pirinç ve ipek köyü",
+   "Pirinç tarlaları ve dutluklar uzanıyor. Kadınlar ipek böceği besliyor, iplik eğiriyor, ince bez dokuyor.",
+   "İpekleri birbirine göster",
+   "Kumaşları elleyip dokumayı konuştunuz. Armağan olarak bir top aldınız.",
+   "Tarla işine yardım et",
+   "Çamura bulanıp çalıştınız, karşılığında pirinç aldınız."
+  ],
+  "ichi": [
+   "Pazar günü",
+   "Direkli ambarın önünde pazar kurulmuş; tuz, demir, bez, çömlek el değiştiriyor. Denetleyen görevliye daiwa deniyormuş.",
+   "İpekle pirinç ve kuru balık al",
+   "Daiwa ölçüyü denetledi, alışveriş düzgünce bitti.",
+   "Daiwa'ya bakır para göster",
+   "Daiwa kare deliği parmağıyla yokladı. Burada mal malla değişiliyor."
+  ],
+  "hei": [
+   "Üstü uzun yay",
+   "Bir asker ahşap yayını gösterdi: kabzanın altı kısa, üstü uzun. Ok uçlarının demiri de var kemiği de.",
+   "Muhafız başı ok yarışına girsin",
+   "Her isabette tezahürat koptu. Yarış berabere bitti.",
+   "Ölçüleri kaydet",
+   "Mızrak, kalkan, ahşap yay. Zhuya halkının silahlarına benziyor."
+  ],
+  "jisai2": [
+   "Sağ salim geçildi",
+   "Uzun deniz yolu bitti. Denizciler jisai'ye armağanlar veriyor.",
+   "İpek ekleyip onu onurlandır",
+   "Adam ilk kez başını kaldırdı. Denizcilerin bakışı değişti.",
+   "Denizcilere bırak",
+   "Adam armağanlarını kucaklayıp sessizce karaya çıktı."
+  ]
+ }
+}

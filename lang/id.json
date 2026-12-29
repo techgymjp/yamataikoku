@@ -1,0 +1,903 @@
+{
+ "ui": {
+  "title": "Jalan ke Yamatai: Mencari Ibu Kota Sang Ratu",
+  "start": "Berangkat",
+  "cont": "Lanjutkan",
+  "restart": "Mulai dari awal",
+  "howto": "Cara bermain",
+  "close": "Tutup",
+  "lang": "Bahasa",
+  "loading": "Memuat",
+  "loadfail": "Gagal memuat. Periksa koneksi lalu buka lagi.",
+  "sea": "Laut",
+  "land": "Darat",
+  "left": "Sisa waktu",
+  "of": "{a}/{b} hari",
+  "days": "{n} hari",
+  "food": "Bekal",
+  "vigor": "Tenaga",
+  "silk": "Sutra",
+  "trust": "Percaya",
+  "time": "Hari",
+  "pause": "Jeda",
+  "resume": "Lanjut",
+  "paused": "Dijeda",
+  "fast": "Cepat",
+  "normal": "Normal",
+  "here": "Posisi",
+  "zin": "Perbesar",
+  "zout": "Perkecil",
+  "mute": "Matikan suara",
+  "unmute": "Nyalakan suara",
+  "mapAria": "Peta timbul perkiraan medan abad ke-3. Pilih tempat untuk melihat rute perjalanan",
+  "tabTrip": "Jalan",
+  "tabRoute": "Rute",
+  "tabRead": "Tafsir",
+  "tabNotes": "Catatan",
+  "tabCrew": "Tim",
+  "next": "Tujuan berikutnya",
+  "showRoute": "Lihat rute",
+  "goalFind": "Yang dicari",
+  "goalQueen": "Ibu kota sang ratu",
+  "goalHint": "Tersisa 1.300 li lebih. Selidiki daerahnya, lalu tancapkan bendera di tempat yang kamu yakini.",
+  "toPlace": "Ke {p}",
+  "unknown": "Desa tanpa nama",
+  "wild": "Alam liar",
+  "water": "Di atas air",
+  "bySea": "Naik kapal",
+  "bySeaLand": "Naik kapal dan jalan kaki",
+  "byLand": "Jalan kaki",
+  "about": "Sekitar {n} hari · {k} km",
+  "cancel": "Batal",
+  "noway": "Tidak ada jalan ke sana.",
+  "lowfood": "Bekal kurang. Beli dulu, atau tangkap ikan di jalan.",
+  "moving": "Menuju {p}.",
+  "movingUnknown": "Menuju daerah tak dikenal.",
+  "stop": "Berhenti di sini",
+  "onboat": "Di kapal",
+  "camp": "Perkemahan",
+  "tapmap": "Pilih tempat mana saja di peta untuk melihat rute dan jumlah harinya.",
+  "aSurvey": "Selidiki daerah ini",
+  "aSurveyS": "Cocokkan dengan naskah asli",
+  "aSurveyed": "Sudah diselidiki",
+  "aWalk": "Keliling desa, amati adat",
+  "aBuy": "Beli bekal di pasar",
+  "aBuyS": "1 gulung sutra untuk {n} hari",
+  "aRest": "Istirahat",
+  "aRestS": "1 hari. Tenaga pulih, sakit sembuh",
+  "aBone": "Ramal laut dengan tulang",
+  "aCamp": "Tangkap ikan, petik sayur",
+  "aCampS": "1 hari. Bekal bertambah",
+  "calm": "tenang",
+  "rough": "bergelora",
+  "omen": "Laut {n} hari ke depan akan {a}. Empat hari sesudahnya {b}.",
+  "boneT": "Meramal dengan tulang bakar",
+  "boneP": "Membaca retakan pada tulang.",
+  "flag": "Tancapkan bendera di sini",
+  "flagS": "Tetapkan sebagai ibu kota ratu dan akhiri perjalanan",
+  "flagSea": "Naiklah ke darat untuk menancapkan bendera.",
+  "flagQ": "Tetapkan tempat ini sebagai Yamatai?",
+  "flagP": "Setelah bendera ditancapkan, perjalanan berakhir di sini.",
+  "flagYes": "Tancapkan",
+  "flagNo": "Cari lagi",
+  "go": "Lanjutkan perjalanan",
+  "enter": "Masuk negeri",
+  "depart": "Berangkat",
+  "added": "Ditambahkan ke buku pengamatan.",
+  "by": "Diemban {p}",
+  "textLi": "Naskah asli",
+  "measured": "Terukur",
+  "li": "{n} li lebih",
+  "liX": "{n} li",
+  "km": "sekitar {n} km",
+  "perLi": "1 li sekitar {n} m",
+  "orderNote": "Menurut urutan catatan, lewati {p} lebih dulu.",
+  "arrived": "Tiba di {p}",
+  "here2": "Inilah {p}",
+  "nowIs": "Kini {p}.",
+  "korea": "Dermaga di tanah Han. Mereka terbiasa menerima utusan komanderi; air dan beras sudah tersedia.",
+  "village": "Di luar tujuh negeri, ada negeri-negeri yang tidak tercatat rinci.",
+  "smoke": "Tampak asap desa",
+  "quiet": "Hari yang damai",
+  "poorRice": "Sawah sedikit, beras mahal",
+  "seaOver": "Perjalanan laut melewati 10 hari yang tercatat",
+  "landOver": "Perjalanan darat melewati 1 bulan yang tercatat",
+  "healed": "Beristirahat di desa, sakit pun sembuh",
+  "kuyaX": "Pelaut Wa naik ke kapal, bersama seorang \"jisai\" yang duduk di buritan. Beras juga ditambah.",
+  "itoX": "Ichidaisotsu memeriksa muatan. Titah dan hadiah untuk ratu tak boleh salah satu pun.",
+  "openT": "Komanderi Daifang",
+  "openP": "Kamu adalah pejabat Wei, Kolonel Jianzhong Ti Jun. Atas perintah gubernur, kamu mengantar titah dan stempel emas kepada ratu Wa.",
+  "openP2": "Pertama, susuri berurutan tujuh negeri dalam catatan. Perjalanan 40 hari, dan satu hari berlalu dalam satu menit.",
+  "p2T": "Tersisa 1.300 li lebih",
+  "p2P": "Dari komanderi ke Fumi 10.700 li lebih, ke negeri ratu 12.000 li lebih. Sisanya 1.300 li lebih.",
+  "p2A": "Dengan li terukur di jalan: sekitar {n} km",
+  "p2B": "Dengan li resmi Wei: sekitar 560 km",
+  "p2C": "Li mana yang dipakai penulisnya? Apakah selatan benar-benar selatan? Mulai sini berjalanlah bebas dan tancapkan bendera di tempat yang kamu anggap ibu kota.",
+  "p2Go": "Cari ibu kota ratu",
+  "fallT": "Kehabisan tenaga",
+  "fallP": "Rombongan tak sanggup bergerak. Ditolong penduduk setempat, kalian menghabiskan dua hari di {p}.",
+  "fallA": "Bangkit",
+  "sickT": "Ada yang demam",
+  "sickP": "{p} demam tinggi. Kalau begini, tugasnya tak bisa dijalankan.",
+  "sickA": "Istirahatkan sehari",
+  "sickAr": "Demamnya turun. Bisa berjalan lagi.",
+  "sickB": "Tandu dan jalan terus",
+  "sickBr": "Sampai diistirahatkan di desa berikutnya, ia tak bisa bertugas.",
+  "routeT": "Catatan rute",
+  "routeSum": "Li ditempuh {a} / 12.000 lebih",
+  "routeAvg": "Menurut ukuran nyata, 1 li rata-rata sekitar {n} m",
+  "routeNote": "Li resmi Wei sekitar 434 m. Li dalam catatan perjalanan lebih pendek, dan arahnya pun meleset dari kenyataan. Selisih inilah awal perdebatan tentang Yamatai.",
+  "remain": "Sisa 1.300 li lebih",
+  "coast": "Berlayar menyusuri pantai",
+  "cross": "Menyeberangi laut",
+  "walkway": "Jalan darat",
+  "readT": "Cara membaca naskah",
+  "readLock": "Setelah tiba di Fumi, kamu bisa memilih tafsir sisa 1.300 li dan menggambar kisaran letak ibu kota di peta.",
+  "readP": "Gambar dengan warna emas di peta kisaran letak ibu kota menurut tafsir pilihanmu.",
+  "rDist": "Jarak",
+  "rLi": "Hitung dengan li terukur (sekitar {n} km)",
+  "rWei": "Hitung dengan li resmi Wei (sekitar 560 km)",
+  "rDay": "Sejauh yang terjangkau dalam sisa hari darat",
+  "rDir": "Arah",
+  "rAny": "Arah bebas",
+  "rS": "Sesuai catatan: selatan",
+  "rE": "\"Selatan\" salah tulis dari \"timur\"",
+  "rShow": "Tampilkan kisaran di peta",
+  "evid": "Daerah yang diselidiki",
+  "evidNone": "Belum ada. Setiba di negeri atau desa, pilih \"Selidiki daerah ini\".",
+  "notesT": "Buku pengamatan",
+  "notesLeft": "Masih ada {n} catatan yang belum dilihat.",
+  "cRoute": "Rute",
+  "cCustom": "Adat",
+  "cState": "Pemerintahan",
+  "cEnvoy": "Utusan",
+  "crewT": "Rombongan utusan",
+  "ill": "Terbaring sakit",
+  "jisaiT": "Jisai",
+  "jisaiP": "Orang Wa penanggung keselamatan kapal",
+  "jisaiGone": "Sudah turun kapal",
+  "goodsT": "Barang titipan",
+  "goodsP": "Titah, stempel emas berpita ungu, 100 cermin perunggu, 2 pedang lima kaki, 8 tael emas. Semuanya untuk ratu dan tak boleh dipakai.",
+  "flagsT": "Bendera yang pernah ditancapkan",
+  "flagsNone": "Belum ada.",
+  "quit": "Hentikan dan mulai dari awal",
+  "quitQ": "Ulangi dari awal?",
+  "quitP": "Catatan perjalanan ini akan dihapus. Catatan bendera tetap tersimpan.",
+  "quitY": "Dari awal",
+  "stormT": "Badai",
+  "stormP": "Langit terbelah, ombak mengangkat kapal. Para pelaut mendesak ke buritan. \"Jisai kurang berpantang! Lempar dia ke laut!\"",
+  "stormP2": "Langit terbelah, ombak mengangkat kapal. Di buritan tak ada lagi jisai.",
+  "st1": "Tenangkan pelaut, lindungi jisai",
+  "st1s": "Menguras banyak tenaga",
+  "st1r": "Ketua utusan mengadang di buritan. \"Orang ini tak bersalah.\" Tak lama angin pun reda.",
+  "st2": "Buang muatan agar kapal ringan",
+  "st2s": "Kehilangan bekal dan sutra",
+  "st2r": "Karung beras dan sutra lenyap ditelan ombak. Kapal pun naik ke punggung gelombang.",
+  "st3": "Janji turunkan jisai di pantai berikutnya",
+  "st3s": "Kerusakan badai selanjutnya bertambah",
+  "st3r": "Para pelaut mundur. Namun di kapal tak ada lagi yang menanggung malapetaka.",
+  "st4": "Turunkan layar dan bertahan",
+  "st4r": "Terus menimba air, akhirnya gelombang terlewati.",
+  "stGo": "Perbaiki layar, maju",
+  "pirT": "Bajak laut!",
+  "pirP": "Dua perahu hitam muncul dari balik pulau, dayungnya serempak. Incarannya cermin perunggu dan sutra.",
+  "banT": "Perampok gunung!",
+  "banP": "Semak tersibak, lelaki bertopeng kain mengadang jalan. Incarannya cermin perunggu dan sutra.",
+  "fFight": "Lawan",
+  "fPay": "Beri 2 gulung sutra agar dilepas",
+  "fRun": "Lari",
+  "fRunS": "Makin tinggi tenaga, makin mudah lolos",
+  "fPayR": "Para penjahat pergi sambil berebut sutra.",
+  "fRunOk": "Lolos dengan muatan utuh.",
+  "fRunNg": "Terkejar. Terpaksa bertarung.",
+  "fRound": "Amati gerak lawan, pilih tanggapan",
+  "fCharge": "Penjahat mengayunkan bilah dan menyerbu lurus",
+  "fArrow": "Penjahat menarik busur, hendak menghujani panah",
+  "fWait": "Penjahat berhenti, bergerombol merundingkan siasat",
+  "fSpear": "Tusuk tombak",
+  "fShield": "Jajarkan perisai",
+  "fBow": "Lepas panah",
+  "fGood": "Kena telak",
+  "fBad": "Terkecoh",
+  "fLate": "Diserang saat masih ragu",
+  "fFoe": "Semangat lawan",
+  "fWinT": "Penjahat dipukul mundur",
+  "fWinP": "Para penjahat membuang barang dan kabur tercerai-berai. Kapten menarik napas lalu tertawa.",
+  "fLoseT": "Muatan dirampas",
+  "fLoseP": "Penjahat menyambar muatan lalu menghilang. Hanya titah dan stempel emas yang berhasil dijaga.",
+  "gateT": "Ibu kota sang ratu",
+  "gateP": "Kamu menetapkan tempat ini sebagai ibu kota ratu dan menancapkan bendera. Menara pengawas dan pagar benteng tampak, gerbang perlahan terbuka.",
+  "timeT": "Empat puluh hari berlalu",
+  "timeP": "Sepuluh hari lewat laut, sebulan lewat darat. Hari yang tercatat telah habis. Rombongan menetapkan tempat ini sebagai ibu kota ratu dan menancapkan bendera.",
+  "gateA": "Masuk ke istana",
+  "queenT": "Di balik tirai",
+  "queenP": "Di balik tirai, sebuah cermin berkilau redup. Hanya bayangan yang terlihat. Seorang lelaki saja keluar menyampaikan sabda ratu: \"Selamat datang, kalian yang menyeberangi lautan jauh.\"",
+  "queenA": "Persembahkan titah dan stempel emas",
+  "wangT": "Raja Wa Sekutu Wei",
+  "wangA": "Tulis laporan tugas",
+  "resT": "Laporan tugas",
+  "resMine": "Yamatai versiku",
+  "resNear": "Sekitar {n} km ke arah {d} dari {p}",
+  "resAt": "{p}",
+  "resTheory": "Teori yang dekat dengan tempat ini",
+  "resNoTheory": "Belum ada teori kuat yang menaruh Yamatai di sekitar sini. Mungkin ini awal teori baru.",
+  "resFit": "Cocok dengan naskah {a}/{b}",
+  "resStop": "Hari habis sebelum tiba di Fumi.",
+  "k1": "Sisa 1.300 li lebih",
+  "k1r": "Sekitar {n} km dari Fumi. 1 li sekitar {m} m",
+  "k2": "Ke selatan sampai",
+  "k2r": "Di arah {d} dari Fumi",
+  "k3": "10 hari lewat laut",
+  "k4": "1 bulan lewat darat",
+  "k34r": "{n} hari",
+  "k5": "Di seberang laut timur ada negeri lagi",
+  "k6": "Di selatannya ada tanah untuk negeri Kunu",
+  "yes": "Cocok",
+  "near": "Cukup cocok",
+  "no": "Tidak cocok",
+  "resDist": "Jarak ditempuh",
+  "resNotes": "Buku pengamatan",
+  "resOpen": "Letak Yamatai hingga kini belum terpecahkan.",
+  "after": "Sesudahnya",
+  "share": "Bagikan hasil",
+  "copy": "Salin teks",
+  "copied": "Tersalin",
+  "shareX": "Posting ke X",
+  "viewMap": "Lihat peta",
+  "playAgain": "Berangkat lagi",
+  "shareText": "Yamatai temuanku ada di 【{p}】! Laut {s} hari, darat {l} hari, cocok dengan naskah {a}/{b}. Kalau kamu, di mana benderamu?",
+  "friend": "Dugaan teman",
+  "friendT": "Bendera kiriman"
+ },
+ "dir": [
+  "utara",
+  "timur laut",
+  "timur",
+  "tenggara",
+  "selatan",
+  "barat daya",
+  "barat",
+  "barat laut"
+ ],
+ "crew": {
+  "sei": [
+   "Ketua utusan Ti Jun",
+   "Menjaga titah dan stempel"
+  ],
+  "yaku": [
+   "Penerjemah",
+   "Menjembatani bahasa"
+  ],
+  "sho": [
+   "Juru tulis",
+   "Mencatat pengamatan"
+  ],
+  "soku": [
+   "Juru ukur",
+   "Mengukur arah dan jarak"
+  ],
+  "bu": [
+   "Kapten pengawal",
+   "Melindungi muatan dan orang"
+  ],
+  "i": [
+   "Tabib",
+   "Mengobati sakit dan lelah"
+  ]
+ },
+ "how": [
+  [
+   "Tujuan",
+   "Jadilah rombongan utusan Wei dan carilah Yamatai berbekal uraian \"Catatan tentang Orang Wa\" dalam sejarah Wei. Tak ada jawaban pasti. Perjalanan berakhir saat kamu menancapkan bendera di tempat yang kamu yakini."
+  ],
+  [
+   "Jalannya permainan",
+   "Dari Komanderi Daifang, lewati Kuyakan, Tsushima, Iki, Matsuro, Ito, Na, dan Fumi secara berurutan. Setelah Fumi, 1.300 li lebih selebihnya bebas ke mana saja."
+  ],
+  [
+   "Waktu",
+   "\"10 hari lewat laut, 1 bulan lewat darat\" dianggap seluruh jadwal dari berangkat hingga ibu kota. Satu hari satu menit. Setelah 40 hari, yaitu 40 menit, perjalanan berakhir dan bendera ditancapkan di tempatmu saat itu. Ada jeda dan percepatan."
+  ],
+  [
+   "Bekal, tenaga, sutra, percaya",
+   "Bekal berkurang 1 per hari; jika habis, tenaga turun. Jika tenaga habis, kamu kehilangan dua hari. Sutra untuk berbelanja dan berunding. Percaya adalah kepercayaan penduduk desa."
+  ],
+  [
+   "Badai dan penjahat",
+   "Di laut ada badai dan bajak laut, di darat ada perampok. Jika mereka menyerbu pakai tombak, jika memanah pakai perisai, jika berhenti pakai busur. Naskah asli menyebut mereka \"tidak mencuri\"; para penjahat adalah rekaan permainan ini."
+  ],
+  [
+   "Menyelidiki daerah",
+   "Selidiki negeri atau desa yang didatangi untuk menemukan petunjuk yang cocok dengan naskah. Di \"Tafsir\", kamu bisa menggambar kisaran ibu kota berdasarkan tafsir panjang li dan arah."
+  ],
+  [
+   "Tentang medan",
+   "Garis pantai dan alur sungai abad ke-3 diperkirakan dari data ketinggian dan penelitian medan purba. Tinggi gunung dilebihkan agar mudah dilihat. Ini bukan rekonstruksi pasti. Ketinggian dari AWS Terrain Tiles; naskah dari bagian orang Wa, Riwayat Dongyi, Buku Wei dalam \"Catatan Tiga Negara\" karya Chen Shou. Anggota selain Ti Jun adalah rekaan."
+  ]
+ ],
+ "howTouch": [
+  "Kontrol",
+  "Ketuk tujuan. Geser peta dengan satu jari, perbesar dan putar dengan dua jari."
+ ],
+ "howPc": [
+  "Kontrol",
+  "Klik tujuan. Seret untuk menggeser peta, roda untuk memperbesar, seret klik kanan untuk memutar. Tombol panah, +/-, dan Enter juga bisa dipakai."
+ ],
+ "text": {
+  "jo": [
+   "Tempat tinggal orang Wa",
+   "Orang Wa tinggal di tengah lautan luas di tenggara Komanderi Daifang. Mereka membentuk negeri dan permukiman di pulau-pulau bergunung. Dahulu ada seratus negeri lebih, pada zaman Han ada yang datang menghadap; kini tiga puluh negeri berhubungan lewat utusan dan penerjemah."
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Dari komanderi ke Wa, orang berlayar menyusuri pantai. Melewati negeri-negeri Han, kadang ke selatan, kadang ke timur, lalu tiba di Kuyakan di tepi utaranya. Tujuh ribu li lebih."
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Pertama kali menyeberangi laut, seribu li lebih, sampai di Tsushima. Pejabat utamanya Hiko, wakilnya Hinamori. Pulau terpencil, empat ratus li lebih persegi. Gunungnya terjal, hutannya lebat, jalannya bak lintasan burung dan rusa. Seribu keluarga lebih. Tak ada sawah subur; mereka makan hasil laut dan berlayar ke utara dan selatan membeli gandum dan padi."
+  ],
+  "iki": [
+   "Iki",
+   "Menyeberang lagi ke selatan seribu li lebih. Lautnya bernama Hanhai. Sampai di Iki. Pejabatnya juga Hiko dan Hinamori. Tiga ratus li persegi, banyak rumpun bambu dan semak. Sekitar tiga ribu rumah. Ada sedikit sawah tetapi tak cukup, sehingga mereka pun membeli pangan ke utara dan selatan."
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Menyeberang laut lagi seribu li lebih sampai di Matsuro. Empat ribu keluarga lebih tinggal di antara gunung dan laut. Rumput dan pohon rimbun, orang di depan tak terlihat saat berjalan. Mereka gemar ikan dan abalon, menyelam menangkapnya di air dalam maupun dangkal."
+  ],
+  "ito": [
+   "Ito",
+   "Ke tenggara lewat darat lima ratus li sampai di Ito. Pejabatnya Niki, wakilnya Semako dan Hekoko. Seribu keluarga lebih. Turun-temurun ada raja, semuanya tunduk pada negeri ratu. Utusan komanderi yang pulang pergi selalu singgah di sini."
+  ],
+  "na": [
+   "Na",
+   "Ke tenggara seratus li sampai di Na. Pejabatnya Shimako, wakilnya Hinamori. Dua puluh ribu keluarga lebih."
+  ],
+  "fumi": [
+   "Fumi",
+   "Ke timur seratus li sampai di Fumi. Pejabatnya Tama, wakilnya Hinamori. Seribu rumah lebih."
+  ],
+  "toma": [
+   "Toma",
+   "Ke selatan sampai di negeri Toma. Dua puluh hari berlayar. Pejabatnya Mimi, wakilnya Miminari. Kira-kira lima puluh ribu keluarga lebih."
+  ],
+  "yama": [
+   "Yamatai",
+   "Ke selatan sampai di negeri Yamaichi (Yamatai), tempat ratu bertakhta. Sepuluh hari lewat laut, sebulan lewat darat. Pejabatnya Ikima, lalu Mimasho, Mimawaki, dan Nakato. Kira-kira tujuh puluh ribu keluarga lebih."
+  ],
+  "li": [
+   "12.000 li lebih",
+   "Dari komanderi ke negeri ratu 12.000 li lebih. (Jumlah li sampai Fumi 10.700 lebih, sisanya 1.300 li lebih)"
+  ],
+  "bou": [
+   "21 negeri tetangga",
+   "Negeri di utara negeri ratu dapat dicatat garis besar jumlah keluarga dan jaraknya, tetapi negeri lain jauh terpencil dan tak diketahui rinci. Dari negeri Shima hingga Na ada dua puluh satu negeri; di situlah batas wilayah ratu."
+  ],
+  "kunu": [
+   "Negeri Kunu",
+   "Di selatannya ada negeri Kunu, dipimpin raja lelaki, dengan pejabat Kukochihiko. Negeri itu tidak tunduk pada ratu."
+  ],
+  "kaikei": [
+   "Timur Kuaiji dan Dongzhi",
+   "Jika jaraknya dihitung, negeri itu seharusnya tepat di timur Kuaiji dan Dongzhi."
+  ],
+  "higashi": [
+   "Seberang laut timur",
+   "Di timur negeri ratu, menyeberang laut seribu li lebih, ada negeri lagi. Semuanya orang Wa."
+  ],
+  "shuju": [
+   "Negeri kerdil, telanjang, gigi hitam",
+   "Di selatannya ada negeri orang kerdil setinggi tiga atau empat kaki, empat ribu li lebih dari negeri ratu. Lebih jauh ke tenggara ada negeri orang telanjang dan negeri gigi hitam, konon setahun berlayar."
+  ],
+  "meguri": [
+   "Mengelilingi tanah Wa",
+   "Menurut penyelidikan, tanah Wa berada di pulau-pulau di tengah laut, ada yang terpisah dan ada yang bersambung; kelilingnya sekitar lima ribu li lebih."
+  ],
+  "bunshin": [
+   "Tato wajah dan tubuh",
+   "Lelaki dewasa maupun anak merajah wajah dan tubuhnya. Mulanya untuk mengusir ikan besar dan burung air saat menyelam mencari ikan dan kerang, lama-lama menjadi hiasan. Letak kiri-kanan dan besarnya berbeda tiap negeri, juga menurut kedudukan."
+  ],
+  "koromo": [
+   "Pakaian dan rambut",
+   "Lelaki tak bertopi, memperlihatkan sanggulnya, dan membebat kepala dengan kain kapas. Pakaiannya kain lebar yang diikat, hampir tanpa jahitan. Perempuan mengurai rambut dan melipat bagian belakang lalu mengikatnya. Bajunya seperti selimut tipis, dilubangi di tengah dan dipakai lewat kepala."
+  ],
+  "ine": [
+   "Padi dan ulat sutra",
+   "Mereka menanam padi dan rami, memelihara murbei dan ulat sutra. Benang dipintal menjadi kain rami halus, sutra, dan kapas sutra."
+  ],
+  "gyuba": [
+   "Tanah tanpa sapi dan kuda",
+   "Di tanah itu tak ada sapi, kuda, harimau, macan tutul, kambing, maupun burung murai."
+  ],
+  "hei": [
+   "Tombak, perisai, busur kayu",
+   "Senjatanya tombak, perisai, dan busur kayu. Busurnya pendek di bawah, panjang di atas. Anak panah bambu bermata besi atau tulang."
+  ],
+  "hadashi": [
+   "Sayur mentah, kaki telanjang, rona merah",
+   "Tanah Wa hangat; musim dingin maupun panas mereka makan sayur mentah. Semua bertelanjang kaki. Rumah berkamar; orang tua dan saudara tidur terpisah. Mereka memoles tubuh dengan bubuk merah, seperti orang Tiongkok memakai bedak."
+  ],
+  "teshoku": [
+   "Wadah berkaki dan makan dengan tangan",
+   "Untuk makan minum mereka memakai wadah berkaki tinggi dan makan dengan tangan."
+  ],
+  "mo": [
+   "Berkabung dan mandi",
+   "Jenazah dimasukkan ke peti tanpa peti luar. Tanah ditimbun menjadi makam. Berkabung sepuluh hari lebih, selama itu tak makan daging. Kepala duka menangis, yang lain bernyanyi, menari, dan minum arak. Usai pemakaman, sekeluarga masuk ke air untuk bersuci."
+  ],
+  "jisai": [
+   "Jisai",
+   "Saat menyeberang laut ke Tiongkok, selalu ada satu orang yang tidak menyisir rambut, tidak membuang kutu, membiarkan bajunya kotor, tidak makan daging, tidak mendekati perempuan, seperti orang berkabung. Ia disebut jisai. Jika perjalanan selamat, semua memberinya budak dan harta; jika ada yang sakit atau kena badai, ia dianggap kurang berpantang dan hendak dibunuh."
+  ],
+  "sanbutsu": [
+   "Mutiara, giok biru, sinabar",
+   "Menghasilkan mutiara dan giok biru, di gunungnya ada sinabar. Tumbuh pohon kamper, ek, dan pasang, serta jenis bambu kecil dan bambu panah."
+  ],
+  "shoga": [
+   "Jahe, jeruk, andaliman, myoga",
+   "Ada jahe, jeruk tachibana, andaliman Jepang, dan myoga, tetapi mereka tak tahu memakainya sebagai penyedap. Ada kera dan burung pegar hitam."
+  ],
+  "boku": [
+   "Ramalan tulang",
+   "Saat memulai sesuatu atau bepergian, mereka membakar tulang untuk meramal baik buruk. Lebih dulu disebutkan hal yang diramal. Ucapannya mirip ramalan cangkang kura-kura Tiongkok; pertanda dibaca dari retakan akibat api."
+  ],
+  "sake": [
+   "Gemar arak",
+   "Dalam pertemuan, tingkah laku tak membedakan ayah dan anak, lelaki dan perempuan. Orang-orangnya gemar arak."
+  ],
+  "haku": [
+   "Salam tepuk tangan",
+   "Untuk menghormati orang berkedudukan tinggi, mereka cukup bertepuk tangan sebagai ganti berlutut menyembah. Umur mereka panjang; ada yang seratus, ada yang delapan atau sembilan puluh tahun."
+  ],
+  "ho": [
+   "Tanpa pencurian, jarang sengketa",
+   "Mereka tidak mencuri dan jarang berperkara. Pelanggar hukum ringan disita anak istrinya, yang berat disita seluruh keluarga dan kerabatnya. Ada tingkatan kedudukan, dan bawahan patuh kepada atasan."
+  ],
+  "michi": [
+   "Berpapasan, masuk ke rumput",
+   "Jika rakyat jelata berpapasan dengan bangsawan di jalan, ia mundur ke semak. Saat menyampaikan sesuatu, ia berjongkok atau berlutut dengan kedua tangan di tanah. Jawabannya \"ai\", kira-kira berarti \"baiklah\"."
+  ],
+  "ichi": [
+   "Pajak dan pasar",
+   "Pajak dipungut dan disimpan di lumbung besar. Tiap negeri punya pasar untuk bertukar barang, diawasi oleh pejabat Daiwa."
+  ],
+  "sotsu": [
+   "Ichidaisotsu",
+   "Di utara negeri ratu ditempatkan Ichidaisotsu untuk mengawasi, dan negeri-negeri takut kepadanya. Ia selalu berkedudukan di Ito, mirip pengawas provinsi di Tiongkok."
+  ],
+  "tsu": [
+   "Pemeriksaan di dermaga",
+   "Saat raja mengirim utusan ke ibu kota, Komanderi Daifang, atau negeri Han, dan saat utusan komanderi datang ke Wa, muatan diperiksa di pelabuhan. Surat dan hadiah untuk ratu tak boleh keliru."
+  ],
+  "himiko": [
+   "Himiko",
+   "Mulanya lelaki menjadi raja selama tujuh puluh atau delapan puluh tahun, lalu Wa kacau dan berperang bertahun-tahun. Maka mereka bersama mengangkat seorang perempuan sebagai raja, bernama Himiko. Ia mengabdi pada ilmu gaib dan memikat hati orang. Usianya lanjut, tak bersuami, adik lelakinya membantu memerintah."
+  ],
+  "kyu": [
+   "Istana dan menara",
+   "Sejak bertakhta, sedikit yang pernah melihatnya. Seribu dayang melayaninya; hanya satu lelaki keluar masuk mengantar makanan dan menyampaikan kata. Istana dan menara pengawas dikelilingi pagar benteng ketat, selalu dijaga orang bersenjata."
+  ],
+  "keisho": [
+   "Raja Wa Sekutu Wei",
+   "(Titah) Kini engkau Kami angkat sebagai Raja Wa Sekutu Wei dan Kami anugerahi stempel emas berpita ungu, disegel dan dititipkan kepada gubernur Daifang. Tenteramkanlah rakyatmu dan berbaktilah dengan patuh."
+  ],
+  "kagami": [
+   "Seratus cermin perunggu",
+   "(Titah) Kami anugerahkan 50 gulung sutra putih, 8 tael emas, 2 pedang lima kaki, 100 cermin perunggu, serta mutiara dan timbal merah masing-masing 50 kati. Tunjukkan semuanya kepada rakyatmu agar mereka tahu negara Kami menyayangimu."
+  ],
+  "shishi": [
+   "Utusan tahun Zhengshi pertama",
+   "Pada tahun Zhengshi pertama (240), gubernur Gong Zun mengutus Kolonel Jianzhong Ti Jun dan rombongan membawa titah serta stempel ke Wa untuk diserahkan kepada raja Wa. Juga dihadiahkan emas, sutra, brokat, permadani, pedang, cermin, dan kain berwarna. Raja Wa menitipkan surat kepada utusan untuk berterima kasih atas titah itu."
+  ],
+  "sonogo": [
+   "Wa sesudahnya",
+   "Pada tahun Zhengshi kedelapan (247), Ratu Himiko bertikai dengan raja lelaki Kunu. Himiko wafat, dan dibuatlah makam besar bergaris tengah seratus langkah lebih. Raja lelaki diangkat tetapi negeri tak mau patuh; setelah Iyo, gadis 13 tahun dari kaum Himiko, diangkat, barulah negeri tenteram."
+  ]
+ },
+ "site": {
+  "taiho": [
+   "Komanderi Daifang",
+   "Dari sekitar Seoul, Korea Selatan, hingga daerah Hwanghae. Di peta diletakkan di sisi Hwanghae"
+  ],
+  "mahan": [
+   "Dermaga Mahan",
+   "Pesisir Chungcheong Selatan"
+  ],
+  "naju": [
+   "Dermaga Sungai Yeongsan",
+   "Sekitar Naju, Jeolla Selatan"
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Sekitar Gimhae, Korea Selatan (ujung selatan Semenanjung Korea)"
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Pulau Tsushima, Prefektur Nagasaki"
+  ],
+  "iki": [
+   "Iki",
+   "Pulau Iki, Prefektur Nagasaki (situs Harunotsuji dll.)"
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Sekitar Kota Karatsu, Prefektur Saga"
+  ],
+  "ito": [
+   "Ito",
+   "Sekitar Kota Itoshima, Prefektur Fukuoka (situs Mikumo Minamishoji dll.)"
+  ],
+  "na": [
+   "Na",
+   "Hakata, Kota Fukuoka (situs Hie-Naka dll.)"
+  ],
+  "fumi": [
+   "Fumi",
+   "Sekitar Kota Kecil Umi, Distrik Kasuya, Prefektur Fukuoka"
+  ],
+  "shima": [
+   "Shima",
+   "Itoshima, Fukuoka"
+  ],
+  "ihaki": [
+   "Iwaki",
+   "Ukiha, Fukuoka"
+  ],
+  "iya": [
+   "Iya",
+   "Asakura, Fukuoka"
+  ],
+  "toki": [
+   "Toki",
+   "Ogi / Taku, Saga"
+  ],
+  "mina": [
+   "Mina",
+   "Kurume / Ogori, Fukuoka"
+  ],
+  "koko": [
+   "Koko",
+   "Usuki / Tsukumi, Oita"
+  ],
+  "fuko": [
+   "Fuko",
+   "Saga"
+  ],
+  "sana": [
+   "Sana",
+   "Saga"
+  ],
+  "toso": [
+   "Toso",
+   "Tosu, Saga"
+  ],
+  "sono": [
+   "Sono",
+   "Omura, Nagasaki"
+  ],
+  "haya": [
+   "Haya",
+   "Beppu / Kitsuki, Oita"
+  ],
+  "yoshi": [
+   "Kanasono",
+   "Yoshinogari, Kanzaki, Saga"
+  ],
+  "ki": [
+   "Ki",
+   "Hita, Oita"
+  ],
+  "usa": [
+   "Igo",
+   "Usa, Oita"
+  ],
+  "kina": [
+   "Kina",
+   "Oita"
+  ],
+  "yamato": [
+   "Yama",
+   "Yame / Miyama, Fukuoka"
+  ],
+  "kuji": [
+   "Kuji",
+   "Kusu / Kokonoe, Oita"
+  ],
+  "hari": [
+   "Hari",
+   "Haki (Asakura) / Chikuzen, Fukuoka"
+  ],
+  "kii": [
+   "Kii",
+   "Kiyama, Saga"
+  ],
+  "una": [
+   "Una",
+   "Bungo-Ono, Oita"
+  ],
+  "kunu": [
+   "Kunu",
+   "Kikuchi, Kumamoto"
+  ],
+  "saito": [
+   "Hyuga",
+   "Saitobaru, Kota Saito, Prefektur Miyazaki"
+  ],
+  "makimuku": [
+   "Makimuku",
+   "Situs Makimuku, Kota Sakurai, Prefektur Nara"
+  ],
+  "kibi": [
+   "Kibi",
+   "Situs Tatetsuki, Kota Kurashiki, Prefektur Okayama"
+  ],
+  "awa": [
+   "Awa",
+   "Kaki Gunung Kinobe, Prefektur Tokushima"
+  ],
+  "kumamoto": [
+   "Hi",
+   "Dataran Kumamoto"
+  ],
+  "hitoyoshi": [
+   "Kuma",
+   "Cekungan Hitoyoshi, Prefektur Kumamoto"
+  ],
+  "osumi": [
+   "Osumi",
+   "Osumi, Prefektur Kagoshima"
+  ],
+  "satsuma": [
+   "Satsuma",
+   "Satsuma, Prefektur Kagoshima"
+  ],
+  "nagato": [
+   "Nagato",
+   "Situs Ayaragigo, Kota Shimonoseki, Prefektur Yamaguchi"
+  ],
+  "suo": [
+   "Suo",
+   "Kota Hofu, Prefektur Yamaguchi"
+  ],
+  "izumo": [
+   "Izumo",
+   "Kompleks makam Nishidani, Kota Izumo, Prefektur Shimane"
+  ],
+  "iyo": [
+   "Iyo",
+   "Situs Bunkyo, Kota Matsuyama, Prefektur Ehime"
+  ],
+  "tosa": [
+   "Tosa",
+   "Kompleks situs Tamura, Kota Nankoku, Prefektur Kochi"
+  ],
+  "tomo": [
+   "Tomo",
+   "Sekitar Tomo, Kota Fukuyama, Prefektur Hiroshima"
+  ],
+  "harima": [
+   "Harima",
+   "Harima, Prefektur Hyogo"
+  ],
+  "naniwa": [
+   "Naniwa",
+   "Dataran tinggi Uemachi, Kota Osaka"
+  ],
+  "owari": [
+   "Owari",
+   "Situs Asahi, Prefektur Aichi"
+  ]
+ },
+ "survey": {
+  "yamato": "Dataran tinggi menghadap laut dalam berlumpur. Masih ada nama tempat yang bisa dibaca \"Yamato\".",
+  "yoshi": "Bekas parit ganda, menara pengawas, dan pagar benteng, cocok dengan gambaran \"istana, menara, pagar benteng\". Kain sutra juga ditemukan.",
+  "usa": "Laut terbuka di timur, gunung-gunung Shikoku tampak di seberang. \"Ke timur menyeberang laut seribu li lebih, ada negeri lagi.\"",
+  "saito": "Dataran tinggi hangat menghadap laut tempat matahari terbit. Dicapai dengan turun ke selatan menyusuri pantai timur Kyushu.",
+  "makimuku": "Cekungan dikelilingi gunung. Ada bekas bangunan besar dan tembikar dari berbagai daerah. Di dekatnya ada makam besar bernama Hashihaka.",
+  "kibi": "Di bukit yang memandang laut dalam berpulau banyak berdiri makam terbesar pada masanya, memakai banyak sinabar.",
+  "awa": "Sinabar merah digali dari gunung. \"Di gunungnya ada sinabar.\"",
+  "izumo": "Berjajar makam besar dengan empat sudut menjorok. Tembikar berbagai daerah berkumpul, sinabar pun dipakai.",
+  "ito": "Makam raja menghasilkan banyak cermin perunggu. Cermin besarnya bergaris tengah lebih dari 46 cm.",
+  "na": "Bengkel pembuat perunggu berderet. Kelak stempel emas ditemukan di Pulau Shikanoshima di dekatnya.",
+  "iki": "Ada permukiman besar berparit dan bekas tempat tambat kapal.",
+  "tosa": "Permukiman besar yang lama berjaya.",
+  "owari": "Permukiman besar yang terbuka ke laut timur. Dari sini ke sana adalah negeri timur.",
+  "other": "Desanya damai, tetapi tak ada yang bisa memastikan inilah ibu kota ratu.",
+  "iya": "Permukiman di tepi sungai besar, dikelilingi parit berlapis-lapis. Sawah subur terbentang."
+ },
+ "theory": {
+  "yamato": [
+   "Teori Yamato (Chikugo)",
+   "Mengutamakan kesamaan nama tempat; kelak diajukan Arai Hakuseki dan tetap didukung sejak era Meiji. Namun belum ditemukan permukiman besar yang menopang tujuh puluh ribu keluarga."
+  ],
+  "yoshi": [
+   "Teori Yoshinogari (Saga)",
+   "Mencuat saat ditemukan permukiman berparit yang cocok dengan gambaran istana, menara, dan pagar benteng. Ada pula pandangan bahwa pada pertengahan abad ke-3 masa puncaknya sudah lewat."
+  ],
+  "usa": [
+   "Teori Usa (Buzen)",
+   "Mencari ibu kota di tanah Kuil Usa. Kalimat \"di timur negeri ratu, menyeberang seribu li lebih, ada negeri lagi\" pas dengan pemandangan Laut Suo dan Iyo. Arahnya tak cocok dengan \"selatan\" dalam naskah."
+  ],
+  "saito": [
+   "Teori Saitobaru (Hyuga)",
+   "Mengikuti apa adanya \"berlayar ke selatan\", dicapai dengan menyusuri pantai timur Kyushu. Gugusan makam besar Saitobaru umumnya dari masa kemudian, sehingga bukti ibu kota abad ke-3 lemah."
+  ],
+  "makimuku": [
+   "Teori Makimuku (Yamato)",
+   "Menganggap \"selatan\" salah tulis dari \"timur\", lalu bergerak ke timur lewat Laut Seto. Situs Makimuku menghimpun tembikar dari berbagai daerah, punya bekas bangunan besar dan makam Hashihaka. Sisa 1.300 li lebih, bila dihitung dengan li resmi Wei (sekitar 434 m), mendekati jarak ini."
+  ],
+  "kibi": [
+   "Teori Kibi",
+   "Hingga awal abad ke-3 telah membangun makam gundukan Tatetsuki, salah satu terbesar masa itu, dan melahirkan alas tembikar khusus cikal bakal haniwa. Pendukungnya sedikit, tetapi jelas merupakan kekuatan daerah yang besar."
+  ],
+  "awa": [
+   "Teori Awa",
+   "Berpegang pada kalimat \"di gunungnya ada sinabar\". Situs Wakasugiyama di Kota Anan menambang bijih sinabar sejak zaman Yayoi. Di kalangan akademik tetap teori minoritas."
+  ],
+  "iya": [
+   "Teori Asakura (tengah Sungai Chikugo)",
+   "Titik penting Dataran Chikugo, dengan situs Hiratsuka Kawazoe berparit berlapis. Karena susunan nama tempat di Asakura mirip Yamato, sebagian peneliti menganggap Yamatai pindah ke timur."
+  ]
+ },
+ "ev": {
+  "umibito": [
+   "Para penyelam laut",
+   "Kepala orang timbul tenggelam di antara ombak. Dalam atau dangkal mereka menyelam, lalu muncul memeluk abalon.",
+   "Tukar dengan potongan sutra",
+   "Mereka membagi abalon besar dan ikan sepenuh perahu.",
+   "Lewat sambil melambai",
+   "Orang laut itu pun melambai sambil memamerkan gigi putihnya."
+  ],
+  "bunshin": [
+   "Tato para pelaut",
+   "Wajah dan lengan pelaut berpola biru nila. Saat juru tulis bertanya, pelaut itu menunjuk permukaan air.",
+   "Tanya apakah penangkal ikan besar",
+   "Pelaut mengangguk. Itu tanda pengusir ikan besar dan burung air, kini juga hiasan; bentuk dan letak kiri-kanannya berbeda tiap negeri.",
+   "Salin polanya",
+   "Saat juru tulis menyalin pola, pelaut mengulurkan lengannya dengan bangga."
+  ],
+  "shuju": [
+   "Kisah selatan yang jauh",
+   "Di malam laut tenang, nakhoda tua menunjuk ke selatan: ada negeri orang setinggi tiga empat kaki, dan lebih jauh lagi negeri orang telanjang serta negeri orang bergigi hitam.",
+   "Suruh catat",
+   "Mendengar \"setahun berlayar\", semua saling pandang. Pena juru tulis tak berhenti.",
+   "Sudahi cerita dan tidur",
+   "Berbantal suara ombak, tidur pun lelap."
+  ],
+  "jisai1": [
+   "Lelaki di buritan",
+   "Di buritan duduk lelaki berambut awut-awutan dan penuh daki. Ia tak makan daging, tak bicara dengan siapa pun. Orang Wa menyebutnya \"jisai\".",
+   "Hormati adat, biarkan",
+   "Penerjemah menjelaskan: kalau tiba selamat ia diberi harta, kalau ada bencana ia disalahkan kurang berpantang.",
+   "Coba beri air dan sisir",
+   "Orang-orang Wa pucat dan mencegah. Konon bila ia merapikan diri, kapal akan kena bencana."
+  ],
+  "kusa": [
+   "Orang di depan tak terlihat",
+   "Rumput dan pohon begitu lebat, punggung teman tiga langkah di depan pun tak tampak. Jalannya sempit bak lintasan hewan.",
+   "Suruh pengawal membuka jalan",
+   "Kapten menyibak rumput dengan tombak, keluar sebelum senja.",
+   "Maju sambil saling menyahut",
+   "Memakan waktu, tetapi tak seorang pun terpisah."
+  ],
+  "geko": [
+   "Orang yang masuk ke rumput",
+   "Lelaki yang datang dari depan, begitu melihat rombongan, mundur ke semak dan menaruh kedua tangan di tanah.",
+   "Tanya jalan lewat penerjemah",
+   "Ia menjawab \"ai\", artinya \"baiklah\". Ia menunjukkan jalan pintas.",
+   "Raih tangannya, bantu berdiri",
+   "Ia malah ketakutan. Merusak tata kedudukan bukanlah keramahan di sini."
+  ],
+  "shoga": [
+   "Gunung rempah wangi",
+   "Di tepi jalan tumbuh jahe, myoga, andaliman, bahkan jeruk. Tetapi penduduk rupanya tak memakainya sebagai bumbu. Kera mengintip dari pohon, pegar hitam berlari.",
+   "Petik untuk kuali malam ini",
+   "Aroma yang mengingatkan kampung halaman membuat semua lahap. Pemandu yang mencicipi terbelalak.",
+   "Kejar pegar hitam",
+   "Kapten memanahnya dengan jitu."
+  ],
+  "gyuba": [
+   "Muatan dipikul manusia",
+   "Tak ada sapi maupun kuda. Semua hadiah diangkut di punggung orang. Peti cermin perunggu menekan bahu.",
+   "Bagi muatan, tambah istirahat",
+   "Langkah para pemikul kembali ringan.",
+   "Bayar sutra, tambah tenaga",
+   "Para pemuda desa berdatangan, muatan terangkut dengan enteng."
+  ],
+  "san": [
+   "Batu merah",
+   "Pemandu memungut batu merah dari lereng. Itu sinabar. Konon ada juga mutiara dan giok biru. Juru tulis menderetkan nama pohon dan bambu.",
+   "Catat hasil bumi dengan rinci",
+   "Kamper, ek, pasang, bambu kecil. Gubernur komanderi pasti senang.",
+   "Beli sedikit sinabar dengan sutra",
+   "Bisa menambah hadiah untuk ratu. Penduduk desa pun senang."
+  ],
+  "nusumi": [
+   "Bungkusan yang kembali",
+   "Lelaki asing menempuh setengah hari mengantar bungkusan sutra yang terjatuh. Segelnya pun masih utuh.",
+   "Beri satu gulung sebagai balas budi",
+   "Ia bertepuk tangan kegirangan. Konon tak ada yang mencuri dan perkara pun sedikit.",
+   "Ucapkan terima kasih dan terima",
+   "Ia hanya berkata \"ai\" lalu pulang."
+  ],
+  "koromo": [
+   "Baju tanpa jahitan",
+   "Lelaki hanya melilitkan kain lebar dan mengikatnya. Baju perempuan dilubangi di tengah dan dipakai lewat kepala. Lelaki bersanggul berbebat kapas menatap heran topi rombongan.",
+   "Coba baju lubang kepala",
+   "Saat juru tulis memasukkan kepalanya, seluruh desa tertawa. Sejuk dan leluasa.",
+   "Bandingkan dengan tenunan sutra",
+   "Nyaris tanpa jahitan; hal itu dicatat lengkap dengan ukurannya."
+  ],
+  "teshoku": [
+   "Hidangan di wadah berkaki",
+   "Nasi, ikan, dan sayur mentah tersaji di wadah berkaki. Tak ada sumpit. Tuan rumah menjumput dengan tangan dan menyantapnya nikmat.",
+   "Ikut makan dengan tangan",
+   "Tuan rumah sangat gembira dan menawarkan sepiring sayur lagi.",
+   "Pakai sumpit bawaan",
+   "Suasana agak hening. Tuan rumah memandangi sumpit dengan heran."
+  ],
+  "hadashi": [
+   "Orang berpoles merah",
+   "Musim dingin pun mereka makan sayur mentah dan bertelanjang kaki. Memoles tubuh dengan merah rupanya sama seperti orang ibu kota berbedak.",
+   "Minta dipoles sedikit",
+   "Segaris merah di pipi ketua utusan. Anak-anak bertepuk tangan senang.",
+   "Lepas alas kaki dan berjalan",
+   "Tanahnya hangat. Kaki yang lelah oleh perjalanan jauh terasa lega."
+  ],
+  "mo": [
+   "Rumah duka",
+   "Tangisan dan nyanyian tarian terdengar dari rumah yang sama. Mendiang dikubur dalam peti di bawah gundukan tanah, lalu seisi rumah masuk ke air bersama.",
+   "Pantang daging, ikut bernyanyi dan minum",
+   "Keluarga duka menangis, tamu mengantar dengan nyanyian. Begitulah melayat di sini.",
+   "Persembahkan daging",
+   "Orang-orang memalingkan muka. Selama berkabung tak makan daging. Penerjemah meminta maaf sedalam-dalamnya."
+  ],
+  "sake": [
+   "Jamuan arak",
+   "Saat senja, arak dihidangkan. Ayah dan anak, lelaki dan perempuan duduk minum tanpa menghiraukan urutan. Semua gemar arak.",
+   "Temani sampai selesai",
+   "Esoknya seharian tak bisa bangun, tetapi sudah sangat akrab dengan penduduk.",
+   "Terima secawan saja",
+   "Berterima kasih lalu tidur lebih awal."
+  ],
+  "haku": [
+   "Orang-orang bertepuk tangan",
+   "Saat seorang bangsawan lewat, orang bertepuk tangan sambil berdiri. Konon usianya sudah lewat sembilan puluh. Ia berjalan ke arah sini.",
+   "Ikut bertepuk tangan",
+   "Bangsawan itu menyipitkan mata senang. Di sini tepuk tangan menggantikan sembah berlutut.",
+   "Beri hormat cara Wei",
+   "Ia terkejut, tetapi rasa hormat rupanya sampai."
+  ],
+  "ine": [
+   "Desa padi dan sutra",
+   "Padi tumbuh, kebun murbei membentang. Para perempuan memelihara ulat, memintal benang, dan menenun kain halus.",
+   "Saling memperlihatkan sutra",
+   "Kedua pihak meraba kain dan membicarakan cara menenun. Diberi satu gulung sebagai kenang-kenangan.",
+   "Bantu kerja di sawah",
+   "Bekerja berlumur lumpur dan mendapat bagian beras."
+  ],
+  "ichi": [
+   "Hari pasaran",
+   "Di depan lumbung panggung berlangsung pasar; garam, besi, kain, dan tembikar berpindah tangan. Pejabat pengawasnya disebut Daiwa.",
+   "Beli beras dan ikan kering dengan sutra",
+   "Daiwa memeriksa timbangan, jual beli pun selesai dengan tertib.",
+   "Tunjukkan uang tembaga",
+   "Daiwa meraba lubang persegi itu dengan jari. Di sini barang ditukar dengan barang."
+  ],
+  "hei": [
+   "Busur panjang di atas",
+   "Seorang prajurit memperlihatkan busur kayu. Bagian bawah pegangan pendek, atasnya panjang. Mata panahnya ada yang besi, ada yang tulang.",
+   "Adu panah dengan kapten",
+   "Sorak membahana setiap panah kena sasaran. Hasilnya seri.",
+   "Catat ukurannya",
+   "Tombak, perisai, busur kayu. Mirip senjata orang Zhuya."
+  ],
+  "jisai2": [
+   "Menyeberang dengan selamat",
+   "Pelayaran panjang usai. Para pelaut menyerahkan hadiah kepada jisai.",
+   "Tambahkan sutra sebagai penghargaan",
+   "Lelaki itu untuk pertama kali mengangkat wajah. Sorot mata para pelaut berubah.",
+   "Serahkan pada para pelaut",
+   "Lelaki itu memeluk hadiahnya dan naik ke darat tanpa sepatah kata."
+  ]
+ }
+}

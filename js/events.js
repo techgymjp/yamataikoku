@@ -1,0 +1,47 @@
+// 旅先の出来事。文は lang/*.json の ev にある。w: sea 海 / land 陸 / town 里、t: 見聞録に入る原文、s: 情景
+// a: 選択肢ごとの増減(food 食, vigor 気力, silk 絹, trust 信, days 日数)と m 役目の者
+const EVENTS = [
+  // 海
+  {id:'umibito',w:'sea',t:'matsuro',s:()=>scene('sea',at('diver',150,120,1)+PROP.boat(300,130,.7)),
+    a:[{e:{silk:-1,food:14,trust:4}},{e:{vigor:3}}]},
+  {id:'bunshin',w:'sea',t:'bunshin',s:()=>scene('sea',PROP.boat(210,136,1)+at('man',150,124,.9)+at('man',196,126,.9)+at('wei',262,126,.85,{scroll:1})),
+    a:[{m:'yaku',e:{trust:5}},{m:'sho',e:{vigor:2,trust:2}}]},
+  {id:'shuju',w:'sea',t:'shuju',s:()=>scene('sea',PROP.boat(200,136,1.1)+at('man',160,122,.9,{arms:'M-12-66l-8 22 5 12M12-66l18-10 12-6'})),
+    a:[{m:'sho',e:{vigor:4}},{e:{vigor:7}}]},
+  {id:'jisai1',w:'sea',t:'jisai',s:()=>scene('sea',PROP.boat(200,140,1.25)+at('jisai',120,132,1)+at('man',250,124,.85)),
+    a:[{e:{trust:6}},{e:{trust:-6,vigor:2}}]},
+  // 陸
+  {id:'kusa',w:'land',t:'matsuro',s:()=>scene('forest',at('guard',120,176,.95)+at('wei',190,178,.95,{beard:1})+PROP.grass(60,196,34)),
+    a:[{m:'bu',e:{vigor:-4}},{e:{days:.5,vigor:-1}}]},
+  {id:'geko',w:'land',t:'michi',s:()=>scene('forest',at('wei',110,180,1,{beard:1})+PROP.grass(230,184,10)+at('kneel',262,188,1)+PROP.grass(300,196,10)),
+    a:[{m:'yaku',e:{trust:5,vigor:3}},{e:{trust:-3}}]},
+  {id:'shoga',w:'land',t:'shoga',s:()=>scene('forest',PROP.pine(330,170,1.1)+PROP.monkey(300,176)+PROP.pheasant(210,182)+at('wei',110,180,.95,{robe:'#3e6a52'})),
+    a:[{m:'i',e:{food:4,vigor:9}},{m:'bu',e:{food:5,vigor:-2}}]},
+  {id:'gyuba',w:'land',t:'gyuba',s:()=>scene('forest',at('man',120,178,.95)+PROP.jars(120,102)+at('man',190,180,.95)+at('wei',280,180,.95)),
+    a:[{e:{days:.5,vigor:4,trust:3}},{e:{silk:-1,vigor:7,trust:4}}]},
+  {id:'san',w:'land',t:'sanbutsu',s:()=>scene('forest',PROP.pine(70,170,1.2)+at('man',170,178,.95,{arms:'M-12-66l-8 22 5 12M12-66l16 6 6 10'})+'<path d="M196 118l12 8-4 12-14 0-4-12z" fill="#c5402c"/>'+at('wei',270,180,.95,{scroll:1})),
+    a:[{m:'sho',e:{vigor:2,trust:2}},{e:{silk:-1,trust:6}}]},
+  {id:'nusumi',w:'land',t:'ho',s:()=>scene('village',PROP.hut(80,160,.9)+at('man',200,182,.95,{arms:'M-12-66l-6 20 14 4M12-66l6 20-14 4'})+'<path d="M190 132h20v13h-20z" fill="#7a3f86"/>'+at('wei',280,184,.95,{beard:1})),
+    a:[{e:{trust:9}},{e:{silk:1,trust:1}}]},
+  // 里の風俗
+  {id:'koromo',w:'town',t:'koromo',s:()=>scene('village',PROP.hut(70,156,.9)+at('woman',160,184,1)+at('man',220,184,1)+at('wei',310,184,.95,{scroll:1})),
+    a:[{e:{trust:8,vigor:4}},{m:'sho',e:{trust:4}}]},
+  {id:'teshoku',w:'town',t:'teshoku',s:()=>scene('village',PROP.hut(340,156,.9)+PROP.tray(150,190)+PROP.tray(230,192)+at('woman',110,178,.95)+at('chief',190,176,.95)+at('wei',280,182,.95,{beard:1})),
+    a:[{e:{food:3,trust:9,vigor:4}},{e:{food:3,trust:-2}}]},
+  {id:'hadashi',w:'town',t:'hadashi',s:()=>scene('village',PROP.hut(300,156,1.1)+at('chief',130,184,1)+at('woman',200,184,1,{cloth:'#c4593c'})),
+    a:[{e:{trust:7}},{e:{vigor:4,trust:4}}]},
+  {id:'mo',w:'town',t:'mo',s:()=>scene('shore',PROP.mound(310,150,1)+at('woman',90,176,.95,{cloth:'#efe9d8'})+at('man',150,178,.95,{cloth:'#efe9d8'})+at('man',205,176,.95,{cloth:'#efe9d8'})),
+    a:[{e:{trust:9,days:.5}},{e:{trust:-8,food:-2}}]},
+  {id:'sake',w:'town',t:'sake',s:()=>scene('village',PROP.jars(200,190)+at('man',90,182,.95)+at('woman',150,180,.95)+at('chief',260,180,.95)+at('wei',320,184,.95,{beard:1})),
+    a:[{e:{trust:10,vigor:6,days:.5}},{e:{trust:4}}]},
+  {id:'haku',w:'town',t:'haku',s:()=>scene('village',PROP.store(320,160,.8)+at('chief',210,180,1)+at('man',110,184,.95,{arms:'M-12-66l-4 18 14 2M12-66l4 18-14 2'})),
+    a:[{e:{trust:9}},{e:{trust:1}}]},
+  {id:'ine',w:'town',t:'ine',s:()=>scene('village','<path d="M0 166q200-12 400 0v34H0z" fill="#8fae52"/>'+PROP.grass(20,198,10)+at('woman',160,184,1,{cloth:'#e6dcc0'})+at('woman',230,186,1)+PROP.hut(330,150,.8)),
+    a:[{e:{trust:6,silk:1}},{e:{food:7,vigor:-3,trust:4}}]},
+  {id:'ichi',w:'town',t:'ichi',s:()=>scene('village',PROP.store(80,160,1)+PROP.jars(190,190)+at('man',160,180,.9)+at('woman',230,182,.9)+at('chief',310,182,1)),
+    a:[{e:{silk:-1,food:20}},{m:'yaku',e:{trust:5}}]},
+  {id:'hei',w:'town',t:'hei',s:()=>scene('village',PROP.tower(330,166,.9)+at('archer',130,184,1)+at('spear',220,184,.95)),
+    a:[{m:'bu',e:{trust:8,vigor:3}},{m:'sho',e:{trust:2}}]},
+];
+const JISAI_END = {id:'jisai2',t:'jisai',s:()=>scene('shore',PROP.boat(330,140,.7)+at('jisai',140,184,1.1)+at('chief',220,184,1)),
+  a:[{e:{silk:-1,trust:10,vigor:6}},{e:{trust:2}}]};

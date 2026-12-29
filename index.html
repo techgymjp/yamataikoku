@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>邪馬台国への道</title>
+<meta name="description" content="魏の使節団となり、『魏志倭人伝』を頼りに三世紀の海と山を渡って邪馬台国を探す3Dの旅ゲーム。ここだと思う所に旗を立てよう。Search for the lost capital of Queen Himiko. 20 languages.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2c34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="邪馬台国への道 / The Road to Yamatai">
+<meta property="og:description" content="魏志倭人伝を頼りに、女王の都を探す3Dの旅。あなたはどこに旗を立てる？">
+<meta property="og:url" content="https://techgymjp.github.io/yamataikoku/">
+<meta property="og:image" content="https://techgymjp.github.io/yamataikoku/assets/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://techgymjp.github.io/yamataikoku/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud" hidden>
+    <div class="meter" id="msea"><span></span><b></b><i><u></u></i></div>
+    <div class="meter" id="mland"><span></span><b></b><i><u></u></i></div>
+    <div class="clock"><span id="lleft"></span><b id="clock"></b></div>
+    <dl id="stats"></dl>
+    <div class="ctl"><button id="pause"></button><button id="fast"></button><button id="mute"></button></div>
+  </header>
+  <div id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="map" tabindex="0"></canvas>
+    <div id="tools" hidden><button id="zin">＋</button><button id="zout">－</button><button id="here"></button></div>
+    <p id="veil" hidden></p>
+    <p id="toast" role="status"></p>
+    <section id="title">
+      <h1 id="name"></h1>
+      <div id="load"><div class="ldb"><i id="ld"></i></div><p id="ldt"></p></div>
+      <div id="menu" hidden>
+        <button id="cont" class="main" hidden></button>
+        <button id="new" class="main"></button>
+        <button id="how"></button>
+        <label for="lang"><span id="langl"></span><select id="lang"></select></label>
+      </div>
+    </section>
+  </div>
+  <aside id="panel" hidden><nav id="tabs"></nav><div id="body"></div></aside>
+</main>
+<dialog id="dlg"></dialog>
+<script src="js/terrain.js"></script>
+<script src="js/text.js"></script>
+<script src="js/world.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/events.js"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

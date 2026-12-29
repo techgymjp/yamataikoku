@@ -1,0 +1,903 @@
+{
+ "ui": {
+  "title": "La via per Yamatai: la regina perduta",
+  "start": "Parti",
+  "cont": "Continua",
+  "restart": "Ricomincia il viaggio",
+  "howto": "Come si gioca",
+  "close": "Chiudi",
+  "lang": "Lingua",
+  "loading": "Caricamento",
+  "loadfail": "Caricamento non riuscito. Controlla la connessione e riapri la pagina.",
+  "sea": "Mare",
+  "land": "Terra",
+  "left": "Tempo rimasto",
+  "of": "{a}/{b} gg",
+  "days": "{n} gg",
+  "food": "Cibo",
+  "vigor": "Forze",
+  "silk": "Seta",
+  "trust": "Fiducia",
+  "time": "Giorni",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "paused": "In pausa",
+  "fast": "Veloce",
+  "normal": "Normale",
+  "here": "Sei qui",
+  "zin": "Zoom +",
+  "zout": "Zoom −",
+  "mute": "Audio off",
+  "unmute": "Audio on",
+  "mapAria": "Mappa in rilievo del territorio ipotizzato nel III secolo. Scegli un luogo per vedere il percorso",
+  "tabTrip": "Viaggio",
+  "tabRoute": "Tappe",
+  "tabRead": "Lettura",
+  "tabNotes": "Appunti",
+  "tabCrew": "Gruppo",
+  "next": "Prossima meta",
+  "showRoute": "Vedi percorso",
+  "goalFind": "Da trovare",
+  "goalQueen": "Città della regina",
+  "goalHint": "Restano oltre 1.300 li. Esplora il paese e pianta il vessillo dove credi che sia.",
+  "toPlace": "Verso {p}",
+  "unknown": "Villaggio senza nome",
+  "wild": "Terre selvagge",
+  "water": "In mare",
+  "bySea": "In nave",
+  "bySeaLand": "In nave e a piedi",
+  "byLand": "A piedi",
+  "about": "circa {n} gg · {k} km",
+  "cancel": "Annulla",
+  "noway": "Non c’è strada fin lì.",
+  "lowfood": "Il cibo non basta. Fai scorta prima o pesca lungo la via.",
+  "moving": "In cammino verso {p}.",
+  "movingUnknown": "In cammino verso terre ignote.",
+  "stop": "Fermati qui",
+  "onboat": "A bordo",
+  "camp": "Accampamento",
+  "tapmap": "Scegli un punto sulla mappa per vedere percorso e durata.",
+  "aSurvey": "Esplora la zona",
+  "aSurveyS": "Confronta con il testo antico",
+  "aSurveyed": "Zona esplorata",
+  "aWalk": "Gira il villaggio e osserva le usanze",
+  "aBuy": "Compra cibo al mercato",
+  "aBuyS": "1 pezza di seta = {n} giorni",
+  "aRest": "Riposa",
+  "aRestS": "1 giorno. Tornano le forze e guariscono i malati",
+  "aBone": "Interroga le ossa sul mare",
+  "aCamp": "Pesca e raccogli erbe",
+  "aCampS": "1 giorno. Più cibo",
+  "calm": "calmo",
+  "rough": "agitato",
+  "omen": "Per i prossimi {n} giorni il mare sarà {a}. Nei quattro successivi, {b}.",
+  "boneT": "Divinazione con le ossa",
+  "boneP": "Si leggono le crepe sull’osso bruciato.",
+  "flag": "Pianta qui il vessillo",
+  "flagS": "Indica la città della regina e chiudi il viaggio",
+  "flagSea": "Per piantare il vessillo, sbarca.",
+  "flagQ": "È questa Yamatai?",
+  "flagP": "Piantando il vessillo il viaggio si conclude.",
+  "flagYes": "Piantalo",
+  "flagNo": "Cerca ancora",
+  "go": "Prosegui",
+  "enter": "Entra nel paese",
+  "depart": "Parti",
+  "added": "Aggiunto al diario di viaggio.",
+  "by": "Se ne occupa: {p}",
+  "textLi": "Testo antico",
+  "measured": "Misurato",
+  "li": "oltre {n} li",
+  "liX": "{n} li",
+  "km": "circa {n} km",
+  "perLi": "1 li ≈ {n} m",
+  "orderNote": "Secondo il testo, prima si passa da {p}.",
+  "arrived": "Arrivo: {p}",
+  "here2": "Sei a: {p}",
+  "nowIs": "Oggi: {p}.",
+  "korea": "Un porto della terra degli Han. Conosce gli inviati della commenda e ha pronti acqua e riso.",
+  "village": "Oltre i sette paesi ve ne sono altri di cui il testo dice poco.",
+  "smoke": "Si vede il fumo di un villaggio",
+  "quiet": "Una giornata serena",
+  "poorRice": "Pochi campi, riso caro",
+  "seaOver": "Il viaggio per mare ha superato i dieci giorni indicati",
+  "landOver": "Il viaggio per terra ha superato il mese indicato",
+  "healed": "Il riposo al villaggio ha guarito il malato",
+  "kuyaX": "Sono saliti a bordo marinai Wa e un «jisai», che siede a poppa. Caricato anche altro riso.",
+  "itoX": "Il grande sovrintendente ha ispezionato il carico. Su editto e doni per la regina non è ammesso alcun errore.",
+  "openT": "Commenda di Daifang",
+  "openP": "Sei Ti Jun, funzionario del regno di Wei, colonnello Jianzhong. Per ordine del governatore porti alla regina dei Wa l’editto e il sigillo d’oro.",
+  "openP2": "Per prima cosa tocca in ordine i sette paesi del testo. Il viaggio dura quaranta giorni. Un giorno passa in un minuto.",
+  "p2T": "Restano oltre 1.300 li",
+  "p2P": "Dalla commenda a Fumi sono oltre 10.700 li, fino al paese della regina oltre 12.000. Ne restano oltre 1.300.",
+  "p2A": "In li misurati in viaggio: circa {n} km",
+  "p2B": "In li ufficiali Wei: circa 560 km",
+  "p2C": "Quale li usa il testo? E il sud è davvero il sud? Da qui vai dove vuoi e pianta il vessillo dove credi sia la città.",
+  "p2Go": "Cerca la città",
+  "fallT": "Allo stremo",
+  "fallP": "Il gruppo non riusciva più a muoversi. Soccorso dalla gente del posto, ha passato due giorni a {p}.",
+  "fallA": "Rialzati",
+  "sickT": "Qualcuno ha la febbre",
+  "sickP": "Febbre alta: {p}. Così non si può compiere la missione.",
+  "sickA": "Un giorno di riposo",
+  "sickAr": "La febbre è scesa. Si può ripartire.",
+  "sickB": "Avanti in portantina",
+  "sickBr": "Finché non riposerà al prossimo villaggio, chi è malato non potrà svolgere il suo compito.",
+  "routeT": "Registro delle tappe",
+  "routeSum": "Percorsi: {a} / oltre 12.000 li",
+  "routeAvg": "Dalle misure, 1 li vale in media circa {n} m",
+  "routeNote": "Il li ufficiale Wei misura circa 434 m. Quello del resoconto è più corto, e anche le direzioni non coincidono con la realtà. Da questo contrasto nacque la disputa su Yamatai.",
+  "remain": "Restano oltre 1.300 li",
+  "coast": "Per mare lungo la costa",
+  "cross": "Traversata",
+  "walkway": "Per terra",
+  "readT": "Come leggere il testo",
+  "readLock": "A Fumi potrai scegliere come leggere i 1.300 li restanti e disegnare sulla mappa l’area possibile della città.",
+  "readP": "L’area possibile secondo la tua lettura appare in oro sulla mappa.",
+  "rDist": "Distanza",
+  "rLi": "Conta in li misurati in viaggio (circa {n} km)",
+  "rWei": "Conta in li ufficiali Wei (circa 560 km)",
+  "rDay": "Fin dove portano i giorni di marcia restanti",
+  "rDir": "Direzione",
+  "rAny": "Qualsiasi direzione",
+  "rS": "A sud, come scritto",
+  "rE": "«Sud» è un errore per «est»",
+  "rShow": "Mostra l’area",
+  "evid": "Zone esplorate",
+  "evidNone": "Ancora nessuna. Giunto in un paese o villaggio, scegli «Esplora la zona».",
+  "notesT": "Diario di viaggio",
+  "notesLeft": "Voci ancora da scoprire: {n}.",
+  "cRoute": "Itinerario",
+  "cCustom": "Usanze",
+  "cState": "Governo",
+  "cEnvoy": "Ambasceria",
+  "crewT": "L’ambasceria",
+  "ill": "a letto, in preda al male",
+  "jisaiT": "Jisai",
+  "jisaiP": "Un uomo dei Wa che risponde della salvezza della nave",
+  "jisaiGone": "Sceso dalla nave",
+  "goodsT": "Beni in custodia",
+  "goodsP": "L’editto, il sigillo d’oro con cordone porpora, cento specchi di bronzo, due spade di cinque piedi e otto liang d’oro. Sono tutti per la regina: non si possono usare.",
+  "flagsT": "Vessilli già piantati",
+  "flagsNone": "Ancora nessuno.",
+  "quit": "Abbandona e ricomincia",
+  "quitQ": "Ricominciare da capo?",
+  "quitP": "I progressi di questo viaggio saranno cancellati. I vessilli piantati resteranno.",
+  "quitY": "Ricomincia",
+  "stormT": "Tempesta",
+  "stormP": "Il cielo si squarcia, le onde sollevano la nave. I marinai si accalcano a poppa: «Il jisai non è stato abbastanza casto. Gettatelo in mare!»",
+  "stormP2": "Il cielo si squarcia, le onde sollevano la nave. A poppa non c’è più alcun jisai.",
+  "st1": "Placa i marinai e difendi il jisai",
+  "st1s": "Costa molte forze",
+  "st1r": "L’inviato si parò davanti alla poppa: «Quest’uomo non ha colpe». Poco dopo il vento cessò.",
+  "st2": "Getta il carico per alleggerire",
+  "st2s": "Si perdono cibo e seta",
+  "st2r": "Balle di riso e seta sparirono tra i flutti. La nave cavalcò le onde.",
+  "st3": "Prometti di sbarcare il jisai",
+  "st3s": "Le prossime tempeste faranno più danni",
+  "st3r": "I marinai si ritirarono. Ma a bordo non c’è più chi si addossi la sventura.",
+  "st4": "Ammaina la vela e resisti",
+  "st4r": "Sgottando senza sosta, riusciste a superare le onde.",
+  "stGo": "Ripara la vela e avanti",
+  "pirT": "Pirati!",
+  "pirP": "Dall’ombra di un’isola avanzano due barche nere, remi all’unisono. Puntano agli specchi e alla seta.",
+  "banT": "Briganti!",
+  "banP": "L’erba si apre: uomini a volto coperto sbarrano la strada. Puntano agli specchi e alla seta.",
+  "fFight": "Combatti",
+  "fPay": "Cedi 2 pezze di seta per passare",
+  "fRun": "Fuggi",
+  "fRunS": "Più forze, più probabilità di fuga",
+  "fPayR": "I briganti se ne andarono litigandosi la seta.",
+  "fRunOk": "Siete fuggiti con tutto il carico.",
+  "fRunNg": "Vi hanno raggiunti. Bisogna combattere.",
+  "fRound": "Osserva il nemico e scegli la risposta",
+  "fCharge": "I briganti brandiscono le lame e caricano dritti",
+  "fArrow": "I briganti tendono gli archi per una pioggia di frecce",
+  "fWait": "I briganti si fermano e confabulano in gruppo",
+  "fSpear": "Lance avanti",
+  "fShield": "Muro di scudi",
+  "fBow": "Tira con l’arco",
+  "fGood": "Colpo perfetto",
+  "fBad": "Vi hanno beffati",
+  "fLate": "Troppe esitazioni: il nemico ha colpito",
+  "fFoe": "Forza nemica",
+  "fWinT": "Briganti respinti",
+  "fWinP": "I briganti hanno mollato tutto e sono fuggiti. Il capitano tira il fiato e ride.",
+  "fLoseT": "Carico rapinato",
+  "fLoseP": "I briganti sono spariti col bottino. Avete salvato solo editto e sigillo d’oro.",
+  "gateT": "La città della regina",
+  "gateP": "Avete indicato questo luogo e piantato il vessillo. Si vedono torri di guardia e palizzate; la porta si apre lentamente.",
+  "timeT": "Quaranta giorni sono passati",
+  "timeP": "Dieci giorni per mare, un mese per terra: il tempo indicato è scaduto. Il gruppo riconosce in questo luogo la città della regina e pianta il vessillo.",
+  "gateA": "Entra nel palazzo",
+  "queenT": "Oltre la cortina",
+  "queenP": "In fondo, dietro la cortina, brilla fioco uno specchio. Si scorge solo un’ombra. Un unico uomo esce a riferire le parole della regina: «Avete varcato mari lontani. Siate i benvenuti».",
+  "queenA": "Offri editto e sigillo d’oro",
+  "wangT": "Re dei Wa amico di Wei",
+  "wangA": "Stendi il rapporto di missione",
+  "resT": "Rapporto di missione",
+  "resMine": "La mia Yamatai",
+  "resNear": "A circa {n} km da {p}, verso {d}",
+  "resAt": "{p}",
+  "resTheory": "Teoria vicina a questo luogo",
+  "resNoTheory": "Nessuna teoria di rilievo colloca Yamatai da queste parti. Forse ne sta nascendo una nuova.",
+  "resFit": "Accordo col testo: {a}/{b}",
+  "resStop": "Il tempo è scaduto prima di raggiungere Fumi.",
+  "k1": "Oltre 1.300 li restanti",
+  "k1r": "Circa {n} km da Fumi. 1 li ≈ {m} m",
+  "k2": "Si giunge a sud",
+  "k2r": "Rispetto a Fumi: {d}",
+  "k3": "Dieci giorni per mare",
+  "k4": "Un mese per terra",
+  "k34r": "{n} gg",
+  "k5": "Oltre il mare orientale ci sono altri paesi",
+  "k6": "A sud c’è terra per il paese di Kunu",
+  "yes": "Concorda",
+  "near": "Quasi concorda",
+  "no": "Non concorda",
+  "resDist": "Strada percorsa",
+  "resNotes": "Diario di viaggio",
+  "resOpen": "La posizione di Yamatai è ancora oggi irrisolta.",
+  "after": "E poi",
+  "share": "Condividi",
+  "copy": "Copia il testo",
+  "copied": "Copiato",
+  "shareX": "Pubblica su X",
+  "viewMap": "Vedi la mappa",
+  "playAgain": "Parti di nuovo",
+  "shareText": "Ho trovato la mia Yamatai: 【{p}】! {s} gg per mare, {l} gg per terra, accordo con l’antica cronaca {a}/{b}. E tu dove pianteresti il vessillo?",
+  "friend": "Ipotesi di un amico",
+  "friendT": "È arrivato un vessillo"
+ },
+ "dir": [
+  "nord",
+  "nord-est",
+  "est",
+  "sud-est",
+  "sud",
+  "sud-ovest",
+  "ovest",
+  "nord-ovest"
+ ],
+ "crew": {
+  "sei": [
+   "L’inviato Ti Jun",
+   "Custodisce editto e sigillo"
+  ],
+  "yaku": [
+   "Interprete",
+   "Permette di capirsi"
+  ],
+  "sho": [
+   "Scrivano",
+   "Annota ciò che si vede e si sente"
+  ],
+  "soku": [
+   "Agrimensore",
+   "Misura direzioni e distanze"
+  ],
+  "bu": [
+   "Capo della scorta",
+   "Protegge carico e persone"
+  ],
+  "i": [
+   "Medico",
+   "Cura malanni e fatica"
+  ]
+ },
+ "how": [
+  [
+   "Scopo",
+   "Alla guida di un’ambasceria del regno di Wei, cerca Yamatai seguendo l’antica «Notizia sui Wa» delle cronache cinesi. Non esiste una risposta certa: il viaggio finisce quando pianti il vessillo dove pensi di averla trovata."
+  ],
+  [
+   "Come si procede",
+   "Dalla commenda di Daifang si va in ordine a Kuyakan, Tsushima, Iki, Matsuro, Ito, Na e Fumi. Oltre Fumi, per gli oltre 1.300 li restanti, puoi andare dove vuoi."
+  ],
+  [
+   "Tempo",
+   "«Dieci giorni per mare e un mese per terra» è inteso qui come durata totale dalla partenza alla città. Un giorno dura un minuto. Dopo quaranta giorni, cioè quaranta minuti, il viaggio finisce e il vessillo viene piantato dove ti trovi. Puoi mettere in pausa o accelerare."
+  ],
+  [
+   "Cibo, forze, seta, fiducia",
+   "Il cibo cala di 1 al giorno; quando finisce, le forze crollano. Senza forze perdi due giorni. La seta serve per comprare e trattare. La fiducia è quella della gente dei villaggi."
+  ],
+  [
+   "Tempeste e briganti",
+   "In mare tempeste e pirati, a terra briganti. Se caricano usa le lance, se tirano frecce gli scudi, se esitano gli archi. Il testo antico dice che là non si ruba: i briganti sono un’invenzione del gioco."
+  ],
+  [
+   "Esplorare",
+   "Esplorando paesi e villaggi trovi indizi che concordano col testo antico. In «Lettura», in base alla lunghezza del li e alla direzione, puoi disegnare l’area possibile della città."
+  ],
+  [
+   "Il territorio",
+   "Coste e fiumi del III secolo sono stimati da dati altimetrici e studi sulla topografia antica. I monti sono accentuati per leggibilità. Non è una ricostruzione certa. Altimetria: AWS Terrain Tiles. Testo: Chen Shou, «Cronache dei Tre Regni», libro di Wei, notizia sui Wa. A parte Ti Jun, i membri del gruppo sono inventati."
+  ]
+ ],
+ "howTouch": [
+  "Comandi",
+  "Tocca una destinazione. Con un dito sposti la mappa, con due ingrandisci e ruoti."
+ ],
+ "howPc": [
+  "Comandi",
+  "Clicca una destinazione. Trascina per spostare la mappa, usa la rotella per lo zoom, trascina col tasto destro per ruotare. Vanno anche le frecce, i tasti +/− e Invio."
+ ],
+ "text": {
+  "jo": [
+   "Dove vivono i Wa",
+   "I Wa vivono nel grande mare a sud-est della commenda di Daifang. Su isole montuose formano paesi e borghi. Un tempo erano oltre cento paesi, e in epoca Han alcuni si presentarono a corte; oggi sono trenta i paesi in contatto tramite inviati e interpreti."
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Dalla commenda ai Wa si va in nave seguendo la costa. Passati i paesi degli Han, ora verso sud, ora verso est, si giunge a Kuyakan, sulla loro sponda settentrionale. Oltre 7.000 li."
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Si attraversa per la prima volta un mare e dopo oltre 1.000 li si giunge a Tsushima. L’alto funzionario è detto Hiko, il vice Hinamori. È un’isola sperduta di oltre 400 li per lato. Monti ripidi, foreste fitte, sentieri come piste di uccelli e cervi. Oltre 1.000 famiglie. Non ci sono buoni campi: si vive dei prodotti del mare e si va in barca a sud e a nord a comprare cereali."
+  ],
+  "iki": [
+   "Iki",
+   "Di nuovo si attraversano verso sud oltre 1.000 li di un mare chiamato Hanhai e si giunge a Iki. Anche qui i funzionari sono Hiko e Hinamori. 300 li per lato, con molte macchie di bambù e alberi. Circa 3.000 famiglie. Vi sono alcuni campi ma non bastano, e anche qui si comprano cereali a sud e a nord."
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Attraversato ancora il mare per oltre 1.000 li si arriva a Matsuro. Oltre 4.000 famiglie vivono tra monti e mare. La vegetazione è così folta che camminando non si vede chi sta davanti. Amano pescare pesci e abaloni: acque fonde o basse, tutti si tuffano."
+  ],
+  "ito": [
+   "Ito",
+   "A 500 li via terra verso sud-est c’è Ito. Il funzionario è detto Niki, i vice Semoko e Hekoko. Oltre 1.000 famiglie. Vi regnano re da generazioni, tutti soggetti al paese della regina. Gli inviati della commenda vi sostano sempre."
+  ],
+  "na": [
+   "Na",
+   "A 100 li verso sud-est c’è Na. Il funzionario è detto Shimako, il vice Hinamori. Oltre 20.000 famiglie."
+  ],
+  "fumi": [
+   "Fumi",
+   "A 100 li verso est c’è Fumi. Il funzionario è detto Tamo, il vice Hinamori. Oltre 1.000 famiglie."
+  ],
+  "toma": [
+   "Toma",
+   "A sud si giunge a Toma: venti giorni di nave. Il funzionario è detto Mimi, il vice Miminari. Circa 50.000 famiglie o più."
+  ],
+  "yama": [
+   "Yamatai",
+   "A sud si giunge a Yamaichi (Yamatai), dove risiede la regina. Dieci giorni per mare, un mese per terra. Il primo funzionario è Ikima, poi Mimasho, Mimakaki e Nakate. Circa 70.000 famiglie o più."
+  ],
+  "li": [
+   "Oltre 12.000 li",
+   "Dalla commenda al paese della regina sono oltre 12.000 li. (Le distanze fino a Fumi sommano oltre 10.700 li; ne restano oltre 1.300.)"
+  ],
+  "bou": [
+   "I 21 paesi vicini",
+   "Dei paesi a nord di quello della regina si possono indicare all’incirca famiglie e strade; gli altri sono remoti e poco noti. Ventuno paesi, da Shima a Na, segnano il confine del dominio della regina."
+  ],
+  "kunu": [
+   "Kunu",
+   "A sud c’è il paese di Kunu. Vi regna un re, e tra i funzionari c’è Kukochihiko. Non obbedisce alla regina."
+  ],
+  "kaikei": [
+   "A est di Kuaiji e Dongye",
+   "Calcolando la distanza, quel paese dovrebbe trovarsi proprio a est di Dongye, in Kuaiji."
+  ],
+  "higashi": [
+   "Oltre il mare orientale",
+   "A est del paese della regina, oltre più di 1.000 li di mare, vi sono altri paesi. Sono tutti abitati da Wa."
+  ],
+  "shuju": [
+   "Nani, ignudi e denti neri",
+   "A sud c’è il paese dei nani, alti tre o quattro piedi, a oltre 4.000 li dal paese della regina. Più a sud-est vi sono il paese degli ignudi e quello dei denti neri: si dice che vi si arrivi in un anno di navigazione."
+  ],
+  "meguri": [
+   "Il giro delle terre dei Wa",
+   "Dalle notizie raccolte, le terre dei Wa sono isole in mezzo al mare, ora separate ora unite; a farne il giro si percorrono circa 5.000 li o più."
+  ],
+  "bunshin": [
+   "Volti e corpi tatuati",
+   "Gli uomini, grandi e piccoli, si tatuano volto e corpo. Tuffandosi per pesci e molluschi, serviva a tenere lontani grandi pesci e uccelli acquatici; col tempo divenne un ornamento. Lato e grandezza variano da paese a paese e anche secondo il rango."
+  ],
+  "koromo": [
+   "Vesti e capelli",
+   "Gli uomini non portano copricapo, mostrano la crocchia e si cingono il capo con cotone. Le vesti sono ampi teli annodati, quasi senza cuciture. Le donne portano i capelli sciolti o ripiegati dietro. La loro veste è come una coperta semplice con un foro al centro, da cui passa la testa."
+  ],
+  "ine": [
+   "Riso e bachi da seta",
+   "Coltivano riso e ramiè, curano i gelsi e allevano i bachi. Filando producono tele fini, seta e ovatta di seta."
+  ],
+  "gyuba": [
+   "Senza buoi né cavalli",
+   "In quella terra non vi sono buoi, cavalli, tigri, leopardi, pecore né gazze."
+  ],
+  "hei": [
+   "Lancia, scudo e arco di legno",
+   "Le armi sono lancia, scudo e arco di legno. L’arco è corto in basso e lungo in alto. Le frecce di bambù hanno punte di ferro o d’osso."
+  ],
+  "hadashi": [
+   "Verdure crude, piedi nudi, cinabro",
+   "La terra dei Wa è mite: d’inverno e d’estate mangiano verdure crude. Vanno tutti scalzi. Le case hanno stanze; genitori e fratelli dormono separati. Si spalmano il corpo di cinabro e rosso, come in Cina si usa la cipria."
+  ],
+  "teshoku": [
+   "Coppe su piede e cibo con le mani",
+   "Per mangiare e bere usano coppe dall’alto piede, e mangiano con le mani."
+  ],
+  "mo": [
+   "Lutto e abluzioni",
+   "I morti sono posti in una bara, senza cassa esterna. Si ammucchia la terra a tumulo. Il lutto dura più di dieci giorni, senza mangiare carne. Il capo del lutto piange, gli altri cantano, danzano e bevono. Dopo la sepoltura tutta la famiglia entra in acqua per purificarsi."
+  ],
+  "jisai": [
+   "Il jisai",
+   "Quando si attraversa il mare per la Cina, un uomo non si pettina né si spidocchia, tiene le vesti sudicie, non mangia carne, non avvicina donne e vive come chi è in lutto. È detto jisai. Se il viaggio va bene, gli donano schiavi e beni; se vi sono malati o tempeste, vogliono ucciderlo perché non è stato abbastanza casto."
+  ],
+  "sanbutsu": [
+   "Perle, pietre verdi e cinabro",
+   "Il paese produce perle e pietre verdi, e nei monti c’è il cinabro. Vi crescono canfori, querce e altri alberi, e varie specie di bambù."
+  ],
+  "shoga": [
+   "Zenzero, tachibana, pepe e myoga",
+   "Ci sono zenzero, agrumi tachibana, pepe giapponese e myoga, ma non sanno usarli per insaporire. Ci sono scimmie e fagiani neri."
+  ],
+  "boku": [
+   "Divinazione con le ossa",
+   "Prima di un’impresa o di un viaggio bruciano ossa per conoscere buona o cattiva sorte. Si annuncia anzitutto la domanda. La formula ricorda la divinazione cinese col guscio di tartaruga: i presagi si leggono nelle crepe aperte dal fuoco."
+  ],
+  "sake": [
+   "L’amore per il bere",
+   "Nelle riunioni il contegno non distingue padre e figlio, né uomo e donna. La gente ama bere."
+  ],
+  "haku": [
+   "Il saluto battendo le mani",
+   "Per onorare un personaggio di rango battono soltanto le mani, invece di inginocchiarsi. Vivono a lungo: cent’anni, oppure ottanta o novanta."
+  ],
+  "ho": [
+   "Né furti né liti",
+   "Non rubano e le cause sono rare. Chi viola la legge, se la colpa è lieve perde moglie e figli, se grave tutta la famiglia. Vi è un ordine di rango e gli inferiori obbediscono ai superiori."
+  ],
+  "michi": [
+   "Farsi da parte nell’erba",
+   "Se un popolano incontra per via un notabile, arretra nell’erba. Per riferire un messaggio si accovaccia o si inginocchia, con le mani a terra in segno di rispetto. La risposta «ai» significa all’incirca «va bene»."
+  ],
+  "ichi": [
+   "Tributi e mercati",
+   "Si riscuotono tributi, custoditi in grandi magazzini. Ogni paese ha mercati dove si scambia ciò che manca all’uno o all’altro. Li sorveglia un ufficiale detto Daiwa."
+  ],
+  "sotsu": [
+   "Il grande sovrintendente",
+   "A nord del paese della regina è posto appositamente un grande sovrintendente, temuto dai paesi. Risiede sempre a Ito ed è simile a un ispettore provinciale cinese."
+  ],
+  "tsu": [
+   "Il controllo al porto",
+   "Quando il re invia messi alla capitale, a Daifang o ai paesi degli Han, e quando gli inviati della commenda giungono tra i Wa, al porto si ispeziona tutto. Nel recapitare alla regina scritti e doni non è ammesso alcun errore."
+  ],
+  "himiko": [
+   "Himiko",
+   "Un tempo regnava un uomo, e così fu per settanta o ottant’anni; poi il paese dei Wa cadde nel disordine e si combatté per anni. Allora si accordarono per fare regina una donna. Il suo nome è Himiko. Dedita alla via degli spiriti, conquista i cuori. È avanti negli anni, senza marito, e il fratello minore l’aiuta a governare."
+  ],
+  "kyu": [
+   "Palazzo e torri di guardia",
+   "Da quando è regina, pochi l’hanno vista. La servono mille ancelle; un solo uomo entra ed esce per portarle il cibo e riferirne le parole. Palazzo e torri sono cinti da solide palizzate, sempre sorvegliate da uomini armati."
+  ],
+  "keisho": [
+   "Re dei Wa amico di Wei",
+   "(Editto) Ora ti nominiamo Re dei Wa amico di Wei e ti conferiamo il sigillo d’oro con cordone porpora. Sigillato, è affidato al governatore di Daifang perché te lo consegni. Porta pace al tuo popolo e sii devoto e obbediente."
+  ],
+  "kagami": [
+   "Cento specchi di bronzo",
+   "(Editto) Ti doniamo cinquanta pezze di seta bianca, otto liang d’oro, due spade di cinque piedi, cento specchi di bronzo, e cinquanta jin di perle e altrettanti di minio. Mostra tutto alla gente del tuo paese, perché sappia che il nostro regno ti ha caro."
+  ],
+  "shishi": [
+   "Gli inviati del 240",
+   "Nel primo anno Zhengshi (240) il governatore Gong Zun mandò Ti Jun, colonnello Jianzhong, e altri a portare editto e sigillo nel paese dei Wa e consegnarli al re. Recarono inoltre oro, sete, broccati, lane, spade, specchi e altri doni. Il re dei Wa affidò agli inviati una lettera di ringraziamento per la grazia imperiale."
+  ],
+  "sonogo": [
+   "Il paese dei Wa in seguito",
+   "Nell’ottavo anno Zhengshi (247) la regina Himiko era in lotta col re di Kunu. Himiko morì e le fu eretto un grande tumulo di oltre cento passi di diametro. Fu posto sul trono un re, ma il paese non gli obbedì. Quando divenne regina Iyo, fanciulla di tredici anni della stirpe di Himiko, il paese trovò finalmente pace."
+  ]
+ },
+ "site": {
+  "taiho": [
+   "Daifang",
+   "Tra l’area di Seul e lo Hwanghae (Corea). Sulla mappa è nello Hwanghae"
+  ],
+  "mahan": [
+   "Porto di Mahan",
+   "Costa del Chungcheong meridionale"
+  ],
+  "naju": [
+   "Porto sullo Yeongsan",
+   "Presso Naju, Jeolla meridionale"
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Presso Gimhae, Corea del Sud (punta sud della penisola)"
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Isola di Tsushima, prefettura di Nagasaki"
+  ],
+  "iki": [
+   "Iki",
+   "Isola di Iki, prefettura di Nagasaki (sito di Harunotsuji e altri)"
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Zona di Karatsu, prefettura di Saga"
+  ],
+  "ito": [
+   "Ito",
+   "Zona di Itoshima, prefettura di Fukuoka (sito di Mikumo-Minamishoji e altri)"
+  ],
+  "na": [
+   "Na",
+   "Hakata, città di Fukuoka (siti di Hie-Naka e altri)"
+  ],
+  "fumi": [
+   "Fumi",
+   "Zona di Umi, distretto di Kasuya, prefettura di Fukuoka"
+  ],
+  "shima": [
+   "Shima",
+   "Itoshima, Fukuoka"
+  ],
+  "ihaki": [
+   "Iwaki",
+   "Ukiha, Fukuoka"
+  ],
+  "iya": [
+   "Iya",
+   "Asakura, Fukuoka"
+  ],
+  "toki": [
+   "Toki",
+   "Ogi / Taku, Saga"
+  ],
+  "mina": [
+   "Mina",
+   "Kurume / Ogori, Fukuoka"
+  ],
+  "koko": [
+   "Koko",
+   "Usuki / Tsukumi, Oita"
+  ],
+  "fuko": [
+   "Fuko",
+   "Saga"
+  ],
+  "sana": [
+   "Sana",
+   "Saga"
+  ],
+  "toso": [
+   "Toso",
+   "Tosu, Saga"
+  ],
+  "sono": [
+   "Sono",
+   "Omura, Nagasaki"
+  ],
+  "haya": [
+   "Haya",
+   "Beppu / Kitsuki, Oita"
+  ],
+  "yoshi": [
+   "Kanasono",
+   "Yoshinogari, Kanzaki, Saga"
+  ],
+  "ki": [
+   "Ki",
+   "Hita, Oita"
+  ],
+  "usa": [
+   "Igo",
+   "Usa, Oita"
+  ],
+  "kina": [
+   "Kina",
+   "Oita"
+  ],
+  "yamato": [
+   "Yama",
+   "Yame / Miyama, Fukuoka"
+  ],
+  "kuji": [
+   "Kuji",
+   "Kusu / Kokonoe, Oita"
+  ],
+  "hari": [
+   "Hari",
+   "Haki (Asakura) / Chikuzen, Fukuoka"
+  ],
+  "kii": [
+   "Kii",
+   "Kiyama, Saga"
+  ],
+  "una": [
+   "Una",
+   "Bungo-Ono, Oita"
+  ],
+  "kunu": [
+   "Kunu",
+   "Kikuchi, Kumamoto"
+  ],
+  "saito": [
+   "Hyuga",
+   "Saitobaru, Saito, prefettura di Miyazaki"
+  ],
+  "makimuku": [
+   "Makimuku",
+   "Sito di Makimuku, Sakurai, prefettura di Nara"
+  ],
+  "kibi": [
+   "Kibi",
+   "Sito di Tatetsuki, Kurashiki, prefettura di Okayama"
+  ],
+  "awa": [
+   "Awa",
+   "Ai piedi del monte Kinobe, prefettura di Tokushima"
+  ],
+  "kumamoto": [
+   "Hi",
+   "Pianura di Kumamoto"
+  ],
+  "hitoyoshi": [
+   "Kuma",
+   "Conca di Hitoyoshi, prefettura di Kumamoto"
+  ],
+  "osumi": [
+   "Osumi",
+   "Osumi, prefettura di Kagoshima"
+  ],
+  "satsuma": [
+   "Satsuma",
+   "Satsuma, prefettura di Kagoshima"
+  ],
+  "nagato": [
+   "Nagato",
+   "Sito di Ayaragigo, Shimonoseki, prefettura di Yamaguchi"
+  ],
+  "suo": [
+   "Suo",
+   "Hofu, prefettura di Yamaguchi"
+  ],
+  "izumo": [
+   "Izumo",
+   "Tumuli di Nishidani, Izumo, prefettura di Shimane"
+  ],
+  "iyo": [
+   "Iyo",
+   "Sito di Bunkyo, Matsuyama, prefettura di Ehime"
+  ],
+  "tosa": [
+   "Tosa",
+   "Siti di Tamura, Nankoku, prefettura di Kochi"
+  ],
+  "tomo": [
+   "Tomo",
+   "Presso Tomo, Fukuyama, prefettura di Hiroshima"
+  ],
+  "harima": [
+   "Harima",
+   "Harima, prefettura di Hyogo"
+  ],
+  "naniwa": [
+   "Naniwa",
+   "Altopiano di Uemachi, Osaka"
+  ],
+  "owari": [
+   "Owari",
+   "Sito di Asahi, prefettura di Aichi"
+  ]
+ },
+ "survey": {
+  "yamato": "Un altopiano affacciato su un mare interno fangoso. Resta un toponimo leggibile «Yamato».",
+  "yoshi": "Doppio fossato, torri di guardia e resti di palizzate: richiamano «palazzo, torri e palizzate». Sono emerse anche stoffe di seta.",
+  "usa": "A est si apre il mare, con i monti di Shikoku sullo sfondo. «A est, oltre più di 1.000 li di mare, vi sono altri paesi».",
+  "saito": "Un tiepido altopiano sul mare del sol levante. Ci si arriva scendendo la costa orientale di Kyushu.",
+  "makimuku": "Una conca cinta dai monti. Resti di grandi edifici e vasellame da ogni parte. Vicino sorge un grande tumulo detto Hashihaka.",
+  "kibi": "Su un colle che domina un mare fitto di isole, una delle tombe più grandi dell’epoca, ricca di cinabro.",
+  "awa": "Dai monti si estrae il cinabro rosso. «Nei suoi monti c’è il cinabro».",
+  "izumo": "Si allineano grandi tombe dagli angoli sporgenti. Vasellame da molte regioni, e si usa il cinabro.",
+  "ito": "Dalle tombe dei re vengono moltissimi specchi di bronzo. I più grandi superano i 46 cm.",
+  "na": "Si allineano officine del bronzo. In epoca moderna, sulla vicina isola di Shikanoshima, si troverà un sigillo d’oro.",
+  "iki": "Un grande abitato con fossati e i resti di un approdo.",
+  "tosa": "Un grande abitato a lungo fiorente.",
+  "owari": "Un grande abitato aperto sul mare orientale. Oltre cominciano le terre dell’est.",
+  "other": "Il villaggio è tranquillo, ma nulla permette di dire che qui fosse la città della regina.",
+  "iya": "In riva a un grande fiume, un abitato cinto da più fossati tra ricche risaie."
+ },
+ "theory": {
+  "yamato": [
+   "Yamato di Chikugo",
+   "Si basa sulla coincidenza del nome; la sostenne in seguito Arai Hakuseki ed ebbe seguito anche dopo l’era Meiji. Non si sono però trovati resti di un grande centro da 70.000 famiglie."
+  ],
+  "yoshi": [
+   "Yoshinogari, a Saga",
+   "La scoperta di un villaggio cinto da fossati, che richiama palazzo, torri e palizzate, fece scalpore. C’è però chi ritiene che a metà del III secolo il suo apice stesse già passando."
+  ],
+  "usa": [
+   "Usa, a Buzen",
+   "Cerca la città presso il santuario di Usa. La frase «a est, oltre 1.000 li di mare, vi sono altri paesi» si adatta alla vista sui mari di Suo e Iyo. La direzione però non concorda col «sud» del testo."
+  ],
+  "saito": [
+   "Saitobaru, a Hyuga",
+   "Segue alla lettera il «viaggio per mare verso sud» lungo la costa orientale di Kyushu. Ma i grandi tumuli di Saitobaru sono per lo più posteriori: le prove di una capitale del III secolo sono deboli."
+  ],
+  "makimuku": [
+   "Makimuku, a Yamato",
+   "Legge «sud» come errore per «est» e avanza nel mare interno. A Makimuku si sono trovati vasi di molte regioni, grandi edifici e il tumulo di Hashihaka. I 1.300 li restanti si avvicinano a questa distanza contando in li ufficiali Wei (circa 434 m)."
+  ],
+  "kibi": [
+   "Kibi",
+   "All’inizio del III secolo vi sorgeva già il tumulo di Tatetsuki, tra i maggiori del tempo, e vi nacquero i sostegni rituali da cui derivarono gli haniwa. La teoria ha pochi seguaci, ma era certo una potenza regionale."
+  ],
+  "awa": [
+   "Awa",
+   "Si fonda sulla frase «nei suoi monti c’è il cinabro». Nel sito di Wakasugiyama, ad Anan, si estraeva minerale di cinabro già in epoca Yayoi. Tra gli studiosi resta minoritaria."
+  ],
+  "iya": [
+   "Asakura, sul Chikugo",
+   "Nel cuore della piana di Chikugo c’è Hiratsuka-Kawazoe, con fossati multipli. Poiché i toponimi attorno ad Asakura sono disposti come quelli di Yamato, alcuni studiosi pensano che Yamatai si sia spostata a est."
+  ]
+ },
+ "ev": {
+  "umibito": [
+   "I tuffatori",
+   "Tra le onde affiorano e spariscono teste. In acque fonde o basse si tuffano e risalgono con le braccia piene di abaloni.",
+   "Baratta ritagli di seta",
+   "Vi hanno riempito una barca di grossi abaloni e pesci.",
+   "Passa salutando con la mano",
+   "I tuffatori mostrarono i denti bianchi e ricambiarono il saluto."
+  ],
+  "bunshin": [
+   "I tatuaggi dei marinai",
+   "Volti e braccia dei marinai portano disegni color indaco. Lo scrivano ne chiede il motivo, e uno indica l’acqua.",
+   "Chiedi se tengono lontani i grandi pesci",
+   "Il marinaio annuì. Quei segni scacciano grandi pesci e uccelli acquatici, ma oggi sono anche ornamento, con forma e lato diversi in ogni paese.",
+   "Ricopia i disegni",
+   "Vedendo lo scrivano ricopiarli, il marinaio porse fiero il braccio."
+  ],
+  "shuju": [
+   "Storie del lontano sud",
+   "In una notte di bonaccia il vecchio nocchiero indica il sud. Laggiù, dice, c’è un popolo alto tre o quattro piedi, e più oltre genti nude e genti dai denti neri.",
+   "Fallo mettere per iscritto",
+   "«Un anno di nave»: tutti si guardarono. Il pennello dello scrivano non si fermava.",
+   "Taglia corto e va’ a dormire",
+   "Cullati dalle onde, avete dormito bene."
+  ],
+  "jisai1": [
+   "L’uomo a poppa",
+   "A poppa siede un uomo sudicio, dai capelli incolti. Non mangia carne e non parla con nessuno. I Wa lo chiamano jisai.",
+   "Rispetta l’usanza e lascialo in pace",
+   "L’interprete spiega: se si arriva sani e salvi riceve doni; se accade una disgrazia, lo accusano di non essere stato abbastanza casto.",
+   "Offrigli acqua e un pettine",
+   "I Wa, sbiancati, vi fermarono: se si riassettasse, la sventura colpirebbe la nave."
+  ],
+  "kusa": [
+   "Chi precede scompare",
+   "La vegetazione è così fitta che non si vede la schiena di chi cammina tre passi avanti. Il sentiero è stretto come una pista di animali.",
+   "La scorta apra la strada",
+   "Il capitano falciò l’erba con la lancia e ne usciste prima di sera.",
+   "Avanzate chiamandovi a voce",
+   "Ci volle tempo, ma nessuno si perse."
+  ],
+  "geko": [
+   "L’uomo nell’erba",
+   "Un passante, scorto il gruppo, arretra nell’erba e posa a terra entrambe le mani.",
+   "Chiedi la via tramite l’interprete",
+   "L’uomo rispose «ai», cioè «va bene», e indicò una scorciatoia.",
+   "Prendilo per mano e rialzalo",
+   "L’uomo si spaventò ancora di più. Qui sovvertire i ranghi non è una gentilezza."
+  ],
+  "shoga": [
+   "Il monte delle spezie",
+   "Lungo la via crescono zenzero, myoga, pepe giapponese e perfino tachibana. Ma la gente non pare usarli per condire. Una scimmia spia da un albero, un fagiano nero scappa.",
+   "Raccoglili per la pentola di stasera",
+   "Quel profumo di casa stuzzicò l’appetito di tutti. La guida assaggiò e sgranò gli occhi.",
+   "Dai la caccia al fagiano nero",
+   "Il capitano lo centrò magistralmente."
+  ],
+  "gyuba": [
+   "Il carico sulle spalle",
+   "Né buoi né cavalli. Tutti i doni imperiali viaggiano a spalla. Le casse di specchi segano le spalle.",
+   "Ridividi il carico e sosta di più",
+   "I portatori ripresero il passo.",
+   "Assolda braccia in cambio di seta",
+   "Accorsero i giovani del villaggio vicino e il carico fu portato senza fatica."
+  ],
+  "san": [
+   "La pietra rossa",
+   "La guida raccoglie dal fianco del monte una pietra rossa: cinabro. Ci sarebbero anche perle e pietre verdi. Lo scrivano elenca alberi e bambù.",
+   "Annota con cura i prodotti",
+   "Canfori, querce, bambù nani: il governatore ne sarà lieto.",
+   "Compra un po’ di cinabro con la seta",
+   "Arricchirà i doni per la regina. Anche la gente fu contenta."
+  ],
+  "nusumi": [
+   "L’involto restituito",
+   "Uno sconosciuto ha camminato mezza giornata per riportare un involto di seta smarrito. Non è stato nemmeno aperto.",
+   "Ringrazialo con una pezza",
+   "L’uomo batté le mani di gioia. Qui nessuno ruba e le liti sono rare, dicono.",
+   "Riprendilo ringraziando",
+   "L’uomo disse solo «ai» e se ne tornò a casa."
+  ],
+  "koromo": [
+   "Vesti senza cuciture",
+   "Gli uomini si avvolgono in ampi teli annodati. Le donne infilano la testa in un foro al centro della stoffa. Un uomo con la crocchia cinta di cotone osserva incuriosito i vostri copricapi.",
+   "Prova la veste infilata dalla testa",
+   "Quando lo scrivano la infilò, rise tutto il villaggio. È fresca e comoda.",
+   "Confrontala con la tessitura della seta",
+   "Avete annotato, misure comprese, che non ha quasi cuciture."
+  ],
+  "teshoku": [
+   "Il pasto nelle coppe su piede",
+   "Riso, pesce e verdure crude sono serviti in coppe dall’alto piede. Niente bacchette. L’ospite prende con le dita e mangia di gusto.",
+   "Mangia anche tu con le mani",
+   "L’ospite, felicissimo, offrì un altro piatto di verdure.",
+   "Usa le tue bacchette",
+   "Calò un po’ di silenzio. L’ospite guardava perplesso le bacchette."
+  ],
+  "hadashi": [
+   "Chi si tinge di rosso",
+   "Anche d’inverno mangiano verdure crude e vanno tutti scalzi. Spalmarsi di cinabro pare l’equivalente della cipria in città.",
+   "Fatti mettere un po’ di rosso",
+   "Una riga rossa sulla guancia dell’inviato. I bambini batterono le mani.",
+   "Togli le calzature e va’ scalzo",
+   "La terra era tiepida. I piedi stanchi trovarono sollievo."
+  ],
+  "mo": [
+   "La casa in lutto",
+   "Dalla stessa casa giungono pianti, canti e danze. Il defunto, nella bara, viene sepolto sotto un tumulo, poi la famiglia entra insieme in acqua.",
+   "Niente carne: unisciti a canti e brindisi",
+   "Il capo del lutto piangeva, gli ospiti accompagnavano il morto cantando. Così si onorano i defunti qui.",
+   "Offri carne al defunto",
+   "Tutti distolsero il viso: nel lutto non si mangia carne. L’interprete si scusò profondamente."
+  ],
+  "sake": [
+   "La bevuta",
+   "Al calar del sole arrivano le bevande. Padri e figli, uomini e donne siedono senza badare al posto. A tutti piace bere.",
+   "Resta fino alla fine",
+   "Il giorno dopo non riuscivate ad alzarvi, ma ora la gente vi è amica.",
+   "Accetta una sola coppa",
+   "Ringraziaste e andaste presto a riposare."
+  ],
+  "haku": [
+   "Gente che batte le mani",
+   "Quando passa un notabile, la gente batte le mani restando in piedi. Si dice abbia più di novant’anni. Viene verso di voi.",
+   "Batti le mani come loro",
+   "Il vecchio socchiuse gli occhi compiaciuto. Qui il battimani sostituisce la genuflessione.",
+   "Fa’ l’inchino alla maniera Wei",
+   "Il vecchio si stupì, ma il rispetto sembra arrivato."
+  ],
+  "ine": [
+   "Il villaggio del riso e della seta",
+   "Si susseguono risaie e campi di gelsi. Le donne allevano i bachi, filano e tessono stoffe fini.",
+   "Mostratevi a vicenda le sete",
+   "Con le stoffe in mano parlaste di tessitura. Vi regalarono una pezza.",
+   "Aiuta nei campi",
+   "Lavoraste coperti di fango e riceveste del riso."
+  ],
+  "ichi": [
+   "Giorno di mercato",
+   "Davanti ai magazzini su palafitte c’è mercato: sale, ferro, stoffe, vasellame. L’ufficiale che sorveglia si chiama Daiwa.",
+   "Compra riso e pesce secco con la seta",
+   "Il Daiwa controllò le misure e lo scambio si chiuse in regola.",
+   "Mostra al Daiwa una moneta di rame",
+   "Il Daiwa seguì col dito il foro quadrato. Qui si scambia merce con merce."
+  ],
+  "hei": [
+   "L’arco lungo in alto",
+   "Un guerriero vi mostra il suo arco di legno: corto sotto l’impugnatura, lungo sopra. Le punte delle frecce sono di ferro o d’osso.",
+   "Gara d’arco col capitano",
+   "Ogni centro era accolto da grida. Finì in parità.",
+   "Annota le misure",
+   "Lancia, scudo, arco di legno: ricordano le armi della gente di Zhuya."
+  ],
+  "jisai2": [
+   "Traversata compiuta",
+   "La lunga navigazione è finita. I marinai consegnano al jisai i doni di riconoscenza.",
+   "Aggiungi della seta e ringrazialo",
+   "L’uomo alzò il viso per la prima volta. I marinai vi guardarono con altri occhi.",
+   "Lascia fare ai marinai",
+   "L’uomo strinse i doni e scese a terra in silenzio."
+  ]
+ }
+}

@@ -1,0 +1,903 @@
+{
+ "ui": {
+  "title": "Njia ya Yamatai: Mji Uliopotea wa Malkia",
+  "start": "Anza safari",
+  "cont": "Endelea",
+  "restart": "Anza safari upya",
+  "howto": "Jinsi ya kucheza",
+  "close": "Funga",
+  "lang": "Lugha",
+  "loading": "Inapakia",
+  "loadfail": "Imeshindwa kupakia. Angalia mtandao kisha ufungue tena.",
+  "sea": "Baharini",
+  "land": "Nchi kavu",
+  "left": "Muda uliobaki",
+  "of": "Siku {a}/{b}",
+  "days": "Siku {n}",
+  "food": "Chakula",
+  "vigor": "Nguvu",
+  "silk": "Hariri",
+  "trust": "Imani",
+  "time": "Siku",
+  "pause": "Simamisha",
+  "resume": "Endelea",
+  "paused": "Imesimama",
+  "fast": "Kasi",
+  "normal": "Kawaida",
+  "here": "Ulipo",
+  "zin": "Kuza",
+  "zout": "Punguza",
+  "mute": "Zima sauti",
+  "unmute": "Washa sauti",
+  "mapAria": "Ramani ya pande tatu ya ardhi ya karne ya tatu inavyokadiriwa. Chagua mahali uone njia",
+  "tabTrip": "Safari",
+  "tabRoute": "Njia",
+  "tabRead": "Tafsiri",
+  "tabNotes": "Madokezo",
+  "tabCrew": "Kikosi",
+  "next": "Kituo kifuatacho",
+  "showRoute": "Ona njia",
+  "goalFind": "Unachotafuta",
+  "goalQueen": "Mji wa malkia",
+  "goalHint": "Zimebaki zaidi ya li 1300. Chunguza ardhi, kisha usimike bendera unapoona ndipo.",
+  "toPlace": "Lengo: {p}",
+  "unknown": "Kijiji kisichojulikana",
+  "wild": "Porini",
+  "water": "Majini",
+  "bySea": "Nenda kwa mashua",
+  "bySeaLand": "Mashua na miguu",
+  "byLand": "Nenda kwa miguu",
+  "about": "Takriban siku {n} · km {k}",
+  "cancel": "Ghairi",
+  "noway": "Hakuna njia ya kufika huko.",
+  "lowfood": "Chakula hakitoshi. Nunua kwanza, au uvue samaki njiani.",
+  "moving": "Uko njiani. Lengo: {p}.",
+  "movingUnknown": "Unaelekea nchi usiyoijua.",
+  "stop": "Simama hapa",
+  "onboat": "Mashuani",
+  "camp": "Kambi",
+  "tapmap": "Chagua mahali popote ramanini uone njia na idadi ya siku.",
+  "aSurvey": "Chunguza nchi hii",
+  "aSurveyS": "Linganisha na maandiko ya kale",
+  "aSurveyed": "Imechunguzwa",
+  "aWalk": "Tembea kijijini, ona desturi",
+  "aBuy": "Nunua chakula sokoni",
+  "aBuyS": "Hariri pima 1 = chakula cha siku {n}",
+  "aRest": "Pumzika",
+  "aRestS": "Siku 1. Nguvu zinarudi, ugonjwa unapona",
+  "aBone": "Choma mfupa upige ramli ya bahari",
+  "aCamp": "Vua samaki, chuma mboga",
+  "aCampS": "Siku 1. Chakula kinaongezeka",
+  "calm": "tulivu",
+  "rough": "chafu",
+  "omen": "Kwa siku {n} zijazo bahari itakuwa {a}. Siku nne baadaye: {b}.",
+  "boneT": "Ramli ya mfupa uliochomwa",
+  "boneP": "Unasoma nyufa zilizotokea kwenye mfupa.",
+  "flag": "Simika bendera hapa",
+  "flagS": "Tangaza huu ni mji wa malkia, maliza safari",
+  "flagSea": "Ili kusimika bendera, shuka nchi kavu.",
+  "flagQ": "Unatangaza hapa ndipo Yamatai?",
+  "flagP": "Ukisimika bendera, safari inaishia hapa.",
+  "flagYes": "Simika",
+  "flagNo": "Tafuta zaidi",
+  "go": "Endelea na safari",
+  "enter": "Ingia nchini",
+  "depart": "Ondoka",
+  "added": "Imeongezwa kwenye kitabu cha safari.",
+  "by": "Mhusika: {p}",
+  "textLi": "Maandiko",
+  "measured": "Kipimo",
+  "li": "li {n}+",
+  "liX": "li {n}",
+  "km": "takriban km {n}",
+  "perLi": "li 1 ≈ m {n}",
+  "orderNote": "Kwa mpangilio wa kumbukumbu, kwanza pitia: {p}.",
+  "arrived": "Umefika: {p}",
+  "here2": "Hapa ni: {p}",
+  "nowIs": "Leo ni: {p}.",
+  "korea": "Bandari katika nchi ya Han. Wamezoea wajumbe wa mkoa na wana maji na mchele tayari.",
+  "village": "Zaidi ya nchi saba kuna nchi ambazo hazikuandikwa kwa undani.",
+  "smoke": "Moshi wa kijiji unaonekana",
+  "quiet": "Ilikuwa siku tulivu",
+  "poorRice": "Mashamba ni machache, mchele ni ghali",
+  "seaOver": "Safari ya baharini imepita siku kumi zilizoandikwa",
+  "landOver": "Safari ya nchi kavu imepita mwezi ulioandikwa",
+  "healed": "Mmepumzika kijijini na ugonjwa umepona",
+  "kuyaX": "Mmepakia mabaharia wa Wa na \"jisai\" anayeketi shetrini. Mchele pia umeongezwa.",
+  "itoX": "Mkaguzi mkuu amekagua mizigo. Amri ya mfalme na zawadi za malkia hazivumilii kosa hata moja.",
+  "openT": "Mkoa wa Daifang",
+  "openP": "Wewe ni Ti Jun, afisa wa Wei mwenye cheo cha Jianzhong. Kwa agizo la liwali, unampelekea malkia wa Wa amri ya kifalme na muhuri wa dhahabu.",
+  "openP2": "Kwanza zipitie kwa mpangilio nchi saba zilizoandikwa. Safari ni siku arobaini. Siku moja hupita kwa dakika moja.",
+  "p2T": "Zimebaki zaidi ya li 1300",
+  "p2P": "Toka mkoani hadi Fumi ni zaidi ya li 10,700; hadi nchi ya malkia ni zaidi ya li 12,000. Zimebaki li 1300 na kidogo.",
+  "p2A": "Kwa li zilizopimwa safarini: takriban km {n}",
+  "p2B": "Kwa li rasmi za Wei: takriban km 560",
+  "p2C": "Iliandikwa kwa li zipi? Na kusini ni kusini kweli? Kuanzia hapa tembea huru, usimike bendera unapoona ni mji mkuu.",
+  "p2Go": "Tafuta mji wa malkia",
+  "fallT": "Nguvu zimekwisha",
+  "fallP": "Kikosi hakikuweza kusonga. Wenyeji wamewasaidia, mkakaa siku mbili hapa: {p}.",
+  "fallA": "Inuka",
+  "sickT": "Mmoja ana homa",
+  "sickP": "Homa kali: {p}. Katika hali hii kazi haiwezekani.",
+  "sickA": "Mpumzishe siku moja",
+  "sickAr": "Homa imeshuka. Anaweza kutembea tena.",
+  "sickB": "Mbebe kwa machela",
+  "sickBr": "Hadi apumzike kijiji kinachofuata, hawezi kufanya kazi yake.",
+  "routeT": "Kumbukumbu za njia",
+  "routeSum": "Umetembea: li {a} / 12,000+",
+  "routeAvg": "Kwa kipimo, li 1 ni wastani wa m {n}",
+  "routeNote": "Li rasmi ya Wei ni takriban m 434. Li za maelezo ya safari ni fupi zaidi, na pande nazo hazilingani na hali halisi. Tofauti hiyo ndiyo iliyoanzisha mjadala wa Yamatai.",
+  "remain": "Zimebaki li 1300+",
+  "coast": "Baharini kando ya pwani",
+  "cross": "Kuvuka bahari",
+  "walkway": "Nchi kavu",
+  "readT": "Maandiko yasomwe vipi?",
+  "readLock": "Ukifika Fumi, utachagua namna ya kusoma li 1300 zilizobaki na kuchora ramanini eneo ambalo mji mkuu unaweza kuwa.",
+  "readP": "Eneo ambalo mji mkuu unaweza kuwa, kulingana na tafsiri yako, litachorwa kwa rangi ya dhahabu.",
+  "rDist": "Umbali",
+  "rLi": "Hesabu kwa li za safarini (takriban km {n})",
+  "rWei": "Hesabu kwa li rasmi za Wei (takriban km 560)",
+  "rDay": "Hadi unapoweza kufika kwa siku za miguu zilizobaki",
+  "rDir": "Upande",
+  "rAny": "Upande wowote",
+  "rS": "Kusini kama ilivyoandikwa",
+  "rE": "\"Kusini\" ni kosa la \"mashariki\"",
+  "rShow": "Onyesha eneo ramanini",
+  "evid": "Nchi ulizochunguza",
+  "evidNone": "Bado hakuna. Ukifika nchi au kijiji, chagua \"Chunguza nchi hii\".",
+  "notesT": "Kitabu cha safari",
+  "notesLeft": "Kumbukumbu ambazo hujaziona: {n}.",
+  "cRoute": "Njia",
+  "cCustom": "Desturi",
+  "cState": "Utawala",
+  "cEnvoy": "Wajumbe",
+  "crewT": "Ujumbe",
+  "ill": "Ni mgonjwa",
+  "jisaiT": "Jisai",
+  "jisaiP": "Mtu wa Wa anayebeba bahati ya meli",
+  "jisaiGone": "Ameshuka melini",
+  "goodsT": "Amana",
+  "goodsP": "Amri ya kifalme, muhuri wa dhahabu wenye utepe wa zambarau, vioo 100 vya shaba, panga mbili za chi tano, liang nane za dhahabu. Vyote ni vya malkia; haviwezi kutumika.",
+  "flagsT": "Bendera ulizosimika",
+  "flagsNone": "Bado hakuna.",
+  "quit": "Acha safari hii, anza upya",
+  "quitQ": "Uanze upya?",
+  "quitP": "Kumbukumbu za safari hii zitafutwa. Bendera ulizosimika zitabaki.",
+  "quitY": "Anza upya",
+  "stormT": "Dhoruba",
+  "stormP": "Mbingu zinapasuka, mawimbi yanainua meli. Mabaharia wanasonga kuelekea shetri: \"Jisai hakushika miiko. Mtupeni baharini!\"",
+  "stormP2": "Mbingu zinapasuka, mawimbi yanainua meli. Jisai hayupo tena shetrini.",
+  "st1": "Watulize mabaharia, mlinde jisai",
+  "st1s": "Inatumia nguvu nyingi",
+  "st1r": "Mjumbe mkuu alisimama mbele ya shetri: \"Huyu hana hatia.\" Baadaye upepo ulitulia.",
+  "st2": "Tupa mizigo meli iwe nyepesi",
+  "st2s": "Unapoteza chakula na hariri",
+  "st2r": "Magunia ya mchele na hariri yalipotea mawimbini. Meli ikapanda juu ya wimbi.",
+  "st3": "Ahidi kumshusha jisai pwani ijayo",
+  "st3s": "Kuanzia sasa dhoruba zitaumiza zaidi",
+  "st3r": "Mabaharia walirudi nyuma. Lakini sasa hakuna wa kubeba balaa za meli.",
+  "st4": "Shusha tanga, vumilia",
+  "st4r": "Mkiendelea kuchota maji, mlivuka mawimbi kwa shida.",
+  "stGo": "Rekebisha tanga, songa",
+  "pirT": "Maharamia!",
+  "pirP": "Mitumbwi miwili myeusi inatoka nyuma ya kisiwa, makasia yakienda pamoja. Wanataka vioo na hariri.",
+  "banT": "Majambazi!",
+  "banP": "Nyasi zinafunguka; watu waliofunika nyuso wanaziba njia. Wanataka vioo na hariri.",
+  "fFight": "Pigana",
+  "fPay": "Toa hariri pima 2 wakuachie",
+  "fRun": "Kimbia",
+  "fRunS": "Nguvu zikiwa nyingi, ni rahisi kutoroka",
+  "fPayR": "Majambazi waliondoka wakinyang'anyana hariri.",
+  "fRunOk": "Mmetoroka na mizigo salama.",
+  "fRunNg": "Wamewafikia. Hakuna budi kupigana.",
+  "fRound": "Tazama adui anavyofanya, chagua jibu",
+  "fCharge": "Adui wanainua mapanga na kukujia moja kwa moja",
+  "fArrow": "Adui wanavuta pinde, mvua ya mishale inakuja",
+  "fWait": "Adui wamesimama, wamekusanyika wakishauriana",
+  "fSpear": "Choma mikuki",
+  "fShield": "Panga ngao",
+  "fBow": "Piga mishale",
+  "fGood": "Umefanikiwa vizuri",
+  "fBad": "Wamekuzidi ujanja",
+  "fLate": "Ulisita, wakakupiga",
+  "fFoe": "Nguvu za adui",
+  "fWinT": "Adui wamefukuzwa",
+  "fWinP": "Majambazi walitupa mizigo na kutawanyika. Mkuu wa walinzi anapumua na kucheka.",
+  "fLoseT": "Mizigo imeporwa",
+  "fLoseP": "Majambazi wametoweka na mizigo. Ni amri na muhuri wa dhahabu tu vilivyookolewa.",
+  "gateT": "Mji wa malkia",
+  "gateP": "Umetangaza hapa ni mji wa malkia na kusimika bendera. Minara ya ulinzi na boma la nguzo vinaonekana, lango linafunguka polepole.",
+  "timeT": "Siku arobaini zimepita",
+  "timeP": "Siku kumi baharini, mwezi mmoja nchi kavu. Siku zilizoandikwa zimekwisha. Kikosi kimetangaza hapa ni mji wa malkia na kusimika bendera.",
+  "gateA": "Songa hadi kasri",
+  "queenT": "Nyuma ya pazia",
+  "queenP": "Ndani, nyuma ya pazia, kioo kinang'aa hafifu. Unaona kivuli tu. Mwanamume mmoja pekee anatoka kuleta maneno ya malkia: \"Mmevuka bahari za mbali. Karibuni.\"",
+  "queenA": "Wasilisha amri na muhuri wa dhahabu",
+  "wangT": "Malkia wa Wa, Rafiki wa Wei",
+  "wangA": "Andika ripoti",
+  "resT": "Ripoti ya safari",
+  "resMine": "Yamatai yangu",
+  "resNear": "{p}: takriban km {n}, upande: {d}",
+  "resAt": "{p}",
+  "resTheory": "Nadharia iliyo karibu",
+  "resNoTheory": "Hakuna nadharia yenye nguvu inayoweka Yamatai karibu na hapa. Huenda ni mwanzo wa nadharia mpya.",
+  "resFit": "Kulingana na maandiko {a}/{b}",
+  "resStop": "Siku ziliisha kabla ya kufika Fumi.",
+  "k1": "Zilizobaki li 1300+",
+  "k1r": "Takriban km {n} toka Fumi. li 1 ≈ m {m}",
+  "k2": "Kufika kusini",
+  "k2r": "Upande toka Fumi: {d}",
+  "k3": "Siku kumi baharini",
+  "k4": "Mwezi mmoja nchi kavu",
+  "k34r": "Siku {n}",
+  "k5": "Ng'ambo ya bahari ya mashariki kuna nchi",
+  "k6": "Kusini kuna nafasi ya nchi ya Kunu",
+  "yes": "Inalingana",
+  "near": "Inakaribia",
+  "no": "Hailingani",
+  "resDist": "Umbali uliosafiri",
+  "resNotes": "Kitabu cha safari",
+  "resOpen": "Hadi leo, mahali pa Yamatai hapajaamuliwa.",
+  "after": "Baadaye",
+  "share": "Shiriki matokeo",
+  "copy": "Nakili maandishi",
+  "copied": "Imenakiliwa",
+  "shareX": "Chapisha kwenye X",
+  "viewMap": "Ona ramani",
+  "playAgain": "Safiri tena",
+  "shareText": "Yamatai niliyoigundua ni 【{p}】! Siku {s} baharini, siku {l} nchi kavu, kulingana na maandiko {a}/{b}. Wewe utasimika bendera wapi?",
+  "friend": "Chaguo la rafiki",
+  "friendT": "Bendera imekufikia"
+ },
+ "dir": [
+  "kaskazini",
+  "kaskazini-mashariki",
+  "mashariki",
+  "kusini-mashariki",
+  "kusini",
+  "kusini-magharibi",
+  "magharibi",
+  "kaskazini-magharibi"
+ ],
+ "crew": {
+  "sei": [
+   "Mjumbe mkuu Ti Jun",
+   "Anatunza amri na muhuri"
+  ],
+  "yaku": [
+   "Mkalimani",
+   "Anaunganisha lugha"
+  ],
+  "sho": [
+   "Mwandishi",
+   "Anaandika yanayoonekana"
+  ],
+  "soku": [
+   "Mpima ardhi",
+   "Anapima pande na umbali"
+  ],
+  "bu": [
+   "Mkuu wa walinzi",
+   "Analinda mizigo na watu"
+  ],
+  "i": [
+   "Tabibu",
+   "Anatibu magonjwa na uchovu"
+  ]
+ },
+ "how": [
+  [
+   "Lengo",
+   "Ukiwa ujumbe wa ufalme wa Wei, tafuta Yamatai ukifuata \"Habari za watu wa Wa\" katika kumbukumbu za Wei. Hakuna jibu sahihi lililoamuliwa. Ukisimika bendera unapoona \"ni hapa\", safari inaisha."
+  ],
+  [
+   "Hatua",
+   "Toka mkoa wa Daifang pitia kwa mpangilio Kuyakan, Tsushima, Iki, Matsuro, Ito, Na na Fumi. Baada ya Fumi, kwa li 1300 na zaidi, nenda popote upendapo."
+  ],
+  [
+   "Muda",
+   "\"Siku kumi baharini, mwezi mmoja nchi kavu\" inahesabiwa kuwa muda wote toka mwanzo hadi mji mkuu. Siku ni dakika moja. Baada ya siku arobaini, yaani dakika arobaini, safari inaisha na bendera inasimikwa ulipo. Unaweza kusimamisha au kuongeza kasi."
+  ],
+  [
+   "Chakula, nguvu, hariri, imani",
+   "Chakula hupungua 1 kila siku; kikiisha, nguvu hushuka. Nguvu zikiisha unapoteza siku mbili. Hariri ni ya kununulia na kujadiliana. Imani ni uaminifu wa wanakijiji kwako."
+  ],
+  [
+   "Dhoruba na majambazi",
+   "Baharini kuna dhoruba na maharamia, nchi kavu majambazi. Wakikushambulia tumia mikuki, wakipiga mishale tumia ngao, wakisimama tumia pinde. Maandiko yanasema \"hawaibi\"; majambazi ni ubunifu wa mchezo huu."
+  ],
+  [
+   "Kuchunguza nchi",
+   "Ukichunguza nchi na vijiji ulivyofika, utapata dalili zinazolingana na maandiko. Katika \"Tafsiri\", unaweza kuchora eneo la mji mkuu kulingana na urefu wa li na upande."
+  ],
+  [
+   "Kuhusu ardhi",
+   "Pwani na mito ya karne ya tatu imekadiriwa kwa data za mwinuko na tafiti za ardhi ya kale. Urefu wa milima umeongezwa ili uonekane. Si ujenzi uliothibitishwa. Mwinuko: AWS Terrain Tiles. Maandiko: Chen Shou, \"Kumbukumbu za Falme Tatu\", Kitabu cha Wei, sehemu ya watu wa mashariki, habari za Wa. Wanakikosi wote isipokuwa Ti Jun ni wa kubuni."
+  ]
+ ],
+ "howTouch": [
+  "Udhibiti",
+  "Gusa unakotaka kwenda. Sogeza ramani kwa kidole kimoja; kuza na zungusha kwa viwili."
+ ],
+ "howPc": [
+  "Udhibiti",
+  "Bofya unakotaka kwenda. Buruta kusogeza ramani, gurudumu kukuza, buruta kwa kitufe cha kulia kuzungusha. Vitufe vya mishale, + na −, na Enter pia vinafanya kazi."
+ ],
+ "text": {
+  "jo": [
+   "Wanakoishi watu wa Wa",
+   "Watu wa Wa wako ndani ya bahari kuu, kusini-mashariki mwa mkoa wa Daifang. Wanaunda nchi na miji kwenye visiwa vyenye milima. Zamani kulikuwa na nchi zaidi ya mia, na zama za Han wengine walifika kwa mfalme; sasa zinazowasiliana kwa wajumbe na wakalimani ni thelathini."
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Toka mkoani hadi Wa unasafiri kwa meli kando ya pwani. Unapita nchi za Han, ukienda kusini na mashariki, hadi Kuyakan kwenye pwani yake ya kaskazini. Ni zaidi ya li elfu saba."
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Kwa mara ya kwanza unavuka bahari, li elfu na zaidi, hadi Tsushima. Afisa mkuu ni hiko, msaidizi ni hinamori. Ni kisiwa kilichojitenga, chenye upana wa zaidi ya li mia nne. Milima ni mikali, misitu minene, njia ni kama za ndege na paa. Kuna kaya zaidi ya elfu. Hakuna mashamba mazuri; wanakula vya baharini na kusafiri kusini na kaskazini kununua nafaka."
+  ],
+  "iki": [
+   "Iki",
+   "Tena unavuka bahari kuelekea kusini, zaidi ya li elfu. Bahari hiyo inaitwa Hanhai. Unafika nchi ya Iki. Maafisa pia ni hiko na hinamori. Ina li mia tatu, na vichaka vingi vya mianzi na miti. Familia kama elfu tatu. Mashamba yapo lakini hayatoshi; nao huenda kusini na kaskazini kununua nafaka."
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Unavuka bahari tena, li elfu na zaidi, hadi Matsuro. Kaya zaidi ya elfu nne zinaishi kati ya milima na bahari. Nyasi na miti ni minene kiasi kwamba humwoni aliye mbele. Wanapenda kuvua samaki na chaza aina ya abalone; wote huzamia, maji yawe ya kina au mafupi."
+  ],
+  "ito": [
+   "Ito",
+   "Li mia tano nchi kavu kuelekea kusini-mashariki unafika Ito. Afisa mkuu ni niki, wasaidizi ni semoko na hekoko. Kaya zaidi ya elfu. Vizazi vyote wamekuwa na mfalme, na wote wako chini ya nchi ya malkia. Wajumbe wa mkoa wakija na kurudi, hufikia hapa daima."
+  ],
+  "na": [
+   "Na",
+   "Li mia kusini-mashariki unafika nchi ya Na. Afisa mkuu ni shimako, msaidizi ni hinamori. Kaya zaidi ya elfu ishirini."
+  ],
+  "fumi": [
+   "Fumi",
+   "Li mia mashariki unafika nchi ya Fumi. Afisa mkuu ni tamo, msaidizi ni hinamori. Familia zaidi ya elfu."
+  ],
+  "toma": [
+   "Toma",
+   "Kusini unafika nchi ya Toma. Ni siku ishirini kwa meli. Afisa mkuu ni mimi, msaidizi ni miminari. Kaya takriban elfu hamsini."
+  ],
+  "yama": [
+   "Yamatai",
+   "Kusini unafika nchi ya Yamatai (maandiko yanaandika Yamaichi), mahali malkia alipoweka mji wake mkuu. Siku kumi baharini, mwezi mmoja nchi kavu. Afisa mkuu ni ikima, kisha mimasho, mimakaki na nakatei. Kaya takriban elfu sabini."
+  ],
+  "li": [
+   "Zaidi ya li 12,000",
+   "Toka mkoani hadi nchi ya malkia ni zaidi ya li elfu kumi na mbili. (Ukijumlisha hadi Fumi unapata zaidi ya li 10,700. Zinabaki li 1300 na kidogo.)"
+  ],
+  "bou": [
+   "Nchi 21 za pembeni",
+   "Kwa nchi za kaskazini mwa nchi ya malkia, idadi ya kaya na njia zinaweza kuandikwa kwa jumla, lakini nchi nyingine ziko mbali na undani haujulikani. Ni nchi ishirini na moja toka Shima hadi Na, na hapo mipaka ya malkia inaishia."
+  ],
+  "kunu": [
+   "Kunu",
+   "Kusini mwake kuna nchi ya Kunu. Mtawala wake ni mfalme mwanamume, na miongoni mwa maafisa kuna Kukochihiku. Haimtii malkia."
+  ],
+  "kaikei": [
+   "Mashariki ya Kuaiji na Dongye",
+   "Ukihesabu umbali wake, inapaswa kuwa mashariki kabisa ya Kuaiji na Dongye."
+  ],
+  "higashi": [
+   "Ng'ambo ya bahari ya mashariki",
+   "Mashariki mwa nchi ya malkia, ukivuka bahari li zaidi ya elfu, kuna nchi nyingine. Wote ni watu wa Wa."
+  ],
+  "shuju": [
+   "Nchi za Wafupi, Walio Uchi na Meno Meusi",
+   "Kusini mwake kuna Nchi ya Wafupi, ambako watu wana kimo cha chi tatu au nne. Ni zaidi ya li elfu nne toka nchi ya malkia. Zaidi kusini-mashariki kuna Nchi ya Walio Uchi na Nchi ya Meno Meusi; inasemekana ni mwaka mzima kwa meli."
+  ],
+  "meguri": [
+   "Kuizunguka nchi ya Wa",
+   "Ukikusanya habari za nchi ya Wa, iko juu ya visiwa baharini, vingine vimetengana na vingine vimefuatana, na mzunguko wake ni kama li elfu tano."
+  ],
+  "bunshin": [
+   "Michoro usoni na mwilini",
+   "Wanaume, wakubwa kwa watoto, huchanja michoro usoni na mwilini. Walipozamia samaki na kombe, ilikuwa kuwafukuza samaki wakubwa na ndege wa majini, lakini polepole ikawa pambo. Kila nchi inatofautiana kwa upande wa kushoto au kulia na ukubwa, na pia kwa cheo."
+  ],
+  "koromo": [
+   "Mavazi na nywele",
+   "Wanaume hawavai kofia, mafundo ya nywele yanaonekana, na hufunga vitambaa vya pamba kichwani. Vazi lao ni vitambaa vipana vilivyofungwa pamoja, karibu bila kushonwa. Wanawake huachia nywele, na kuzikunja na kuzifunga nyuma. Vazi lao ni kama shuka moja yenye tundu katikati la kupitisha kichwa."
+  ],
+  "ine": [
+   "Mpunga na nondo wa hariri",
+   "Wanapanda mpunga na rami, wanakuza miforsadi na kufuga viwavi wa hariri. Wanasokota nyuzi na kutengeneza vitambaa laini, hariri na pamba ya hariri."
+  ],
+  "gyuba": [
+   "Nchi isiyo na ng'ombe wala farasi",
+   "Katika nchi hiyo hakuna ng'ombe, farasi, chui milia, chui, kondoo wala ndege aina ya kitwitwi."
+  ],
+  "hei": [
+   "Mkuki, ngao na upinde wa mti",
+   "Silaha ni mikuki, ngao na pinde za mbao. Upinde ni mfupi chini na mrefu juu. Mishale ya mianzi ina ncha za chuma au za mfupa."
+  ],
+  "hadashi": [
+   "Mboga mbichi, miguu peku, rangi nyekundu",
+   "Nchi ya Wa ni ya joto; majira yote wanakula mboga mbichi. Wote hutembea peku. Nyumba zina vyumba; wazazi na ndugu hulala mahali tofauti. Hupaka mwilini rangi nyekundu, kama vile Ufalme wa Kati wanavyopaka poda."
+  ],
+  "teshoku": [
+   "Vyombo vyenye mguu na kula kwa mikono",
+   "Kwa kula na kunywa hutumia vyombo vyenye mguu mrefu, na hula kwa mikono."
+  ],
+  "mo": [
+   "Matanga na kuoga majini",
+   "Maiti huwekwa jenezani, lakini hakuna sanduku la nje. Hurundika udongo kuwa kaburi. Matanga ni zaidi ya siku kumi, na hawali nyama wakati huo. Mfiwa mkuu hulia, wengine huimba, hucheza na kunywa pombe. Baada ya mazishi familia yote huingia majini kujitakasa."
+  ],
+  "jisai": [
+   "Jisai",
+   "Wanapovuka bahari kwenda Ufalme wa Kati, daima humfanya mtu mmoja asichane nywele, asitoe chawa, avae nguo chafu, asile nyama wala kukaribia wanawake, kama mtu aliye matangani. Huitwa jisai. Safari ikiwa salama, wote humpa watumwa na mali; wakipatwa na ugonjwa au dhoruba, hutaka kumwua kwa madai kwamba hakushika miiko."
+  ],
+  "sanbutsu": [
+   "Lulu, jadi na rangi nyekundu",
+   "Kuna lulu na jadi ya kijani, na milimani kuna madini mekundu. Miti kama mkafuri na mialoni hukua, pamoja na mianzi midogo na ya mishale."
+  ],
+  "shoga": [
+   "Tangawizi, chungwa, pilipili, myoga",
+   "Kuna tangawizi, chungwa la tachibana, pilipili ya Kijapani na myoga, lakini hawajui kuzitumia kutia ladha. Kuna nyani na kwale weusi."
+  ],
+  "boku": [
+   "Ramli ya mfupa",
+   "Wanapoanza jambo au safari, huchoma mfupa kuagua bahati. Kwanza hutamka wanachoagua. Maneno yao yanafanana na ramli ya gamba la kobe ya Ufalme wa Kati; husoma ishara kwa nyufa zilizotokana na moto."
+  ],
+  "sake": [
+   "Kupenda pombe",
+   "Katika mikusanyiko, mwenendo hautofautishi baba na mwana wala mwanamume na mwanamke. Watu wanapenda pombe."
+  ],
+  "haku": [
+   "Salamu ya kupiga makofi",
+   "Wakimheshimu mtu wa cheo, hupiga makofi tu, badala ya kupiga magoti. Wanaishi muda mrefu; wapo wa miaka mia, themanini na tisini."
+  ],
+  "ho": [
+   "Hakuna wizi, kesi ni chache",
+   "Hawaibi, na mashtaka ni machache. Avunjaye sheria, kosa likiwa dogo, hunyang'anywa mke na watoto; likiwa kubwa, hunyang'anywa nyumba na ukoo wote. Kuna mpangilio wa vyeo, na wadogo huwatii wakubwa."
+  ],
+  "michi": [
+   "Ukikutana njiani, ingia nyasini",
+   "Mtu wa kawaida akikutana na mkubwa njiani, hurudi kinyumenyume hadi nyasini. Akipeleka ujumbe, huchutama au hupiga magoti, mikono miwili chini kwa heshima. Huitikia \"ai\", maana yake kama \"naam, nimesikia\"."
+  ],
+  "ichi": [
+   "Kodi na soko",
+   "Hukusanya kodi, na kuna ghala kubwa za kuihifadhi. Kila nchi ina soko ambako hubadilishana wasicho nacho. Daiwa amewekwa kulisimamia."
+  ],
+  "sotsu": [
+   "Mkaguzi mkuu",
+   "Kaskazini mwa nchi ya malkia amewekwa mkaguzi mkuu wa pekee kuzisimamia nchi, nazo zinamwogopa. Daima anatawala akiwa Ito, kama mkaguzi wa mkoa wa Ufalme wa Kati."
+  ],
+  "tsu": [
+   "Ukaguzi bandarini",
+   "Mfalme akituma wajumbe mji mkuu, mkoa wa Daifang au nchi za Han, na wajumbe wa mkoa wakija Wa, mizigo yote hukaguliwa bandarini. Barua na zawadi zikipelekwa kwa malkia, kosa haliruhusiwi."
+  ],
+  "himiko": [
+   "Himiko",
+   "Zamani mfalme alikuwa mwanamume, kwa miaka sabini hadi themanini; kisha Wa ikavurugika, wakapigana kwa miaka. Basi wakamweka kwa pamoja mwanamke mmoja kuwa mtawala. Jina lake ni Himiko. Anatumikia njia ya mizimu na kuteka mioyo ya watu. Ana umri mkubwa, hana mume, na mdogo wake wa kiume humsaidia kutawala."
+  ],
+  "kyu": [
+   "Kasri na minara",
+   "Tangu awe malkia, wachache wamemwona. Wajakazi elfu moja humtumikia, na mwanamume mmoja tu huingia na kutoka kumpelekea chakula na kufikisha maneno. Kasri na minara vimezungushiwa boma imara, na watu wenye silaha hulinda daima."
+  ],
+  "keisho": [
+   "Malkia wa Wa, Rafiki wa Wei",
+   "(Amri) Sasa tunakutangaza Mtawala wa Wa, Rafiki wa Wei, na kukupa muhuri wa dhahabu wenye utepe wa zambarau. Tumeufunga na kumkabidhi liwali wa Daifang akupe. Watulize watu wako na ujitahidi kwa utii."
+  ],
+  "kagami": [
+   "Vioo mia vya shaba",
+   "(Amri) Tunakupa vipande hamsini vya hariri nyeupe, liang nane za dhahabu, panga mbili za chi tano, vioo mia vya shaba, na jin hamsini kila moja za lulu na rangi nyekundu ya risasi. Waonyeshe watu wote wa nchi yako, wajue kwamba taifa letu linawajali."
+  ],
+  "shishi": [
+   "Wajumbe wa mwaka wa kwanza wa Zhengshi",
+   "Mwaka wa kwanza wa Zhengshi (240), liwali Gong Zun alimtuma afisa Ti Jun na wenzake nchi ya Wa na amri na muhuri, wakamkabidhi mfalme wa Wa. Pia walitoa dhahabu, vitambaa vya hariri, vitambaa vya nakshi, mazulia ya sufu, panga, vioo na zawadi nyingine. Mfalme wa Wa alimpa mjumbe barua ya kushukuru fadhili za amri hiyo."
+  ],
+  "sonogo": [
+   "Wa baadaye",
+   "Mwaka wa nane wa Zhengshi (247), malkia Himiko alikuwa akigombana na mfalme wa Kunu. Himiko alifariki, na kaburi kubwa lenye upana wa zaidi ya hatua mia likajengwa. Wakamweka mfalme mwanamume lakini nchi haikumtii; walipomtawaza Iyo, binti wa miaka kumi na tatu wa ukoo wa Himiko, nchi ikatulia hatimaye."
+  ]
+ },
+ "site": {
+  "taiho": [
+   "Mkoa wa Daifang",
+   "Toka eneo la Seoul hadi Hwanghae, Korea. Ramanini umewekwa upande wa Hwanghae"
+  ],
+  "mahan": [
+   "Bandari ya Mahan",
+   "Pwani ya Chungcheong Kusini"
+  ],
+  "naju": [
+   "Bandari ya Mto Yeongsan",
+   "Jeolla Kusini, karibu na Naju"
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Eneo la Gimhae, Korea (ncha ya kusini ya Rasi ya Korea)"
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Kisiwa cha Tsushima, Mkoa wa Nagasaki"
+  ],
+  "iki": [
+   "Iki",
+   "Kisiwa cha Iki, Nagasaki (eneo la kale la Harunotsuji n.k.)"
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Eneo la Karatsu, Mkoa wa Saga"
+  ],
+  "ito": [
+   "Ito",
+   "Eneo la Itoshima, Fukuoka (eneo la kale la Mikumo-Minamishoji n.k.)"
+  ],
+  "na": [
+   "Na",
+   "Hakata, mji wa Fukuoka (maeneo ya kale ya Hie-Naka n.k.)"
+  ],
+  "fumi": [
+   "Fumi",
+   "Eneo la Umi, Kasuya, Mkoa wa Fukuoka"
+  ],
+  "shima": [
+   "Shima",
+   "Itoshima, Fukuoka"
+  ],
+  "ihaki": [
+   "Iwaki",
+   "Ukiha, Fukuoka"
+  ],
+  "iya": [
+   "Iya",
+   "Asakura, Fukuoka"
+  ],
+  "toki": [
+   "Toki",
+   "Ogi / Taku, Saga"
+  ],
+  "mina": [
+   "Mina",
+   "Kurume / Ogori, Fukuoka"
+  ],
+  "koko": [
+   "Koko",
+   "Usuki / Tsukumi, Oita"
+  ],
+  "fuko": [
+   "Fuko",
+   "Saga"
+  ],
+  "sana": [
+   "Sana",
+   "Saga"
+  ],
+  "toso": [
+   "Toso",
+   "Tosu, Saga"
+  ],
+  "sono": [
+   "Sono",
+   "Omura, Nagasaki"
+  ],
+  "haya": [
+   "Haya",
+   "Beppu / Kitsuki, Oita"
+  ],
+  "yoshi": [
+   "Kanasono",
+   "Yoshinogari, Kanzaki, Saga"
+  ],
+  "ki": [
+   "Ki",
+   "Hita, Oita"
+  ],
+  "usa": [
+   "Igo",
+   "Usa, Oita"
+  ],
+  "kina": [
+   "Kina",
+   "Oita"
+  ],
+  "yamato": [
+   "Yama",
+   "Yame / Miyama, Fukuoka"
+  ],
+  "kuji": [
+   "Kuji",
+   "Kusu / Kokonoe, Oita"
+  ],
+  "hari": [
+   "Hari",
+   "Haki (Asakura) / Chikuzen, Fukuoka"
+  ],
+  "kii": [
+   "Kii",
+   "Kiyama, Saga"
+  ],
+  "una": [
+   "Una",
+   "Bungo-Ono, Oita"
+  ],
+  "kunu": [
+   "Kunu",
+   "Kikuchi, Kumamoto"
+  ],
+  "saito": [
+   "Hyuga",
+   "Saitobaru, mji wa Saito, Miyazaki"
+  ],
+  "makimuku": [
+   "Makimuku",
+   "Eneo la kale la Makimuku, Sakurai, Nara"
+  ],
+  "kibi": [
+   "Kibi",
+   "Eneo la kale la Tatetsuki, Kurashiki, Okayama"
+  ],
+  "awa": [
+   "Awa",
+   "Chini ya Mlima Kinobe, Tokushima"
+  ],
+  "kumamoto": [
+   "Hi",
+   "Tambarare ya Kumamoto"
+  ],
+  "hitoyoshi": [
+   "Kuma",
+   "Bonde la Hitoyoshi, Kumamoto"
+  ],
+  "osumi": [
+   "Osumi",
+   "Osumi, Mkoa wa Kagoshima"
+  ],
+  "satsuma": [
+   "Satsuma",
+   "Satsuma, Mkoa wa Kagoshima"
+  ],
+  "nagato": [
+   "Nagato",
+   "Eneo la kale la Ayaragi-go, Shimonoseki, Yamaguchi"
+  ],
+  "suo": [
+   "Suo",
+   "Mji wa Hofu, Yamaguchi"
+  ],
+  "izumo": [
+   "Izumo",
+   "Makaburi ya Nishidani, Izumo, Shimane"
+  ],
+  "iyo": [
+   "Iyo",
+   "Eneo la kale la Bunkyo, Matsuyama, Ehime"
+  ],
+  "tosa": [
+   "Tosa",
+   "Maeneo ya kale ya Tamura, Nankoku, Kochi"
+  ],
+  "tomo": [
+   "Tomo",
+   "Karibu na Tomo, Fukuyama, Hiroshima"
+  ],
+  "harima": [
+   "Harima",
+   "Harima, Mkoa wa Hyogo"
+  ],
+  "naniwa": [
+   "Naniwa",
+   "Uwanda wa juu wa Uemachi, Osaka"
+  ],
+  "owari": [
+   "Owari",
+   "Eneo la kale la Asahi, Aichi"
+  ]
+ },
+ "survey": {
+  "yamato": "Uwanda wa juu unaotazama bahari ya ndani yenye tope. Jina la mahali linalosomeka \"Yamato\" bado lipo.",
+  "yoshi": "Alama za mahandaki mawili, minara na boma la nguzo. Zinalingana na \"kasri, minara, boma\". Kitambaa cha hariri pia kimepatikana.",
+  "usa": "Bahari inafunguka mashariki, na ng'ambo milima ya Shikoku inaonekana. \"Mashariki, ukivuka bahari li zaidi ya elfu, kuna nchi nyingine.\"",
+  "saito": "Uwanda wa joto unaotazama bahari linakochomoza jua. Unafikiwa ukishuka kusini kwa pwani ya mashariki ya Kyushu.",
+  "makimuku": "Bonde lililozungukwa na milima. Alama za majengo makubwa na vyungu toka sehemu nyingi. Karibu kuna kaburi kubwa liitwalo Hashihaka.",
+  "kibi": "Kilimani juu ya bahari yenye visiwa vingi kuna mojawapo ya makaburi makubwa zaidi ya wakati wake. Rangi nyekundu nyingi ilitumika.",
+  "awa": "Madini mekundu yanachimbwa milimani. \"Milima hiyo ina madini mekundu.\"",
+  "izumo": "Makaburi makubwa yenye pembe zilizochomoza yamepangana. Vyungu vya sehemu nyingi vimekusanyika, na rangi nyekundu ilitumika.",
+  "ito": "Vioo vingi vya shaba vimetoka makaburi ya wafalme. Vikubwa vinazidi upana wa sm 46.",
+  "na": "Karakana za kufua shaba zimepangana. Karne nyingi baadaye, muhuri wa dhahabu utapatikana kisiwa cha jirani cha Shikanoshima.",
+  "iki": "Kuna makazi makubwa yenye mahandaki na alama za gati.",
+  "tosa": "Makazi makubwa yaliyostawi kwa muda mrefu.",
+  "owari": "Makazi makubwa yanayoelekea bahari ya mashariki. Zaidi ya hapa ni nchi za mashariki.",
+  "other": "Kijiji ni shwari, lakini hakuna kitu cha kukuwezesha kusema huu ni mji wa malkia.",
+  "iya": "Makazi kando ya mto mkubwa, yamezungushwa mahandaki mengi. Mashamba ya mpunga yenye rutuba yameenea."
+ },
+ "theory": {
+  "yamato": [
+   "Nadharia ya Yamato ya Chikugo",
+   "Inategemea kufanana kwa jina la mahali; baadaye Arai Hakuseki aliitetea, na tangu enzi ya Meiji imekuwa na wafuasi. Lakini makazi makubwa ya kubeba kaya elfu sabini hayajapatikana."
+  ],
+  "yoshi": [
+   "Nadharia ya Yoshinogari, Saga",
+   "Kugunduliwa kwa makazi yenye mahandaki yanayolingana na \"kasri, minara, boma\" kuliifanya ivume ghafla. Hata hivyo wengine wanaona kufikia katikati ya karne ya tatu enzi yake ya ustawi ilikuwa ikipita."
+  ],
+  "usa": [
+   "Nadharia ya Usa, Buzen",
+   "Inatafuta mji mkuu kwenye ardhi ya hekalu la Usa. Maneno \"mashariki mwa nchi ya malkia, ukivuka bahari kuna nchi\" yanalingana kabisa na mandhari ya bahari za Suo na Iyo. Upande haulingani na \"kusini\" ya maandiko."
+  ],
+  "saito": [
+   "Nadharia ya Saitobaru, Hyuga",
+   "Inafuata moja kwa moja \"baharini kuelekea kusini\"; unafika ukishuka pwani ya mashariki ya Kyushu. Makaburi makubwa ya Saitobaru ni ya baadaye zaidi, na ushahidi wa mji mkuu wa karne ya tatu ni dhaifu."
+  ],
+  "makimuku": [
+   "Nadharia ya Makimuku, Yamato",
+   "Inaona \"kusini\" ni kosa la \"mashariki\" na kwenda mashariki kwa Bahari ya Ndani. Makimuku kuna vyungu toka sehemu nyingi, alama za majengo makubwa na kaburi la Hashihaka. Kwa li rasmi za Wei (takriban m 434), li 1300 zinakaribia umbali huu."
+  ],
+  "kibi": [
+   "Nadharia ya Kibi",
+   "Nchi iliyojenga, kabla ya mwanzo wa karne ya tatu, kaburi la Tatetsuki, mojawapo ya makubwa zaidi, na kuzaa vishikio maalumu vya vyungu vilivyotangulia sanamu za haniwa. Wafuasi ni wachache, lakini kwa hakika ilikuwa dola ya kikanda yenye nguvu."
+  ],
+  "awa": [
+   "Nadharia ya Awa",
+   "Inashika dalili ya \"milima hiyo ina madini mekundu\". Eneo la Wakasugiyama mjini Anan lilichimbwa madini hayo tangu enzi ya Yayoi. Kitaaluma inabaki kuwa maoni ya wachache."
+  ],
+  "iya": [
+   "Nadharia ya Asakura, Mto Chikugo",
+   "Ni kitovu cha tambarare ya Tsukushi, penye eneo la Hiratsuka-Kawazoe lenye mahandaki mengi. Kwa kuwa mpangilio wa majina ya Asakura unafanana na wa Yamato, baadhi ya watafiti wanadhani Yamatai ilihamia mashariki."
+  ]
+ },
+ "ev": {
+  "umibito": [
+   "Wazamiaji",
+   "Vichwa vinaibuka na kutoweka kati ya mawimbi. Wanazamia bila kujali kina, na kuibuka wamebeba chaza wakubwa.",
+   "Badilishana kwa kipande cha hariri",
+   "Walijaza mtumbwi wenu chaza wakubwa na samaki.",
+   "Wapungie mkono mpite",
+   "Wazamiaji nao walionyesha meno meupe wakapunga mikono."
+  ],
+  "bunshin": [
+   "Michoro ya mabaharia",
+   "Nyuso na mikono ya mabaharia ina michoro ya buluu. Mwandishi akiuliza sababu, baharia anaelekeza kidole majini.",
+   "Uliza kama ni kinga ya samaki wakubwa",
+   "Baharia anakubali kwa kichwa. Ni alama ya kufukuza samaki wakubwa na ndege wa majini, lakini sasa ni pambo pia; kila nchi ina umbo na upande wake.",
+   "Nakili michoro",
+   "Mwandishi akinakili, baharia ananyoosha mkono kwa fahari."
+  ],
+  "shuju": [
+   "Hadithi ya kusini ya mbali",
+   "Usiku mtulivu, nahodha mzee anaelekeza kusini. Kuna nchi ya watu wa kimo cha chi tatu au nne, na zaidi yake nchi ya watu walio uchi na ya watu wenye meno meusi.",
+   "Agiza iandikwe",
+   "Wakisikia \"mwaka mzima kwa meli\", wote walitazamana. Brashi ya mwandishi haisimami.",
+   "Kata hadithi, ulale",
+   "Sauti ya mawimbi ikawa mto; mlilala vizuri."
+  ],
+  "jisai1": [
+   "Mtu wa shetrini",
+   "Shetrini ameketi mtu mchafu mwenye nywele ndefu ovyo. Hali nyama wala haongei na mtu. Watu wa Wa wanamwita \"jisai\".",
+   "Heshimu desturi, mwache",
+   "Mkalimani anaeleza: mkifika salama atapewa mali, balaa likitokea atalaumiwa kwa kutoshika miiko.",
+   "Jaribu kumpa maji na kitana",
+   "Watu wa Wa walibadilika rangi na kukuzuia. Akijisafisha, balaa itaijia meli."
+  ],
+  "kusa": [
+   "Humwoni aliye mbele",
+   "Nyasi na miti ni minene; hata mgongo wa aliye hatua tatu mbele hauonekani. Njia ni nyembamba kama ya wanyama.",
+   "Walinzi wafyeke njia",
+   "Mkuu wa walinzi alifyeka nyasi kwa mkuki, mkatoka kabla ya giza.",
+   "Songeni mkiitana",
+   "Ilichukua muda, lakini hakuna aliyepotea."
+  ],
+  "geko": [
+   "Mtu anayeingia nyasini",
+   "Mtu anayekuja akiwaona anarudi kinyumenyume nyasini na kuweka mikono chini.",
+   "Uliza njia kupitia mkalimani",
+   "Alijibu \"ai\", yaani \"naam\". Akawaonyesha njia ya mkato.",
+   "Mshike mkono umwinue",
+   "Aliogopa zaidi. Kuvunja mpangilio wa vyeo hapa si wema."
+  ],
+  "shoga": [
+   "Mlima wa viungo",
+   "Kando ya njia kuna tangawizi, myoga, pilipili ya Kijapani na hata tachibana. Lakini wanakijiji hawaonekani kujua kuzitumia. Nyani anachungulia mtini, kwale mweusi anakimbia.",
+   "Zichume ziingie chunguni jioni",
+   "Harufu ya kukumbusha nyumbani iliwafanya wote wale sana. Kiongozi wa njia alipoonja, alitoa macho.",
+   "Mfukuze kwale mweusi",
+   "Mkuu wa walinzi alimlenga sawasawa."
+  ],
+  "gyuba": [
+   "Mizigo hubebwa na watu",
+   "Hakuna ng'ombe wala farasi. Zawadi zote zinabebwa mgongoni. Masanduku ya vioo yanakata mabega.",
+   "Gawa mizigo, pumzikeni zaidi",
+   "Wapagazi walirudisha mwendo wao.",
+   "Toa hariri upate watu zaidi",
+   "Vijana wa kijiji jirani walikuja, mizigo ikabebwa kwa urahisi."
+  ],
+  "san": [
+   "Jiwe jekundu",
+   "Kiongozi wa njia anaokota jiwe jekundu mlimani: ni madini ya rangi. Inasemekana lulu na jadi pia zipo. Mwandishi anaorodhesha majina ya miti na mianzi.",
+   "Andika mazao kwa kina",
+   "Mkafuri, mialoni, mianzi midogo. Liwali wa mkoa atafurahi.",
+   "Nunua madini kidogo kwa hariri",
+   "Yanaweza kuongezwa kwenye zawadi za malkia. Wanakijiji nao wamefurahi."
+  ],
+  "nusumi": [
+   "Furushi lililorudi",
+   "Mtu asiyemfahamu ametembea nusu siku kurudisha furushi la hariri mliloangusha. Hata fundo halijafunguliwa.",
+   "Mpe pima moja kwa shukrani",
+   "Alipiga makofi kwa furaha. Inasemekana hapa hawaibi na kesi ni chache.",
+   "Shukuru na upokee",
+   "Alisema \"ai\" tu, akarudi zake."
+  ],
+  "koromo": [
+   "Mavazi yasiyoshonwa",
+   "Wanaume hujifunga kitambaa kipana tu. Wanawake hupitisha kichwa kwenye tundu katikati ya kitambaa. Mtu aliyefunga pamba kwenye fundo la nywele anatazama kofia zenu kwa udadisi.",
+   "Jaribu vazi la tundu",
+   "Mwandishi alipitisha kichwa, kijiji kizima kikacheka. Ni baridi na rahisi kutembea nalo.",
+   "Linganisha na ufumaji wa hariri",
+   "Mliandika hadi vipimo kwamba karibu hakuna mshono."
+  ],
+  "teshoku": [
+   "Chakula kwenye vyombo vyenye mguu",
+   "Wali, samaki na mboga mbichi kwenye vyombo vyenye mguu. Hakuna vijiti. Mwenyeji anachota kwa vidole na kula kwa raha.",
+   "Kula kwa mikono kama yeye",
+   "Mwenyeji alifurahi sana, akaongeza sahani ya mboga.",
+   "Tumia vijiti ulivyobeba",
+   "Kikao kilinyamaza kidogo. Mwenyeji anaviangalia vijiti kwa mshangao."
+  ],
+  "hadashi": [
+   "Wanaopaka rangi nyekundu",
+   "Hata wakati wa baridi wanakula mboga mbichi na kutembea peku. Kupaka mwili rangi nyekundu ni kama watu wa mji mkuu wanavyopaka poda.",
+   "Omba upakwe kidogo",
+   "Mstari mwekundu shavuni mwa mjumbe mkuu. Watoto walipiga makofi kwa furaha.",
+   "Vua viatu utembee peku",
+   "Udongo ulikuwa na joto. Miguu iliyochoka ikapata nafuu."
+  ],
+  "mo": [
+   "Nyumba ya matanga",
+   "Vilio na nyimbo za kucheza vinatoka nyumba moja. Marehemu anazikwa na jeneza chini ya rundo la udongo, na familia yote inaingia majini.",
+   "Usile nyama, jiunge na nyimbo na pombe",
+   "Mfiwa analia, wageni wanaaga kwa nyimbo. Ndivyo wanavyoomboleza hapa.",
+   "Toa nyama kama rambirambi",
+   "Watu waligeuza nyuso. Matangani hawali nyama. Mkalimani aliomba radhi sana."
+  ],
+  "sake": [
+   "Karamu ya pombe",
+   "Jua likizama pombe ililetwa. Baba na mwana, wanaume na wanawake, wanaketi bila kujali nafasi na kunywa. Wote wanapenda pombe.",
+   "Kaa nao hadi mwisho",
+   "Kesho yake hukuweza kuamka, lakini mmekuwa marafiki wakubwa na wanakijiji.",
+   "Pokea kikombe kimoja tu",
+   "Ulishukuru na kulala mapema."
+  ],
+  "haku": [
+   "Watu wanaopiga makofi",
+   "Mzee wa cheo akipita, watu wanapiga makofi wakiwa wamesimama. Inasemekana amepita miaka tisini. Anakuja upande wenu.",
+   "Igiza, piga makofi",
+   "Mzee alifinya macho kwa furaha. Hapa makofi ndiyo badala ya kupiga magoti.",
+   "Salimu kwa desturi ya Wei",
+   "Mzee alishangaa, lakini heshima yenu ilieleweka."
+  ],
+  "ine": [
+   "Kijiji cha mpunga na hariri",
+   "Mpunga umepandwa na mashamba ya miforsadi yanaendelea. Wanawake wanafuga viwavi wa hariri, wanasokota na kufuma vitambaa laini.",
+   "Onyesheni hariri zenu",
+   "Mlishika vitambaa na kujadili ufumaji. Ukapewa pima moja kama zawadi.",
+   "Saidia kazi ya shambani",
+   "Mlifanya kazi hadi kujaa tope, mkapewa mchele."
+  ],
+  "ichi": [
+   "Siku ya soko",
+   "Soko mbele ya ghala lililoinuliwa: chumvi, chuma, vitambaa na vyungu vinabadilishwa. Msimamizi anaitwa daiwa.",
+   "Nunua mchele na samaki wakavu kwa hariri",
+   "Daiwa alihakiki vipimo, biashara ikaisha vizuri.",
+   "Mwonyeshe daiwa sarafu ya shaba",
+   "Daiwa alipapasa tundu la mraba. Hapa hubadilishana kitu kwa kitu."
+  ],
+  "hei": [
+   "Upinde mrefu juu",
+   "Askari anaonyesha upinde wa mbao: chini ya mshiko ni mfupi, juu ni mrefu. Ncha za mishale ni za chuma na za mfupa.",
+   "Mkuu wa walinzi ashindane naye",
+   "Kila lengo lilipopigwa walishangilia. Walitoka sare.",
+   "Andika vipimo",
+   "Mkuki, ngao, upinde wa mbao. Vinafanana na silaha za watu wa Zhuya."
+  ],
+  "jisai2": [
+   "Mmevuka salama",
+   "Safari ndefu ya baharini imeisha. Mabaharia wanampa jisai zawadi.",
+   "Ongeza hariri kumshukuru",
+   "Aliinua uso kwa mara ya kwanza. Macho ya mabaharia yalibadilika.",
+   "Waachie mabaharia",
+   "Alikumbatia zawadi, akashuka pwani kimya."
+  ]
+ }
+}

@@ -1,0 +1,903 @@
+{
+ "ui": {
+  "title": "Đường đến Yamatai: Tìm kinh đô nữ vương",
+  "start": "Lên đường",
+  "cont": "Chơi tiếp",
+  "restart": "Đi lại từ đầu",
+  "howto": "Cách chơi",
+  "close": "Đóng",
+  "lang": "Ngôn ngữ",
+  "loading": "Đang tải",
+  "loadfail": "Không tải được. Hãy kiểm tra kết nối rồi mở lại.",
+  "sea": "Thủy",
+  "land": "Bộ",
+  "left": "Còn lại",
+  "of": "{a}/{b} ngày",
+  "days": "{n} ngày",
+  "food": "Lương",
+  "vigor": "Sức",
+  "silk": "Lụa",
+  "trust": "Tín",
+  "time": "Ngày",
+  "pause": "Dừng",
+  "resume": "Tiếp",
+  "paused": "Đang tạm dừng",
+  "fast": "Tua",
+  "normal": "Thường",
+  "here": "Vị trí",
+  "zin": "Phóng to",
+  "zout": "Thu nhỏ",
+  "mute": "Tắt tiếng",
+  "unmute": "Bật tiếng",
+  "mapAria": "Bản đồ nổi địa hình phỏng đoán thế kỷ 3. Chọn một nơi để xem đường đi",
+  "tabTrip": "Đi",
+  "tabRoute": "Lộ trình",
+  "tabRead": "Giải mã",
+  "tabNotes": "Ghi chép",
+  "tabCrew": "Đoàn",
+  "next": "Điểm đến tiếp theo",
+  "showRoute": "Xem đường đi",
+  "goalFind": "Cần tìm",
+  "goalQueen": "Kinh đô nữ vương",
+  "goalHint": "Còn hơn 1.300 lý. Hãy khảo sát các vùng đất và cắm cờ ở nơi bạn tin là đúng.",
+  "toPlace": "Đến {p}",
+  "unknown": "Làng vô danh",
+  "wild": "Núi đồi",
+  "water": "Trên nước",
+  "bySea": "Đi thuyền",
+  "bySeaLand": "Đi thuyền và đi bộ",
+  "byLand": "Đi bộ",
+  "about": "Khoảng {n} ngày · {k} km",
+  "cancel": "Hủy",
+  "noway": "Không có đường đi tới.",
+  "lowfood": "Không đủ lương. Hãy mua thêm trước, hoặc bắt cá dọc đường.",
+  "moving": "Đang đi đến {p}.",
+  "movingUnknown": "Đang đi đến miền đất lạ.",
+  "stop": "Dừng tại đây",
+  "onboat": "Trên thuyền",
+  "camp": "Chỗ cắm trại",
+  "tapmap": "Chọn một nơi bất kỳ trên bản đồ để xem đường đi và số ngày.",
+  "aSurvey": "Khảo sát đất này",
+  "aSurveyS": "Đối chiếu với nguyên văn",
+  "aSurveyed": "Đã khảo sát",
+  "aWalk": "Dạo làng, xem phong tục",
+  "aBuy": "Mua lương ở chợ",
+  "aBuyS": "1 tấm lụa đổi {n} ngày lương",
+  "aRest": "Nghỉ",
+  "aRestS": "1 ngày. Hồi sức, khỏi bệnh",
+  "aBone": "Đốt xương bói biển",
+  "aCamp": "Bắt cá, hái rau",
+  "aCampS": "1 ngày. Thêm lương",
+  "calm": "lặng",
+  "rough": "động",
+  "omen": "{n} ngày tới biển {a}. Bốn ngày sau đó biển {b}.",
+  "boneT": "Đốt xương xem bói",
+  "boneP": "Đọc các vết nứt trên xương.",
+  "flag": "Cắm cờ tại đây",
+  "flagS": "Xác định đây là kinh đô nữ vương và kết thúc hành trình",
+  "flagSea": "Muốn cắm cờ thì phải lên bờ.",
+  "flagQ": "Bạn xác định đây là Yamatai?",
+  "flagP": "Cắm cờ xong, hành trình sẽ kết thúc tại đây.",
+  "flagYes": "Cắm cờ",
+  "flagNo": "Tìm thêm",
+  "go": "Đi tiếp",
+  "enter": "Vào nước",
+  "depart": "Khởi hành",
+  "added": "Đã chép thêm vào sổ kiến văn.",
+  "by": "{p} đảm nhiệm",
+  "textLi": "Nguyên văn",
+  "measured": "Đo thực",
+  "li": "hơn {n} lý",
+  "liX": "{n} lý",
+  "km": "khoảng {n} km",
+  "perLi": "1 lý khoảng {n} m",
+  "orderNote": "Theo thứ tự ghi chép, phải đi qua {p} trước.",
+  "arrived": "Đã đến {p}",
+  "here2": "Đây là {p}",
+  "nowIs": "Nay là {p}.",
+  "korea": "Bến nước trên đất Hàn. Người ở đây đã quen đón sứ giả của quận, sẵn có nước và gạo.",
+  "village": "Ngoài bảy nước còn những nước không được ghi chép rõ.",
+  "smoke": "Thấy khói làng xa",
+  "quiet": "Một ngày yên ả",
+  "poorRice": "Ít ruộng, gạo đắt",
+  "seaOver": "Đường thủy đã vượt quá 10 ngày được ghi",
+  "landOver": "Đường bộ đã vượt quá 1 tháng được ghi",
+  "healed": "Nghỉ ở làng, bệnh đã khỏi",
+  "kuyaX": "Thuyền đã nhận thủy thủ người Oa và một \"jisai\" ngồi ở đuôi thuyền. Gạo cũng được chất thêm.",
+  "itoX": "Ichidaisotsu đã khám hàng. Chiếu thư và lễ vật dâng nữ vương không được sai sót dù chỉ một.",
+  "openT": "Quận Đới Phương",
+  "openP": "Bạn là quan nhà Ngụy, Kiến Trung hiệu úy Đề Tuấn. Vâng lệnh Thái thú, bạn mang chiếu thư và ấn vàng đến trao cho nữ vương nước Oa.",
+  "openP2": "Trước hết hãy lần lượt đi qua bảy nước được ghi trong sử. Hành trình kéo dài 40 ngày, mỗi ngày trôi qua trong một phút.",
+  "p2T": "Còn hơn 1.300 lý",
+  "p2P": "Từ quận đến Fumi hơn 10.700 lý, đến nước nữ vương hơn 12.000 lý. Còn lại hơn 1.300 lý.",
+  "p2A": "Theo lý đo trên đường: khoảng {n} km",
+  "p2B": "Theo lý chính thức nhà Ngụy: khoảng 560 km",
+  "p2C": "Sách viết theo loại lý nào? Phương nam có thật là phương nam? Từ đây hãy tự do đi và cắm cờ ở nơi bạn cho là kinh đô.",
+  "p2Go": "Tìm kinh đô nữ vương",
+  "fallT": "Kiệt sức",
+  "fallP": "Cả đoàn không đi nổi nữa. Được dân địa phương cứu giúp, các bạn ở lại {p} hai ngày.",
+  "fallA": "Đứng dậy",
+  "sickT": "Có người bị sốt",
+  "sickP": "{p} sốt cao. Cứ thế này thì không thể làm tròn phận sự.",
+  "sickA": "Cho nghỉ một ngày",
+  "sickAr": "Cơn sốt đã hạ. Lại có thể lên đường.",
+  "sickB": "Đặt lên kiệu đi tiếp",
+  "sickBr": "Cho đến khi được nghỉ ở làng kế tiếp, người này không làm được việc.",
+  "routeT": "Ghi chép lộ trình",
+  "routeSum": "Đã đi {a} / hơn 12.000 lý",
+  "routeAvg": "Theo đo thực, trung bình 1 lý khoảng {n} m",
+  "routeNote": "Lý chính thức của nhà Ngụy khoảng 434 m. Lý trong ghi chép hành trình ngắn hơn, phương hướng cũng lệch so với thực tế. Sự khác biệt ấy khơi nguồn cuộc tranh luận về Yamatai.",
+  "remain": "Còn hơn 1.300 lý",
+  "coast": "Đi thuyền dọc bờ biển",
+  "cross": "Vượt biển",
+  "walkway": "Đường bộ",
+  "readT": "Đọc nguyên văn thế nào",
+  "readLock": "Khi đến Fumi, bạn có thể chọn cách đọc hơn 1.300 lý còn lại và vẽ lên bản đồ phạm vi có thể có kinh đô.",
+  "readP": "Vẽ bằng màu vàng trên bản đồ phạm vi kinh đô có thể nằm, theo cách đọc đã chọn.",
+  "rDist": "Khoảng cách",
+  "rLi": "Tính theo lý đo trên đường (khoảng {n} km)",
+  "rWei": "Tính theo lý chính thức nhà Ngụy (khoảng 560 km)",
+  "rDay": "Đến nơi đi bộ tới được trong số ngày đường bộ còn lại",
+  "rDir": "Phương hướng",
+  "rAny": "Không xét phương hướng",
+  "rS": "Đúng như ghi: hướng nam",
+  "rE": "\"Nam\" là chép nhầm của \"đông\"",
+  "rShow": "Hiện phạm vi trên bản đồ",
+  "evid": "Nơi đã khảo sát",
+  "evidNone": "Chưa có. Khi đến một nước hay làng, hãy chọn \"Khảo sát đất này\".",
+  "notesT": "Sổ kiến văn",
+  "notesLeft": "Còn {n} mục chưa được thấy.",
+  "cRoute": "Lộ trình",
+  "cCustom": "Phong tục",
+  "cState": "Chính sự",
+  "cEnvoy": "Sứ tiết",
+  "crewT": "Sứ đoàn",
+  "ill": "Đang ốm liệt",
+  "jisaiT": "Jisai",
+  "jisaiP": "Người Oa gánh vận an nguy của thuyền",
+  "jisaiGone": "Đã rời thuyền",
+  "goodsT": "Vật được ủy thác",
+  "goodsP": "Chiếu thư, ấn vàng dải tía, 100 gương đồng, 2 thanh đao năm thước, 8 lạng vàng. Tất cả là vật dâng nữ vương, không được dùng.",
+  "flagsT": "Những lá cờ đã cắm",
+  "flagsNone": "Chưa có.",
+  "quit": "Bỏ chuyến này, đi lại từ đầu",
+  "quitQ": "Bắt đầu lại từ đầu?",
+  "quitP": "Ghi chép chuyến đi hiện tại sẽ bị xóa. Ghi chép các lá cờ đã cắm vẫn được giữ.",
+  "quitY": "Từ đầu",
+  "stormT": "Bão",
+  "stormP": "Trời như xé toạc, sóng nhấc bổng con thuyền. Thủy thủ ùa về đuôi thuyền: \"Tại jisai kiêng cữ không nghiêm! Ném hắn xuống biển!\"",
+  "stormP2": "Trời như xé toạc, sóng nhấc bổng con thuyền. Ở đuôi thuyền không còn jisai nữa.",
+  "st1": "Trấn an thủy thủ, bảo vệ jisai",
+  "st1s": "Tốn nhiều sức",
+  "st1r": "Chánh sứ đứng chắn trước đuôi thuyền: \"Người này vô tội.\" Rồi gió cũng lặng.",
+  "st2": "Vứt bớt hàng cho nhẹ thuyền",
+  "st2s": "Mất lương và lụa",
+  "st2r": "Bao gạo và lụa chìm trong sóng. Con thuyền cưỡi được lên đầu sóng.",
+  "st3": "Hứa cho jisai xuống ở bờ kế tiếp",
+  "st3s": "Về sau bão gây hại nhiều hơn",
+  "st3r": "Thủy thủ lui lại. Nhưng trên thuyền không còn ai gánh tai họa thay.",
+  "st4": "Hạ buồm chịu đựng",
+  "st4r": "Tát nước không ngừng, cuối cùng cũng vượt qua được.",
+  "stGo": "Sửa buồm đi tiếp",
+  "pirT": "Hải tặc!",
+  "pirP": "Hai chiếc thuyền đen từ sau đảo lao tới, mái chèo đều tăm tắp. Chúng nhắm gương đồng và lụa.",
+  "banT": "Sơn tặc!",
+  "banP": "Bụi cỏ rẽ ra, những gã bịt mặt chặn đường. Chúng nhắm gương đồng và lụa.",
+  "fFight": "Đánh",
+  "fPay": "Nộp 2 tấm lụa xin tha",
+  "fRun": "Chạy",
+  "fRunS": "Sức càng cao càng dễ thoát",
+  "fPayR": "Bọn cướp vừa giành nhau lụa vừa bỏ đi.",
+  "fRunOk": "Thoát được mà vẫn giữ nguyên hàng.",
+  "fRunNg": "Bị đuổi kịp. Chỉ còn cách đánh.",
+  "fRound": "Xem động tác của giặc rồi chọn cách ứng phó",
+  "fCharge": "Giặc vung đao, lao thẳng tới",
+  "fArrow": "Giặc giương cung, sắp trút mưa tên",
+  "fWait": "Giặc dừng bước, chụm lại bàn mưu",
+  "fSpear": "Đâm giáo",
+  "fShield": "Dàn khiên",
+  "fBow": "Bắn cung",
+  "fGood": "Trúng phóc",
+  "fBad": "Bị bắt bài",
+  "fLate": "Đang lưỡng lự thì bị đánh",
+  "fFoe": "Khí thế giặc",
+  "fWinT": "Đã đẩy lui giặc",
+  "fWinP": "Bọn cướp vứt đồ chạy tán loạn. Đội trưởng thở phào cười.",
+  "fLoseT": "Bị cướp hàng",
+  "fLoseP": "Bọn cướp vơ hàng rồi biến mất. Chỉ có chiếu thư và ấn vàng là giữ được.",
+  "gateT": "Kinh đô nữ vương",
+  "gateP": "Bạn xác định đây là kinh đô nữ vương và cắm cờ. Tháp canh và hàng rào thành hiện ra, cổng từ từ mở.",
+  "timeT": "Bốn mươi ngày đã qua",
+  "timeP": "Đường thủy 10 ngày, đường bộ 1 tháng. Số ngày ghi trong sử đã hết. Đoàn xác định đây là kinh đô nữ vương và cắm cờ.",
+  "gateA": "Tiến vào cung thất",
+  "queenT": "Sau bức rèm",
+  "queenP": "Sâu sau rèm, tấm gương ánh lên mờ mờ. Chỉ thấy được bóng người. Một người đàn ông duy nhất bước ra truyền lời nữ vương: \"Vượt biển xa đến đây, thật quý hóa.\"",
+  "queenA": "Dâng chiếu thư và ấn vàng dải tía",
+  "wangT": "Thân Ngụy Oa Vương",
+  "wangA": "Viết tờ phục mệnh",
+  "resT": "Tờ phục mệnh",
+  "resMine": "Yamatai của tôi",
+  "resNear": "Cách {p} khoảng {n} km về hướng {d}",
+  "resAt": "{p}",
+  "resTheory": "Giả thuyết gần nơi này",
+  "resNoTheory": "Chưa có giả thuyết nổi bật nào đặt Yamatai quanh đây. Biết đâu đây là khởi đầu một thuyết mới.",
+  "resFit": "Khớp nguyên văn {a}/{b}",
+  "resStop": "Hết ngày trước khi đến được Fumi.",
+  "k1": "Còn hơn 1.300 lý",
+  "k1r": "Cách Fumi khoảng {n} km. 1 lý khoảng {m} m",
+  "k2": "Về nam thì đến",
+  "k2r": "Nhìn từ Fumi là hướng {d}",
+  "k3": "Đường thủy 10 ngày",
+  "k4": "Đường bộ 1 tháng",
+  "k34r": "{n} ngày",
+  "k5": "Phía đông bên kia biển còn có nước",
+  "k6": "Phía nam có đất đặt được nước Kunu",
+  "yes": "Khớp",
+  "near": "Gần khớp",
+  "no": "Không khớp",
+  "resDist": "Quãng đường đã đi",
+  "resNotes": "Sổ kiến văn",
+  "resOpen": "Vị trí của Yamatai đến nay vẫn chưa ngã ngũ.",
+  "after": "Về sau",
+  "share": "Chia sẻ",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "shareX": "Đăng lên X",
+  "viewMap": "Xem bản đồ",
+  "playAgain": "Lên đường lần nữa",
+  "shareText": "Yamatai tôi tìm ra nằm ở 【{p}】! Đường thủy {s} ngày, đường bộ {l} ngày, khớp nguyên văn {a}/{b}. Còn bạn sẽ cắm cờ ở đâu?",
+  "friend": "Phỏng đoán của bạn bè",
+  "friendT": "Lá cờ gửi đến"
+ },
+ "dir": [
+  "bắc",
+  "đông bắc",
+  "đông",
+  "đông nam",
+  "nam",
+  "tây nam",
+  "tây",
+  "tây bắc"
+ ],
+ "crew": {
+  "sei": [
+   "Chánh sứ Đề Tuấn",
+   "Giữ chiếu thư và ấn tín"
+  ],
+  "yaku": [
+   "Thông ngôn",
+   "Giúp hiểu tiếng nhau"
+  ],
+  "sho": [
+   "Thư lại",
+   "Ghi chép điều mắt thấy tai nghe"
+  ],
+  "soku": [
+   "Quan đo đạc",
+   "Đo phương hướng và lý trình"
+  ],
+  "bu": [
+   "Đội trưởng hộ vệ",
+   "Bảo vệ người và hàng"
+  ],
+  "i": [
+   "Y quan",
+   "Chữa bệnh và mệt nhọc"
+  ]
+ },
+ "how": [
+  [
+   "Mục tiêu",
+   "Bạn là sứ đoàn nhà Ngụy, dựa vào ghi chép trong \"Ngụy chí Oa nhân truyện\" để tìm Yamatai. Không có đáp án định sẵn. Khi bạn cắm cờ ở nơi mình tin là \"chính đây\", hành trình kết thúc."
+  ],
+  [
+   "Tiến trình",
+   "Từ quận Đới Phương, lần lượt đi qua Kuyakan, Tsushima, Iki, Matsuro, Ito, Na, Fumi. Hơn 1.300 lý sau Fumi, bạn muốn đi đâu cũng được."
+  ],
+  [
+   "Thời gian",
+   "\"Đường thủy 10 ngày, đường bộ 1 tháng\" được hiểu là toàn bộ lịch trình từ lúc xuất phát đến kinh đô. Một ngày là một phút. Sau 40 ngày, tức 40 phút, hành trình kết thúc và cờ được cắm nơi bạn đang đứng. Có thể tạm dừng và tua nhanh."
+  ],
+  [
+   "Lương · Sức · Lụa · Tín",
+   "Lương giảm 1 mỗi ngày, hết lương thì sức giảm. Kiệt sức thì mất hai ngày. Lụa dùng để mua bán và thương lượng. Tín là lòng tin của dân làng."
+  ],
+  [
+   "Bão và giặc cướp",
+   "Trên biển có bão và hải tặc, trên bộ có sơn tặc. Giặc lao tới thì dùng giáo, bắn tên thì dùng khiên, dừng bước thì dùng cung. Nguyên văn viết rằng dân ở đây \"không trộm cắp\"; giặc cướp là hư cấu của trò chơi."
+  ],
+  [
+   "Khảo sát đất",
+   "Khảo sát nước hay làng vừa đến sẽ tìm ra manh mối trùng với nguyên văn. Ở mục \"Giải mã\", bạn có thể vẽ phạm vi kinh đô theo cách hiểu về độ dài của lý và phương hướng."
+  ],
+  [
+   "Về địa hình",
+   "Đường bờ biển và dòng sông thế kỷ 3 được phỏng đoán từ dữ liệu độ cao và nghiên cứu địa hình cổ. Độ cao núi được phóng đại cho dễ nhìn. Đây không phải bản phục dựng chắc chắn. Độ cao lấy từ AWS Terrain Tiles; nguyên văn theo mục người Oa, Đông Di truyện, Ngụy thư trong \"Tam quốc chí\" của Trần Thọ. Các thành viên ngoài Đề Tuấn là hư cấu."
+  ]
+ ],
+ "howTouch": [
+  "Điều khiển",
+  "Chạm vào nơi muốn đến. Một ngón để di chuyển bản đồ, hai ngón để phóng to và xoay."
+ ],
+ "howPc": [
+  "Điều khiển",
+  "Nhấp vào nơi muốn đến. Kéo để di chuyển bản đồ, cuộn để phóng to, kéo chuột phải để xoay. Có thể dùng phím mũi tên, phím +/- và Enter."
+ ],
+ "text": {
+  "jo": [
+   "Nơi người Oa ở",
+   "Người Oa ở giữa biển lớn, phía đông nam quận Đới Phương. Họ lập nước và ấp trên những đảo nhiều núi. Xưa có hơn trăm nước, thời Hán có người đến triều kiến; nay những nước có sứ giả và thông ngôn qua lại là ba mươi."
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Từ quận đến nước Oa thì đi thuyền dọc bờ biển. Qua các nước Hàn, lúc về nam, lúc sang đông, đến Kuyakan ở bờ phía bắc của họ. Hơn bảy nghìn lý."
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Lần đầu vượt biển, hơn một nghìn lý thì đến Tsushima. Quan lớn là Hiko, quan phó là Hinamori. Đảo trơ trọi giữa biển, mỗi bề hơn bốn trăm lý. Núi hiểm, rừng sâu, đường như lối chim hươu đi. Hơn một nghìn hộ. Không có ruộng tốt, ăn sản vật biển, đi thuyền xuống nam lên bắc mua thóc."
+  ],
+  "iki": [
+   "Iki",
+   "Lại vượt biển về nam hơn một nghìn lý. Biển ấy tên là Hãn Hải. Đến nước Iki. Quan cũng là Hiko và Hinamori. Mỗi bề ba trăm lý, nhiều bụi tre và cây rậm. Khoảng ba nghìn nhà. Có ít ruộng nhưng không đủ ăn, cũng phải đi nam bắc mua thóc."
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Lại vượt biển hơn một nghìn lý thì đến Matsuro. Hơn bốn nghìn hộ sống giữa núi và biển. Cỏ cây um tùm, đi đường không thấy người phía trước. Họ thích bắt cá và bào ngư, nước sâu hay cạn đều lặn xuống bắt."
+  ],
+  "ito": [
+   "Ito",
+   "Đi bộ về đông nam năm trăm lý đến Ito. Quan là Niki, quan phó là Semako và Hekoko. Hơn một nghìn hộ. Đời đời có vua, đều thuộc nước nữ vương. Sứ giả của quận qua lại thường dừng chân ở đây."
+  ],
+  "na": [
+   "Na",
+   "Về đông nam một trăm lý đến Na. Quan là Shimako, quan phó là Hinamori. Hơn hai vạn hộ."
+  ],
+  "fumi": [
+   "Fumi",
+   "Về đông một trăm lý đến Fumi. Quan là Tama, quan phó là Hinamori. Hơn một nghìn nhà."
+  ],
+  "toma": [
+   "Toma",
+   "Về nam đến nước Toma. Đi thuyền hai mươi ngày. Quan là Mimi, quan phó là Miminari. Khoảng hơn năm vạn hộ."
+  ],
+  "yama": [
+   "Yamatai",
+   "Về nam đến nước Yamaichi (Yamatai), nơi nữ vương đóng đô. Đường thủy mười ngày, đường bộ một tháng. Quan có Ikima, kế đến là Mimasho, Mimawaki, Nakato. Khoảng hơn bảy vạn hộ."
+  ],
+  "li": [
+   "Hơn 12.000 lý",
+   "Từ quận đến nước nữ vương hơn 12.000 lý. (Cộng số lý đến Fumi được hơn 10.700 lý, còn lại hơn 1.300 lý)"
+  ],
+  "bou": [
+   "21 nước bên cạnh",
+   "Các nước phía bắc nước nữ vương có thể ghi lược số hộ và đường đi, còn những nước khác xa xôi cách trở, không rõ tường tận. Từ nước Shima đến nước Na là hai mươi mốt nước, đến đó là hết cõi của nữ vương."
+  ],
+  "kunu": [
+   "Nước Kunu",
+   "Phía nam có nước Kunu, do vua nam đứng đầu, có quan là Kukochihiko. Nước này không phục tùng nữ vương."
+  ],
+  "kaikei": [
+   "Phía đông Cối Kê, Đông Trị",
+   "Tính theo đường đi, nước ấy hẳn nằm ngay phía đông Cối Kê, Đông Trị."
+  ],
+  "higashi": [
+   "Bên kia biển đông",
+   "Từ nước nữ vương vượt biển về đông hơn một nghìn lý lại có nước. Dân đều là người Oa."
+  ],
+  "shuju": [
+   "Nước người lùn, nước trần, nước răng đen",
+   "Phía nam có nước người lùn, người chỉ cao ba bốn thước, cách nước nữ vương hơn bốn nghìn lý. Xa hơn về đông nam có nước người trần và nước răng đen, nghe nói đi thuyền một năm mới tới."
+  ],
+  "meguri": [
+   "Đi vòng quanh đất Oa",
+   "Dò hỏi về đất Oa thì thấy nó nằm trên các đảo giữa biển, chỗ tách rời, chỗ liền nhau, đi vòng quanh chừng hơn năm nghìn lý."
+  ],
+  "bunshin": [
+   "Xăm mặt, xăm mình",
+   "Đàn ông từ lớn đến nhỏ đều xăm mặt và xăm mình. Vốn để xua cá lớn và chim nước khi lặn bắt cá, sò, dần dần thành đồ trang sức. Mỗi nước xăm trái phải, lớn nhỏ khác nhau, sang hèn cũng khác."
+  ],
+  "koromo": [
+   "Áo và tóc",
+   "Đàn ông không đội mũ, để lộ búi tóc, lấy vải bông quấn đầu. Áo chỉ là tấm vải rộng buộc lại, hầu như không may. Đàn bà xõa tóc, phía sau gập lên mà buộc. Áo như tấm chăn đơn, khoét lỗ ở giữa rồi chui đầu vào mặc."
+  ],
+  "ine": [
+   "Lúa và tằm",
+   "Họ trồng lúa và cây gai, trồng dâu nuôi tằm. Kéo sợi, dệt nên vải gai mịn, lụa và bông tơ."
+  ],
+  "gyuba": [
+   "Đất không trâu ngựa",
+   "Đất ấy không có bò, ngựa, hổ, báo, dê và chim khách."
+  ],
+  "hei": [
+   "Giáo, khiên, cung gỗ",
+   "Vũ khí có giáo, khiên, cung gỗ. Cung phần dưới ngắn, phần trên dài. Tên tre gắn đầu sắt hoặc đầu xương."
+  ],
+  "hadashi": [
+   "Rau sống, chân đất, sơn đỏ",
+   "Đất Oa ấm áp, đông hè đều ăn rau sống. Ai cũng đi chân đất. Nhà có buồng, cha mẹ anh em ngủ riêng. Họ bôi son đỏ lên mình, cũng như người Trung Quốc dùng phấn."
+  ],
+  "teshoku": [
+   "Mâm cao và ăn bốc",
+   "Ăn uống dùng bát đĩa chân cao và bốc tay mà ăn."
+  ],
+  "mo": [
+   "Tang lễ và tắm gội",
+   "Người chết được đặt vào quan tài, không có quách ngoài. Đắp đất thành mộ. Để tang hơn mười ngày, trong thời gian đó không ăn thịt. Chủ tang khóc, người khác ca múa uống rượu. Chôn cất xong, cả nhà xuống nước tắm cho sạch."
+  ],
+  "jisai": [
+   "Jisai",
+   "Khi vượt biển sang Trung Quốc, bao giờ cũng cho một người không chải đầu, không bắt rận, áo quần cáu bẩn, không ăn thịt, không gần đàn bà, như người có tang. Gọi là jisai. Nếu chuyến đi bình an, mọi người cùng cho người ấy nô lệ và của cải; nếu có người ốm hay gặp bão, họ cho là người ấy kiêng cữ không nghiêm và muốn giết đi."
+  ],
+  "sanbutsu": [
+   "Ngọc trai, ngọc xanh, đan sa",
+   "Sản xuất ngọc trai và ngọc xanh, trong núi có đan sa. Có các loài cây như long não, sồi, dẻ, và các loại tre nhỏ, tre làm tên."
+  ],
+  "shoga": [
+   "Gừng, quýt, sơn tiêu, myoga",
+   "Có gừng, quýt, sơn tiêu, gừng myoga, nhưng họ không biết dùng để làm ngon món ăn. Có khỉ và chim trĩ đen."
+  ],
+  "boku": [
+   "Bói xương",
+   "Khi khởi sự hay đi xa, họ đốt xương để bói lành dữ. Trước hết nói rõ điều muốn bói. Lời khấn giống phép bói mai rùa của Trung Quốc, xem vết nứt do lửa mà đoán điềm."
+  ],
+  "sake": [
+   "Thích rượu",
+   "Trong các cuộc tụ họp, cử chỉ không phân biệt cha con, trai gái. Người dân thích uống rượu."
+  ],
+  "haku": [
+   "Lễ vỗ tay",
+   "Muốn tỏ lòng kính người bề trên, họ chỉ vỗ tay, thay cho lạy quỳ. Người dân sống lâu, có người trăm tuổi hoặc tám chín mươi."
+  ],
+  "ho": [
+   "Không trộm cắp, ít kiện tụng",
+   "Không trộm cắp, ít kiện cáo. Phạm pháp, tội nhẹ thì tịch thu vợ con, tội nặng thì tịch thu cả nhà và họ hàng. Tôn ti có thứ bậc, người dưới phục tùng người trên."
+  ],
+  "michi": [
+   "Gặp nhau thì lùi vào cỏ",
+   "Dân thường gặp bậc đại nhân trên đường thì lùi vào bụi cỏ. Khi thưa chuyện thì ngồi xổm hoặc quỳ, hai tay chống đất tỏ lòng kính. Tiếng đáp là \"ai\", nghĩa như \"xin vâng\"."
+  ],
+  "ichi": [
+   "Tô thuế và chợ",
+   "Họ thu tô thuế, có kho lớn để chứa. Nước nào cũng có chợ để trao đổi có không, và sai Đại Oa giám sát."
+  ],
+  "sotsu": [
+   "Ichidaisotsu",
+   "Phía bắc nước nữ vương đặt riêng chức Ichidaisotsu để kiểm soát, các nước đều sợ. Chức này thường trị sở ở Ito, giống như thứ sử của Trung Quốc."
+  ],
+  "tsu": [
+   "Khám xét ở bến",
+   "Khi vua sai sứ đến kinh đô, quận Đới Phương, các nước Hàn, hay khi sứ của quận đến nước Oa, đều khám hàng ở bến cảng. Văn thư và tặng vật chuyển đến nữ vương không được sai sót."
+  ],
+  "himiko": [
+   "Himiko",
+   "Vốn lấy đàn ông làm vua được bảy tám mươi năm, rồi nước Oa loạn lạc, đánh nhau nhiều năm. Bèn cùng lập một người con gái làm vua, tên là Himiko. Bà thờ quỷ đạo, thu phục được lòng người. Tuổi đã cao, không có chồng, có em trai giúp trị nước."
+  ],
+  "kyu": [
+   "Cung thất và lầu canh",
+   "Từ khi làm vua, ít ai thấy mặt bà. Có nghìn tỳ nữ hầu hạ, chỉ một người đàn ông được ra vào dâng cơm và truyền lời. Cung điện và lầu canh có hàng rào thành nghiêm ngặt, luôn có người cầm binh khí canh giữ."
+  ],
+  "keisho": [
+   "Thân Ngụy Oa Vương",
+   "(Chiếu thư) Nay phong ngươi làm Thân Ngụy Oa Vương, ban ấn vàng dải tía, niêm phong giao Thái thú Đới Phương trao cho. Ngươi hãy vỗ yên dân chúng, gắng giữ lòng hiếu thuận."
+  ],
+  "kagami": [
+   "Một trăm gương đồng",
+   "(Chiếu thư) Ban 50 tấm lụa trắng, 8 lạng vàng, 2 thanh đao năm thước, 100 gương đồng, ngọc trai và diên đan mỗi thứ 50 cân. Hãy đem cho người trong nước xem, để họ biết triều đình thương yêu ngươi."
+  ],
+  "shishi": [
+   "Sứ giả năm Chính Thủy nguyên niên",
+   "Năm Chính Thủy nguyên niên (240), Thái thú Cung Tuân sai Kiến Trung hiệu úy Đề Tuấn cùng đoàn mang chiếu thư, ấn tín sang nước Oa trao cho vua Oa. Đồng thời ban vàng, lụa, gấm, thảm, đao, gương và vải màu. Vua Oa nhờ sứ giả dâng biểu tạ ơn chiếu."
+  ],
+  "sonogo": [
+   "Nước Oa về sau",
+   "Năm Chính Thủy thứ tám (247), nữ vương Himiko đang tranh chấp với vua nam nước Kunu. Himiko mất, người ta đắp ngôi mộ lớn đường kính hơn trăm bộ. Lập vua nam nhưng cả nước không phục; lập Iyo, cô gái 13 tuổi trong họ Himiko, làm vua thì trong nước mới yên."
+  ]
+ },
+ "site": {
+  "taiho": [
+   "Quận Đới Phương",
+   "Từ khu vực Seoul (Hàn Quốc) đến vùng Hwanghae. Trên bản đồ đặt ở phía Hwanghae"
+  ],
+  "mahan": [
+   "Bến Mã Hàn",
+   "Bờ biển tỉnh Chungcheong Nam"
+  ],
+  "naju": [
+   "Bến sông Yeongsan",
+   "Vùng Naju, tỉnh Jeolla Nam"
+  ],
+  "kuya": [
+   "Kuyakan",
+   "Vùng Gimhae, Hàn Quốc (mũi nam bán đảo Triều Tiên)"
+  ],
+  "tsushima": [
+   "Tsushima",
+   "Đảo Tsushima, tỉnh Nagasaki"
+  ],
+  "iki": [
+   "Iki",
+   "Đảo Iki, tỉnh Nagasaki (di chỉ Harunotsuji...)"
+  ],
+  "matsuro": [
+   "Matsuro",
+   "Vùng thành phố Karatsu, tỉnh Saga"
+  ],
+  "ito": [
+   "Ito",
+   "Vùng thành phố Itoshima, tỉnh Fukuoka (di chỉ Mikumo Minamishoji...)"
+  ],
+  "na": [
+   "Na",
+   "Hakata, thành phố Fukuoka (di chỉ Hie-Naka...)"
+  ],
+  "fumi": [
+   "Fumi",
+   "Vùng thị trấn Umi, huyện Kasuya, tỉnh Fukuoka"
+  ],
+  "shima": [
+   "Shima",
+   "Itoshima, Fukuoka"
+  ],
+  "ihaki": [
+   "Iwaki",
+   "Ukiha, Fukuoka"
+  ],
+  "iya": [
+   "Iya",
+   "Asakura, Fukuoka"
+  ],
+  "toki": [
+   "Toki",
+   "Ogi / Taku, Saga"
+  ],
+  "mina": [
+   "Mina",
+   "Kurume / Ogori, Fukuoka"
+  ],
+  "koko": [
+   "Koko",
+   "Usuki / Tsukumi, Oita"
+  ],
+  "fuko": [
+   "Fuko",
+   "Saga"
+  ],
+  "sana": [
+   "Sana",
+   "Saga"
+  ],
+  "toso": [
+   "Toso",
+   "Tosu, Saga"
+  ],
+  "sono": [
+   "Sono",
+   "Omura, Nagasaki"
+  ],
+  "haya": [
+   "Haya",
+   "Beppu / Kitsuki, Oita"
+  ],
+  "yoshi": [
+   "Kanasono",
+   "Yoshinogari, Kanzaki, Saga"
+  ],
+  "ki": [
+   "Ki",
+   "Hita, Oita"
+  ],
+  "usa": [
+   "Igo",
+   "Usa, Oita"
+  ],
+  "kina": [
+   "Kina",
+   "Oita"
+  ],
+  "yamato": [
+   "Yama",
+   "Yame / Miyama, Fukuoka"
+  ],
+  "kuji": [
+   "Kuji",
+   "Kusu / Kokonoe, Oita"
+  ],
+  "hari": [
+   "Hari",
+   "Haki (Asakura) / Chikuzen, Fukuoka"
+  ],
+  "kii": [
+   "Kii",
+   "Kiyama, Saga"
+  ],
+  "una": [
+   "Una",
+   "Bungo-Ono, Oita"
+  ],
+  "kunu": [
+   "Kunu",
+   "Kikuchi, Kumamoto"
+  ],
+  "saito": [
+   "Hyuga",
+   "Saitobaru, thành phố Saito, tỉnh Miyazaki"
+  ],
+  "makimuku": [
+   "Makimuku",
+   "Di chỉ Makimuku, thành phố Sakurai, tỉnh Nara"
+  ],
+  "kibi": [
+   "Kibi",
+   "Di chỉ Tatetsuki, thành phố Kurashiki, tỉnh Okayama"
+  ],
+  "awa": [
+   "Awa",
+   "Chân núi Kinobe, tỉnh Tokushima"
+  ],
+  "kumamoto": [
+   "Hi",
+   "Đồng bằng Kumamoto"
+  ],
+  "hitoyoshi": [
+   "Kuma",
+   "Bồn địa Hitoyoshi, tỉnh Kumamoto"
+  ],
+  "osumi": [
+   "Osumi",
+   "Osumi, tỉnh Kagoshima"
+  ],
+  "satsuma": [
+   "Satsuma",
+   "Satsuma, tỉnh Kagoshima"
+  ],
+  "nagato": [
+   "Nagato",
+   "Di chỉ Ayaragigo, thành phố Shimonoseki, tỉnh Yamaguchi"
+  ],
+  "suo": [
+   "Suo",
+   "Thành phố Hofu, tỉnh Yamaguchi"
+  ],
+  "izumo": [
+   "Izumo",
+   "Cụm mộ Nishidani, thành phố Izumo, tỉnh Shimane"
+  ],
+  "iyo": [
+   "Iyo",
+   "Di chỉ Bunkyo, thành phố Matsuyama, tỉnh Ehime"
+  ],
+  "tosa": [
+   "Tosa",
+   "Cụm di chỉ Tamura, thành phố Nankoku, tỉnh Kochi"
+  ],
+  "tomo": [
+   "Tomo",
+   "Vùng Tomo, thành phố Fukuyama, tỉnh Hiroshima"
+  ],
+  "harima": [
+   "Harima",
+   "Harima, tỉnh Hyogo"
+  ],
+  "naniwa": [
+   "Naniwa",
+   "Cao nguyên Uemachi, thành phố Osaka"
+  ],
+  "owari": [
+   "Owari",
+   "Di chỉ Asahi, tỉnh Aichi"
+  ]
+ },
+ "survey": {
+  "yamato": "Đất cao trông ra vịnh bùn. Vẫn còn địa danh có thể đọc là \"Yamato\".",
+  "yoshi": "Dấu tích hào kép, tháp canh và hàng rào thành, trùng với mô tả \"cung thất, lầu canh, thành rào\". Cũng đào được vải lụa.",
+  "usa": "Phía đông mở ra biển, xa xa thấy núi Shikoku. \"Vượt biển về đông hơn một nghìn lý lại có nước.\"",
+  "saito": "Đất cao ấm áp trông ra biển mặt trời mọc. Đi xuôi nam theo bờ đông Kyushu thì tới.",
+  "makimuku": "Bồn địa núi bao quanh. Có nền nhà lớn và đồ gốm chở đến từ nhiều nơi. Gần đó có ngôi mộ lớn gọi là Hashihaka.",
+  "kibi": "Trên đồi nhìn xuống vùng nội hải nhiều đảo có ngôi mộ thuộc hàng lớn nhất thời ấy, dùng rất nhiều chu sa.",
+  "awa": "Đan sa đỏ được đào từ núi. \"Trong núi ấy có đan.\"",
+  "izumo": "Những ngôi mộ lớn bốn góc nhô ra nằm thành hàng. Gốm khắp nơi tụ về, chu sa cũng được dùng.",
+  "ito": "Mộ vua có rất nhiều gương đồng. Gương lớn đường kính hơn 46 cm.",
+  "na": "Các xưởng đúc đồ đồng san sát. Đời sau, người ta tìm thấy ấn vàng ở đảo Shikanoshima gần đó.",
+  "iki": "Có ngôi làng lớn đào hào bao quanh và dấu tích bến thuyền.",
+  "tosa": "Một ngôi làng lớn đã hưng thịnh lâu dài.",
+  "owari": "Làng lớn mở ra biển phía đông. Từ đây trở đi là miền đông.",
+  "other": "Làng xóm yên bình, nhưng không tìm thấy gì đủ để khẳng định đây là kinh đô nữ vương.",
+  "iya": "Xóm làng bên sông lớn, bao quanh bởi nhiều lớp hào. Ruộng lúa trù phú trải rộng."
+ },
+ "theory": {
+  "yamato": [
+   "Thuyết Yamato (Chikugo)",
+   "Coi trọng sự trùng hợp địa danh; về sau Arai Hakuseki đề xướng và vẫn được ủng hộ từ thời Minh Trị. Tuy vậy, chưa tìm thấy làng lớn đủ nuôi hơn bảy vạn hộ."
+  ],
+  "yoshi": [
+   "Thuyết Yoshinogari (Saga)",
+   "Gây chú ý khi phát hiện làng có hào bao quanh khớp với mô tả cung thất, lầu canh, thành rào. Cũng có ý kiến cho rằng đến giữa thế kỷ 3 làng đã qua thời cực thịnh."
+  ],
+  "usa": [
+   "Thuyết Usa (Buzen)",
+   "Tìm kinh đô ở đất đền Usa. Câu \"phía đông nước nữ vương vượt biển hơn một nghìn lý lại có nước\" khớp nguyên vẹn với cảnh biển Suo và Iyo. Phương hướng thì không khớp chữ \"nam\"."
+  ],
+  "saito": [
+   "Thuyết Saitobaru (Hyuga)",
+   "Theo đúng câu \"đi thuyền về nam\", xuôi bờ đông Kyushu thì tới. Cụm mộ lớn Saitobaru chủ yếu thuộc đời sau, chứng cứ cho kinh đô thế kỷ 3 còn yếu."
+  ],
+  "makimuku": [
+   "Thuyết Makimuku (Yamato)",
+   "Coi \"nam\" là chép nhầm của \"đông\", đi sang đông qua nội hải Seto. Di chỉ Makimuku tụ hội gốm nhiều nơi, có nền nhà lớn và mộ Hashihaka. Hơn 1.300 lý còn lại, nếu tính theo lý chính thức nhà Ngụy (khoảng 434 m), gần với quãng này."
+  ],
+  "kibi": [
+   "Thuyết Kibi",
+   "Đầu thế kỷ 3 đã đắp mộ gò Tatetsuki thuộc hàng lớn nhất thời ấy, và sinh ra loại đế gốm đặc biệt, tiền thân của tượng haniwa. Ít người ủng hộ, nhưng chắc chắn từng là thế lực mạnh trong vùng."
+  ],
+  "awa": [
+   "Thuyết Awa",
+   "Lấy câu \"trong núi ấy có đan\" làm manh mối. Di chỉ Wakasugiyama ở thành phố Anan đã khai thác quặng chu sa từ thời Yayoi. Trong giới học thuật đây chỉ là thuyết thiểu số."
+  ],
+  "iya": [
+   "Thuyết Asakura (trung lưu sông Chikugo)",
+   "Nằm ở yếu địa của đồng bằng Chikugo, có di chỉ Hiratsuka Kawazoe nhiều lớp hào. Vì cách bố trí địa danh quanh Asakura giống ở Yamato, có nhà nghiên cứu cho rằng Yamatai đã dời sang đông."
+  ]
+ },
+ "ev": {
+  "umibito": [
+   "Những người lặn biển",
+   "Đầu người nhấp nhô giữa sóng. Sâu hay cạn họ đều lặn, rồi ôm bào ngư trồi lên.",
+   "Đổi bằng mảnh lụa vụn",
+   "Họ chia cho đầy thuyền bào ngư lớn và cá.",
+   "Vẫy tay đi qua",
+   "Người biển cũng cười khoe răng trắng, vẫy tay đáp lại."
+  ],
+  "bunshin": [
+   "Hình xăm của thủy thủ",
+   "Mặt và tay thủy thủ đầy hoa văn màu chàm. Thư lại hỏi vì sao, người ấy chỉ xuống mặt nước.",
+   "Hỏi có phải dấu xua cá lớn",
+   "Thủy thủ gật đầu. Đó là dấu xua cá lớn và chim nước, nay cũng để làm đẹp; mỗi nước một kiểu, trái phải khác nhau.",
+   "Chép lại hoa văn",
+   "Thư lại chép hoa văn, thủy thủ hãnh diện chìa tay ra."
+  ],
+  "shuju": [
+   "Chuyện phương nam xa xôi",
+   "Đêm biển lặng, ông lái già chỉ về nam mà kể: có nước người chỉ cao ba bốn thước, xa hơn nữa có nước người trần và nước người răng đen.",
+   "Bảo thư lại ghi lại",
+   "Nghe \"đi thuyền một năm\", cả đoàn nhìn nhau. Bút thư lại không ngừng.",
+   "Ngắt chuyện đi ngủ",
+   "Gối đầu lên tiếng sóng, ngủ thật ngon."
+  ],
+  "jisai1": [
+   "Người đàn ông ở đuôi thuyền",
+   "Ở đuôi thuyền có một người tóc tai bù xù, mình đầy cáu ghét. Không ăn thịt, không nói với ai. Người Oa gọi là \"jisai\".",
+   "Tôn trọng tục lệ, để yên",
+   "Thông ngôn giải thích: đến nơi bình an thì được thưởng của cải, gặp tai họa thì bị trách kiêng cữ không nghiêm.",
+   "Định đưa nước và lược",
+   "Người Oa tái mặt ngăn lại. Hễ người ấy chỉnh trang thân mình, thuyền sẽ gặp họa."
+  ],
+  "kusa": [
+   "Không thấy người đi trước",
+   "Cỏ cây um tùm, cách ba bước đã không thấy lưng bạn đồng hành. Đường hẹp như lối thú đi.",
+   "Cho hộ vệ mở đường",
+   "Đội trưởng lấy giáo gạt cỏ, ra khỏi trước khi trời tối.",
+   "Vừa đi vừa gọi nhau",
+   "Mất nhiều thời gian nhưng không ai bị lạc."
+  ],
+  "geko": [
+   "Người lùi vào cỏ",
+   "Một người đàn ông đi ngược lại, vừa thấy đoàn liền lùi vào bụi cỏ, chống hai tay xuống đất.",
+   "Nhờ thông ngôn hỏi đường",
+   "Người ấy đáp \"ai\", nghe nói nghĩa là \"xin vâng\". Ông ta chỉ cho một đường tắt.",
+   "Nắm tay đỡ dậy",
+   "Người ấy càng hoảng sợ. Phá vỡ tôn ti ở đây không phải là tử tế."
+  ],
+  "shoga": [
+   "Núi đầy hương thảo",
+   "Ven đường nào gừng, myoga, sơn tiêu, cả quýt. Nhưng dân làng dường như không biết dùng làm gia vị. Khỉ ló đầu trên cây, trĩ đen vụt chạy.",
+   "Hái bỏ vào nồi tối nay",
+   "Mùi hương gợi nhớ quê nhà khiến cả đoàn ăn ngon miệng. Người dẫn đường nếm thử mà tròn mắt.",
+   "Đuổi theo trĩ đen",
+   "Đội trưởng bắn trúng thật đẹp."
+  ],
+  "gyuba": [
+   "Hàng do người gùi",
+   "Không trâu cũng chẳng ngựa. Mọi ban phẩm đều gùi trên lưng người. Hòm gương đồng hằn vào vai.",
+   "Chia bớt hàng, nghỉ nhiều hơn",
+   "Bước chân người gùi đã nhanh trở lại.",
+   "Trả lụa thuê thêm người",
+   "Trai tráng làng bên kéo đến, hàng được chuyển đi nhẹ nhàng."
+  ],
+  "san": [
+   "Hòn đá đỏ",
+   "Người dẫn đường nhặt từ sườn núi một hòn đá đỏ. Đó là đan sa. Nghe nói còn có ngọc trai, ngọc xanh. Thư lại liệt kê tên các loài cây và tre.",
+   "Ghi chép kỹ sản vật",
+   "Long não, sồi, dẻ, tre nhỏ. Thái thú ở quận hẳn sẽ vui.",
+   "Dùng lụa mua ít đan sa",
+   "Có thể thêm vào lễ vật dâng nữ vương. Dân làng cũng vui."
+  ],
+  "nusumi": [
+   "Gói đồ trở về",
+   "Một người lạ mất nửa ngày mang trả gói lụa đánh rơi. Dấu niêm vẫn còn nguyên.",
+   "Tặng một tấm để tạ ơn",
+   "Người ấy vỗ tay mừng rỡ. Nghe nói không ai trộm cắp, kiện tụng cũng ít.",
+   "Cảm ơn và nhận lại",
+   "Người ấy chỉ nói \"ai\" rồi ra về."
+  ],
+  "koromo": [
+   "Áo không may",
+   "Đàn ông chỉ quấn tấm vải rộng quanh mình rồi buộc. Áo đàn bà khoét lỗ giữa tấm vải, chui đầu vào mặc. Một người quấn vải bông quanh búi tóc tò mò ngắm mũ của đoàn.",
+   "Mặc thử áo chui đầu",
+   "Thư lại vừa chui đầu vào, cả làng cười ầm. Mát và dễ cử động.",
+   "So với cách dệt lụa",
+   "Thư lại ghi cả số đo, nhận xét rằng hầu như không có đường may."
+  ],
+  "teshoku": [
+   "Mâm chân cao",
+   "Cơm, cá, rau sống bày trên bát chân cao. Không có đũa. Chủ nhà bốc tay, đưa vào miệng ngon lành.",
+   "Cũng bốc tay ăn",
+   "Chủ nhà mừng lắm, mời thêm một đĩa rau.",
+   "Dùng đũa mang theo",
+   "Bàn tiệc hơi lặng đi. Chủ nhà nhìn đôi đũa lạ lẫm."
+  ],
+  "hadashi": [
+   "Người bôi son đỏ",
+   "Mùa đông cũng ăn rau sống, ai cũng đi chân đất. Bôi son đỏ lên mình, xem ra cũng như người kinh đô đánh phấn.",
+   "Nhờ bôi cho chút son",
+   "Trên má chánh sứ thêm một vạch đỏ. Lũ trẻ vỗ tay thích thú.",
+   "Cởi giày đi chân đất",
+   "Đất ấm áp. Đôi chân mỏi sau đường dài thấy nhẹ nhõm."
+  ],
+  "mo": [
+   "Nhà có tang",
+   "Tiếng khóc và tiếng ca múa vọng ra từ cùng một nhà. Người mất được chôn cả quan tài dưới mộ đất, rồi cả nhà cùng xuống nước.",
+   "Kiêng thịt, dự tiệc hát và rượu",
+   "Chủ tang khóc, khách hát tiễn đưa. Đó là cách viếng ở đây.",
+   "Dâng thịt làm đồ cúng",
+   "Mọi người quay mặt đi. Trong tang không ăn thịt. Thông ngôn tạ lỗi sâu sắc."
+  ],
+  "sake": [
+   "Tiệc rượu",
+   "Trời tối, rượu được bưng ra. Cha con, trai gái ngồi uống chẳng kể thứ bậc. Ai cũng thích rượu.",
+   "Uống đến cùng",
+   "Hôm sau cả ngày không dậy nổi, nhưng đã hoàn toàn thân thiết với dân làng.",
+   "Chỉ nhận một chén",
+   "Cảm ơn rồi đi nghỉ sớm."
+  ],
+  "haku": [
+   "Những người vỗ tay",
+   "Bậc đại nhân đi qua, người ta đứng mà vỗ tay. Nghe nói ông đã ngoài chín mươi. Ông đang đi về phía đoàn.",
+   "Bắt chước vỗ tay",
+   "Đại nhân nheo mắt cười. Ở đây vỗ tay thay cho lạy quỳ.",
+   "Vái lạy theo lễ Ngụy",
+   "Đại nhân ngạc nhiên, nhưng lòng kính trọng dường như đã đến được."
+  ],
+  "ine": [
+   "Làng lúa và tằm",
+   "Lúa mọc xanh, nương dâu nối tiếp. Đàn bà nuôi tằm, kéo sợi, dệt vải mịn.",
+   "Cho nhau xem lụa",
+   "Hai bên cầm vải của nhau, trò chuyện về cách dệt. Được tặng một tấm làm quà.",
+   "Giúp việc đồng áng",
+   "Lấm lem bùn đất, được chia gạo."
+  ],
+  "ichi": [
+   "Ngày họp chợ",
+   "Trước kho sàn cao là phiên chợ: muối, sắt, vải, gốm qua lại. Quan giám sát được gọi là Đại Oa.",
+   "Dùng lụa mua gạo và cá khô",
+   "Đại Oa kiểm cân, việc mua bán xong xuôi đàng hoàng.",
+   "Cho Đại Oa xem tiền đồng",
+   "Đại Oa sờ cái lỗ vuông. Ở đây người ta lấy vật đổi vật."
+  ],
+  "hei": [
+   "Cung phần trên dài",
+   "Lính cho xem cung gỗ. Dưới tay nắm ngắn, trên dài. Đầu tên có loại bằng sắt, loại bằng xương.",
+   "Cho đội trưởng thi bắn",
+   "Mỗi lần trúng đích lại rộ tiếng reo. Kết quả hòa.",
+   "Ghi lại kích thước",
+   "Giáo, khiên, cung gỗ. Giống vũ khí của người Chu Nhai."
+  ],
+  "jisai2": [
+   "Đã qua biển bình an",
+   "Chặng đường biển dài đã hết. Thủy thủ đang trao lễ tạ cho jisai.",
+   "Thêm lụa để úy lạo",
+   "Người ấy lần đầu ngẩng mặt. Ánh mắt thủy thủ đổi khác.",
+   "Để thủy thủ lo liệu",
+   "Người ấy ôm lễ vật, lặng lẽ lên bờ."
+  ]
+ }
+}
