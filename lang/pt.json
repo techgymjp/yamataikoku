@@ -247,7 +247,8 @@
   "playAgain": "Viajar de novo",
   "shareText": "Achei Yamatai em [{p}]! {s} dias por mar, {l} dias a pé e {a}/{b} coincidências com o texto antigo. Onde você fincaria a sua bandeira?",
   "friend": "Palpite amigo",
-  "friendT": "Chegou uma bandeira"
+  "friendT": "Chegou uma bandeira",
+  "dayN": "Dia {n}"
  },
  "dir": [
   "Norte",
@@ -297,6 +298,10 @@
   [
    "O tempo",
    "\"Dez dias por mar e um mês a pé\" é tomado como a viagem inteira, da partida à capital. Um dia dura um minuto. Após quarenta dias, ou quarenta minutos, a viagem acaba e a bandeira é fincada onde você estiver. Dá para pausar e acelerar."
+  ],
+  [
+   "Estações e dia",
+   "Aurora, manhã, meio-dia, entardecer e noite passam em um minuto. A estação muda a cada cinco dias: primavera, verão, outono e inverno. Esse ritmo rápido é uma licença do jogo. Segundo o Weilüe, os wa contavam os anos pela lavra da primavera e pela colheita do outono."
   ],
   [
    "Comida, ânimo, seda, confiança",
@@ -899,5 +904,18 @@
    "Deixar com os marinheiros",
    "Abraçado aos presentes, o homem desceu à terra sem dizer nada."
   ]
- }
+ },
+ "season": [
+  "Primavera",
+  "Verão",
+  "Outono",
+  "Inverno"
+ ],
+ "tod": [
+  "Aurora",
+  "Manhã",
+  "Meio-dia",
+  "Entardecer",
+  "Noite"
+ ]
 }

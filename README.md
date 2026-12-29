@@ -23,7 +23,7 @@
 | `js/world.js` | 国の位置、経路探索 |
 | `js/text.js` | 倭人伝の原文と行程 |
 | `lang/` | 20言語の文言。`node tools/check_lang.js` で抜けを調べる |
-| `tools/` | 地形(`fetch_tiles.sh` → `build_terrain.py`)と音(`build_audio.py`)の生成 |
+| `tools/` | 地形(`fetch_tiles.sh` → `build_terrain.py`)、音(`build_audio.py`)、風俗の情景(`render_scenes.js` → `assets/scene/` と `js/scenes.js`)の生成 |
 
 ## 使用しているもの
 

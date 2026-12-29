@@ -247,7 +247,8 @@
   "playAgain": "Noch einmal reisen",
   "shareText": "Ich habe Yamatai gefunden: 【{p}】! {s} Tage zur See, {l} Tage über Land, Übereinstimmung mit der alten Chronik {a}/{b}. Wo setzt du deine Fahne?",
   "friend": "Vermutung eines Freundes",
-  "friendT": "Eine Fahne ist eingetroffen"
+  "friendT": "Eine Fahne ist eingetroffen",
+  "dayN": "Tag {n}"
  },
  "dir": [
   "Norden",
@@ -297,6 +298,10 @@
   [
    "Zeit",
    "„Zehn Tage zur See, ein Monat über Land“ gilt hier als Gesamtdauer vom Aufbruch bis zur Stadt. Ein Tag dauert eine Minute. Nach vierzig Tagen, also vierzig Minuten, endet die Reise und die Fahne wird dort gesetzt, wo du gerade bist. Du kannst pausieren und vorspulen."
+  ],
+  [
+   "Jahreszeiten und Tageslauf",
+   "Morgenrot, Morgen, Mittag, Abend und Nacht vergehen in einer Minute. Alle fünf Tage wechselt die Jahreszeit: Frühling, Sommer, Herbst, Winter. Dieses schnelle Tempo ist erfunden. Laut dem Weilüe zählten die Wa die Jahre nach dem Pflügen im Frühling und der Ernte im Herbst."
   ],
   [
    "Essen, Kraft, Seide, Vertrauen",
@@ -899,5 +904,18 @@
    "Es den Seeleuten überlassen",
    "Der Mann nahm die Gaben in die Arme und ging schweigend an Land."
   ]
- }
+ },
+ "season": [
+  "Frühling",
+  "Sommer",
+  "Herbst",
+  "Winter"
+ ],
+ "tod": [
+  "Morgenrot",
+  "Morgen",
+  "Mittag",
+  "Abend",
+  "Nacht"
+ ]
 }

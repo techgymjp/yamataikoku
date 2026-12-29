@@ -247,7 +247,8 @@
   "playAgain": "Safiri tena",
   "shareText": "Yamatai niliyoigundua ni 【{p}】! Siku {s} baharini, siku {l} nchi kavu, kulingana na maandiko {a}/{b}. Wewe utasimika bendera wapi?",
   "friend": "Chaguo la rafiki",
-  "friendT": "Bendera imekufikia"
+  "friendT": "Bendera imekufikia",
+  "dayN": "Siku ya {n}"
  },
  "dir": [
   "kaskazini",
@@ -297,6 +298,10 @@
   [
    "Muda",
    "\"Siku kumi baharini, mwezi mmoja nchi kavu\" inahesabiwa kuwa muda wote toka mwanzo hadi mji mkuu. Siku ni dakika moja. Baada ya siku arobaini, yaani dakika arobaini, safari inaisha na bendera inasimikwa ulipo. Unaweza kusimamisha au kuongeza kasi."
+  ],
+  [
+   "Misimu na siku",
+   "Alfajiri, asubuhi, mchana, jioni na usiku hupita kwa dakika moja. Msimu hubadilika kila siku tano: machipuko, kiangazi, vuli, baridi. Kasi hii ya misimu ni ubunifu wa mchezo. Kitabu cha Weilüe kinasema Wawa walihesabu miaka kwa kulima kwa machipuko na mavuno ya vuli."
   ],
   [
    "Chakula, nguvu, hariri, imani",
@@ -899,5 +904,18 @@
    "Waachie mabaharia",
    "Alikumbatia zawadi, akashuka pwani kimya."
   ]
- }
+ },
+ "season": [
+  "Machipuko",
+  "Kiangazi",
+  "Vuli",
+  "Baridi"
+ ],
+ "tod": [
+  "Alfajiri",
+  "Asubuhi",
+  "Mchana",
+  "Jioni",
+  "Usiku"
+ ]
 }

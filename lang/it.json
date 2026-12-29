@@ -247,7 +247,8 @@
   "playAgain": "Parti di nuovo",
   "shareText": "Ho trovato la mia Yamatai: 【{p}】! {s} gg per mare, {l} gg per terra, accordo con l’antica cronaca {a}/{b}. E tu dove pianteresti il vessillo?",
   "friend": "Ipotesi di un amico",
-  "friendT": "È arrivato un vessillo"
+  "friendT": "È arrivato un vessillo",
+  "dayN": "Giorno {n}"
  },
  "dir": [
   "nord",
@@ -297,6 +298,10 @@
   [
    "Tempo",
    "«Dieci giorni per mare e un mese per terra» è inteso qui come durata totale dalla partenza alla città. Un giorno dura un minuto. Dopo quaranta giorni, cioè quaranta minuti, il viaggio finisce e il vessillo viene piantato dove ti trovi. Puoi mettere in pausa o accelerare."
+  ],
+  [
+   "Stagioni e giornata",
+   "Alba, mattina, mezzogiorno, sera e notte passano in un minuto. La stagione cambia ogni cinque giorni: primavera, estate, autunno, inverno. Questo ritmo veloce è una licenza del gioco. Secondo il Weilüe, i Wa contavano gli anni con l’aratura di primavera e il raccolto d’autunno."
   ],
   [
    "Cibo, forze, seta, fiducia",
@@ -899,5 +904,18 @@
    "Lascia fare ai marinai",
    "L’uomo strinse i doni e scese a terra in silenzio."
   ]
- }
+ },
+ "season": [
+  "Primavera",
+  "Estate",
+  "Autunno",
+  "Inverno"
+ ],
+ "tod": [
+  "Alba",
+  "Mattina",
+  "Mezzogiorno",
+  "Sera",
+  "Notte"
+ ]
 }

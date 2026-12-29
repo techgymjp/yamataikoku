@@ -247,7 +247,8 @@
   "playAgain": "Repartir en voyage",
   "shareText": "J’ai trouvé mon Yamatai : 【{p}】 ! {s} j de mer, {l} j de terre, accord avec la chronique {a}/{b}. Et toi, où planterais-tu ta bannière ?",
   "friend": "Hypothèse d’un ami",
-  "friendT": "Une bannière vous parvient"
+  "friendT": "Une bannière vous parvient",
+  "dayN": "Jour {n}"
  },
  "dir": [
   "nord",
@@ -297,6 +298,10 @@
   [
    "Temps",
    "« Dix jours de mer et un mois de terre » est pris ici pour la durée totale, du départ à la cité. Un jour dure une minute. Au bout de quarante jours, soit quarante minutes, le voyage s’arrête et la bannière est plantée là où vous êtes. Pause et accéléré sont possibles."
+  ],
+  [
+   "Saisons et journée",
+   "Aube, matin, midi, soir et nuit défilent en une minute. La saison change tous les cinq jours : printemps, été, automne, hiver. Ce rythme rapide est une liberté du jeu. Selon le Weilüe, les Wa comptaient les années par les labours de printemps et les récoltes d’automne."
   ],
   [
    "Vivres, énergie, soie, crédit",
@@ -899,5 +904,18 @@
    "Laisser faire les marins",
    "L’homme serra les présents contre lui et descendit à terre sans un mot."
   ]
- }
+ },
+ "season": [
+  "Printemps",
+  "Été",
+  "Automne",
+  "Hiver"
+ ],
+ "tod": [
+  "Aube",
+  "Matin",
+  "Midi",
+  "Soir",
+  "Nuit"
+ ]
 }

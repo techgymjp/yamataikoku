@@ -247,7 +247,8 @@
   "playAgain": "Travel again",
   "shareText": "I found Yamatai at [{p}]! {s} days by sea, {l} days by land, {a}/{b} matches with the ancient text. Where would you plant your flag?",
   "friend": "Friend's guess",
-  "friendT": "A flag from a friend"
+  "friendT": "A flag from a friend",
+  "dayN": "Day {n}"
  },
  "dir": [
   "North",
@@ -297,6 +298,10 @@
   [
    "Time",
    "\"Ten days by sea, one month by land\" is taken as the whole trip from departure to the capital. One day lasts one minute. After forty days, or forty minutes, the journey ends and the flag is planted where you stand. You can pause or speed up."
+  ],
+  [
+   "Seasons and the day",
+   "Dawn, morning, midday, dusk and night pass in one minute. The season changes every five days: spring, summer, autumn, winter. The quick seasons are for show. The old text Weilüe says the Wa counted years by spring ploughing and autumn harvest."
   ],
   [
    "Food, spirit, silk, trust",
@@ -899,5 +904,18 @@
    "Leave it to the sailors",
    "Clutching the gifts, the man went ashore without a word."
   ]
- }
+ },
+ "season": [
+  "Spring",
+  "Summer",
+  "Autumn",
+  "Winter"
+ ],
+ "tod": [
+  "Dawn",
+  "Morning",
+  "Midday",
+  "Dusk",
+  "Night"
+ ]
 }

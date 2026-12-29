@@ -247,7 +247,8 @@
   "playAgain": "Yeniden yola çık",
   "shareText": "Benim bulduğum Yamatai: 【{p}】! Denizde {s} gün, karada {l} gün, metinle uyum {a}/{b}. Sen bayrağını nereye dikersin?",
   "friend": "Arkadaşın tahmini",
-  "friendT": "Gelen bayrak"
+  "friendT": "Gelen bayrak",
+  "dayN": "{n}. gün"
  },
  "dir": [
   "kuzey",
@@ -297,6 +298,10 @@
   [
    "Zaman",
    "\"Denizde on gün, karada bir ay\", yola çıkıştan başkente kadarki toplam süre sayılır. Bir gün bir dakikadır. Kırk günde, yani kırk dakikada yolculuk biter ve bayrak bulunduğunuz yere dikilir. Duraklatabilir, hızlandırabilirsiniz."
+  ],
+  [
+   "Mevsimler ve gün",
+   "Şafak, sabah, öğle, akşam ve gece bir dakikada geçer. Mevsim beş günde bir değişir: ilkbahar, yaz, sonbahar, kış. Bu hızlı akış oyuna özgüdür. Weilüe adlı eski metne göre Wa halkı yılları ilkbahar sürümü ve sonbahar hasadıyla sayardı."
   ],
   [
    "Yiyecek, güç, ipek, güven",
@@ -899,5 +904,18 @@
    "Denizcilere bırak",
    "Adam armağanlarını kucaklayıp sessizce karaya çıktı."
   ]
- }
+ },
+ "season": [
+  "İlkbahar",
+  "Yaz",
+  "Sonbahar",
+  "Kış"
+ ],
+ "tod": [
+  "Şafak",
+  "Sabah",
+  "Öğle",
+  "Akşam",
+  "Gece"
+ ]
 }

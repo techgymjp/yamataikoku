@@ -44,7 +44,7 @@ function line(pts, c, d, w) { cx.beginPath(); let up = true; for (const p of pts
 function pin(p, s, c) { const q = toS(p); if (!q.ok) return; if (!V) { cx.strokeStyle = '#efe6cf'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(q.x, q.y); cx.lineTo(q.x, q.y - 34); cx.stroke(); cx.fillStyle = c; cx.fillRect(q.x, q.y - 34, 24, 15); } if (s) ink(s, q.x, q.y + 20, 14, '#ffd9c9'); }
 function draw() {
   cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, vw, vh);
-  if (!V) { const o = toS({ x: 0, y: 0 }), k = pxs(); cx.fillStyle = '#174d70'; cx.fillRect(0, 0, vw, vh); if (flat.naturalWidth) cx.drawImage(flat, o.x, o.y, MAPW * k, MAPH * k); cx.drawImage(fog, o.x, o.y, MAPW * k, MAPH * k); }
+  if (!V) { const o = toS({ x: 0, y: 0 }), k = pxs(); cx.fillStyle = '#174d70'; cx.fillRect(0, 0, vw, vh); if (flat.naturalWidth) cx.drawImage(flat, o.x, o.y, MAPW * k, MAPH * k); cx.drawImage(fog, o.x, o.y, MAPW * k, MAPH * k); if (S && !idle) { const i = todI(tod()), s = Math.floor(season() + 1e-9) % 4; for (const c of [['rgba(255,190,200,.10)', '', 'rgba(210,110,30,.16)', 'rgba(235,242,250,.30)'][s], ['rgba(255,150,90,.18)', '', '', 'rgba(240,110,50,.24)', 'rgba(8,16,48,.50)'][i]]) if (c) { cx.fillStyle = c; cx.fillRect(0, 0, vw, vh); } } }
   if (friend) pin(friend, S && !S.over ? '' : t('friend'), '#2f6f73');
   if (!S || idle) return;
   if (S.flag) pin(S.flag, '', '#c5402c');
@@ -67,7 +67,7 @@ function draw() {
   if (!V) { const q = toS(S); cx.beginPath(); cx.arc(q.x, q.y, 10, 0, 7); cx.fillStyle = S.boat ? '#7a4a2a' : '#c5402c'; cx.fill(); cx.strokeStyle = '#fff1cf'; cx.lineWidth = 4; cx.stroke(); }
 }
 const lead = () => { const p = moving.path.pts, e = p[p.length - 1], l = Math.hypot(e.x - S.x, e.y - S.y) || 1, k = Math.min(l, view.d * .3) / l; return fight ? { x: S.x, y: S.y } : { x: S.x + (e.x - S.x) * k, y: S.y + (e.y - S.y) * k }; };   // 行く手が見えるよう少し先を映す
-let lastF = 0, acc = 0, saveT = 0, uiT = 0;
+let idleT = 0, lastF = 0, acc = 0, saveT = 0, uiT = 0;
 function frame(n) {
   requestAnimationFrame(frame); let dt = (n - lastF) / 1000; if (LITE && dt < .03) return; lastF = n; dt = Math.min(dt, .25);
   if (vw < 2) resize();
@@ -76,6 +76,7 @@ function frame(n) {
   if (moving && !paused && !ptr.size && !aim) { const k = 1 - Math.exp(-dt * 2), q = lead(); view.x += (q.x - view.x) * k; view.y += (q.y - view.y) * k; need = true; }
   if (aim) { const k = 1 - Math.exp(-dt * 4); if (moving) Object.assign(aim, lead()); for (const a of ['x', 'y', 'd']) view[a] += (aim[a] - view[a]) * k; if (Math.abs(aim.d - view.d) < aim.d * .01 && Math.hypot(aim.x - view.x, aim.y - view.y) < 2) aim = null; need = true; }
   if (V) {
+    V.season = S && !idle ? season() : (idleT += dt) / 14; V.tod = S && !idle ? tod() : .2;
     Object.assign(V.v, { x: view.x * PX, z: view.y * PX, d: view.d, yaw: view.yaw });
     if (S) { Object.assign(V.party, { x: S.x * PX, z: S.y * PX, boat: S.boat, ang: S.ang, go: !!moving && !paused, hide: idle }); }
     V.render(dt); if (moving || plan) need = need || view.d < 200;
@@ -144,7 +145,18 @@ function advance(d) {
 }
 // 波の音と嵐は海の上だけ。川の舟では鳴らさない
 const atSea = () => S.boat && !S.over && GRID[cellAt(S)] === 0;
-function ambience() { const w = atSea(); snd.loop('sea', w); snd.loop('land', !w); }
+function ambience() { // 春は鳥、夏は蝉、秋は虫、冬は静かに。夜は虫と梟
+  const w = atSea(), s = Math.floor(season() + 1e-9) % 4, n = todI(tod()) === 4, k = w ? 'sea' : s === 3 || (n && s === 0) ? 'winter' : n ? 'insect' : s === 1 ? 'cicada' : 'land';
+  for (const x of ['sea', 'land', 'cicada', 'insect', 'winter']) snd.loop(x, x === k); }
+// 一日の時刻(0 = 夜明け)と季節(五日で一つ進む)
+const SEASON = 5, tod = () => total() % 1, season = () => total() / SEASON, todI = f => f < .07 || f >= .97 ? 0 : f < .28 ? 1 : f < .5 ? 2 : f < .66 ? 3 : 4;
+let sk = '', seaS = -1; function skyHud() {
+  if (!S) return; const f = tod(), i = todI(f), s = Math.floor(season() + 1e-9) % 4, day = f < .655, k = day ? (f + .02) / .675 : (f - .655) / .345, a = Math.PI * (1 - k), k2 = `${i}${s}${total() | 0}${code}${Math.round(k * 60)}`; SCENE.s = s; SCENE.i = i; if (k2 === sk) return; sk = k2;
+  $('orb').setAttribute('transform', `translate(${50 + 38 * Math.cos(a)} ${46 - 34 * Math.sin(a)})`); $('orb').innerHTML = day ? `<circle r="8" fill="${i === 0 || i === 3 ? '#ff9a4d' : '#ffe27a'}"/>` : '<path d="M3-8a8 8 0 1 0 5 12a7 7 0 0 1-5-12z" fill="#f4efd2"/>';
+  $('dial').style.background = ['linear-gradient(#5f6f9c,#f0a67e)', 'linear-gradient(#5fa3cf,#cfe6ea)', 'linear-gradient(#3f8fca,#a9d6ea)', 'linear-gradient(#54518a,#f2824a)', 'linear-gradient(#0b1530,#26365e)'][i];
+  $('todn').textContent = L.tod[i]; $('sean').textContent = `${L.season[s]}　${t('dayN', { n: Math.min(TOTAL, (total() + 1e-9 | 0) + 1) })}`; $('sky').dataset.s = s;
+  if (s !== seaS) { if (seaS >= 0 && !S.over) toast(L.season[s]); seaS = s; ambience(); }
+}
 function daily() {
   if (atSea() && rough(total()) && Math.random() < .5) return storm();
   if (!S.boat && !S.ill && Math.random() < .07) return illness();
@@ -224,7 +236,7 @@ function visit2(id, first) {
   const k = SITES[id].k === 'h', n = k ? '' : learn('bou') || (['naniwa', 'owari', 'usa'].includes(id) ? learn('higashi') : '');
   show({ s: k ? scene('shore', PROP.boat(110, 142, .8) + at('wei', 230, 184, 1, { robe: '#3e6a52' }) + at('wei', 300, 184, 1, { beard: 1 })) : scene('village', PROP.hut(80, 156, 1) + PROP.hut(330, 158, .8) + at('man', 180, 184, 1) + at('woman', 240, 184, 1)), h: t('here2', { p: name(id) }), p: `${t(k ? 'korea' : 'village')}<p class="small">${t('nowIs', { p: now(id) })}</p><p class="small">${n}</p>`, a: [[t('enter'), done]] });
 }
-const CPSC = { kuya: () => scene('shore', PROP.boat(110, 142, .9) + at('jisai', 200, 184, 1) + at('man', 260, 182, 1) + at('wei', 330, 184, 1, { beard: 1 })), tsushima: () => scene('shore', PROP.pine(330, 130, 1) + PROP.boat(90, 142, .7) + at('man', 190, 184, 1) + at('woman', 250, 184, 1)), iki: () => scene('village', PROP.tower(330, 164, .9) + PROP.hut(80, 156, .9) + at('chief', 190, 184, 1) + at('woman', 250, 184, 1)), matsuro: () => scene('shore', at('diver', 100, 128, .9) + PROP.hut(330, 152, .8) + at('man', 210, 184, 1) + at('woman', 262, 184, 1)), ito: () => scene('village', PROP.store(330, 160, .9) + at('chief', 210, 184, 1.05) + at('spear', 270, 184, 1) + at('wei', 120, 184, 1, { box: 1, beard: 1 })), na: () => scene('village', PROP.store(70, 160, .9) + PROP.hut(330, 158, 1) + PROP.hut(250, 146, .7) + at('chief', 190, 184, 1)), fumi: () => scene('village', PROP.hut(320, 156, 1) + at('man', 120, 184, 1) + at('wei', 210, 184, 1, { scroll: 1 }) + at('wei', 262, 184, 1, { beard: 1 })) };
+const CPSC = { kuya: () => scene('shore', PROP.boat(110, 142, .9) + at('jisai', 200, 184, 1) + at('man', 260, 182, 1) + at('wei', 330, 184, 1, { beard: 1 })), tsushima: () => scene('shore', PROP.pine(330, 130, 1) + PROP.boat(90, 142, .7) + at('man', 190, 184, 1) + at('woman', 250, 184, 1)), iki: () => scene('village', PROP.tower(330, 164, .9) + PROP.hut(80, 156, .9) + at('chief', 190, 184, 1) + at('woman', 250, 184, 1)), matsuro: () => scene('shore', at('diver', 96, 121, .62) + PROP.hut(330, 152, .8) + at('man', 210, 184, 1) + at('woman', 262, 184, 1)), ito: () => scene('village', PROP.store(330, 160, .9) + at('chief', 210, 184, 1.05) + at('spear', 270, 184, 1) + at('wei', 120, 184, 1, { box: 1, beard: 1 })), na: () => scene('village', PROP.store(70, 160, .9) + PROP.hut(330, 158, 1) + PROP.hut(250, 146, .7) + at('chief', 190, 184, 1)), fumi: () => scene('village', PROP.hut(320, 156, 1) + at('man', 120, 184, 1) + at('wei', 210, 184, 1, { scroll: 1 }) + at('wei', 262, 184, 1, { beard: 1 })) };
 function checkpoint(id, i) {
   const n0 = S.cp; while (S.cp < CPS.length && S.been[CPS[S.cp]]) S.cp++; learn(id); if (id === 'ito') { learn('sotsu'); learn('tsu'); } if (id === 'kuya') S.food = Math.max(S.food, 30);
   const g = LEGS[i], m = measureLeg(g), x = (id === 'kuya' ? `<p>${t('kuyaX')}</p>` : '') + (id === 'ito' ? `<p>${t('itoX')}</p>` : '') + (n0 === S.cp ? `<p>${t('orderNote', { p: name(CPS[S.cp]) })}</p>` : '');
@@ -286,7 +298,7 @@ function report() {
 // ---- 画面
 let tt; const toast = s => { const e = $('toast'); (dlg.open ? dlg : $('stage')).append(e); e.innerHTML = s; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); };
 let hk = ''; function hud() {
-  const lf = Math.max(0, TOTAL - total()) * 60, c = `${lf / 60 | 0}:${String(Math.floor(lf % 60)).padStart(2, '0')}`; $('clock').textContent = c;
+  const lf = Math.max(0, TOTAL - total()) * 60, c = `${lf / 60 | 0}:${String(Math.floor(lf % 60)).padStart(2, '0')}`; $('clock').textContent = c; skyHud();
   const k = [S.sea.toFixed(1), S.land.toFixed(1), S.food | 0, Math.round(S.vigor), S.silk, Math.round(S.trust), code].join(); if (k === hk) return; hk = k;
   for (const [id, v, m] of [['msea', S.sea, SEA], ['mland', S.land, LAND]]) { const e = $(id); e.querySelector('b').textContent = t('of', { a: v.toFixed(1), b: m }); e.querySelector('u').style.width = Math.min(100, v / m * 100) + '%'; e.classList.toggle('over', v > m); }
   $('stats').innerHTML = [['food', S.food | 0, S.food < 6], ['vigor', Math.round(S.vigor), S.vigor < 30], ['silk', S.silk, S.silk < 2], ['trust', Math.round(S.trust), S.trust < 20]].map(([a, v, l]) => `<div class="${l ? 'low' : ''}"><dt>${t(a)}</dt><dd>${v}</dd></div>`).join('');
@@ -317,7 +329,7 @@ const VIEW = {
 };
 const F = { next: () => setPlan(CPS[S.cp]), nop: () => { plan = null; ui(); }, stop: () => { moving = null; ui(); }, flag: askFlag, report, again: () => begin(fresh()), how: () => howto(), quit: () => show({ h: t('quitQ'), p: t('quitP'), a: [[t('go'), done], [t('quitY'), () => begin(fresh())]], esc: () => dlg.close() }) };
 function ui() {
-  if (!S || idle) return; hk = ''; hud(); need = true; ambience();
+  if (!S || idle) return; hk = sk = ''; hud(); need = true; ambience();
   $('tabs').innerHTML = Object.keys(VIEW).map(k => `<button data-t="${k}" aria-selected="${k === tab}">${t('tab' + k)}</button>`).join('');
   const b = $('body'), same = b.dataset.t === tab, y = b.scrollTop; b.innerHTML = VIEW[tab](); b.dataset.t = tab; b.scrollTop = same && tab !== 'Trip' ? y : 0;
   $('pause').textContent = t(paused ? 'resume' : 'pause'); $('fast').textContent = t(fast ? 'normal' : 'fast'); $('mute').textContent = t(snd.muted ? 'unmute' : 'mute'); $('lleft').textContent = t('left'); $('here').textContent = t('here'); $('zin').ariaLabel = t('zin'); $('zout').ariaLabel = t('zout'); cv.ariaLabel = t('mapAria'); $('msea').querySelector('span').textContent = t('sea'); $('mland').querySelector('span').textContent = t('land'); $('veil').hidden = !paused; $('veil').textContent = t('paused'); $('pause').hidden = $('fast').hidden = !!S.over;
@@ -331,7 +343,7 @@ function setFlags() { if (V) V.setFlags([...(S?.flag ? [S.flag] : []), ...(frien
 
 function begin(s) {
   S = s; idle = false; moving = plan = pending = fight = null; paused = fast = false; tab = 'Trip'; if (dlg.open) dlg.close(); if (V) { V.foe = null; V.storm = false; }
-  $('title').hidden = true; for (const i of ['hud', 'tools', 'panel']) $(i).hidden = false; resetFog(); sight(); sites(); setFlags(); view.yaw = 0; look(S, 42, true); resize(); snd.loop('bgm', true); save(); ui();
+  $('title').hidden = true; seaS = -1; for (const i of ['hud', 'tools', 'panel', 'sky']) $(i).hidden = false; resetFog(); sight(); sites(); setFlags(); view.yaw = 0; look(S, 42, true); resize(); snd.loop('bgm', true); save(); ui();
   if (S.over) report();
   else if (!S.run) show({ s: scene('shore', PROP.boat(100, 142, .9) + at('wei', 190, 184, 1.05, { box: 1, beard: 1 }) + at('wei', 240, 184, .95, { scroll: 1, robe: '#3a4f7a' }) + at('wei', 288, 184, .95, { robe: '#3e6a52' }) + at('guard', 336, 184, .98)), h: t('openT'), o: TEXT.shishi.o, p: `${t('openP')}<p>${t('openP2')}</p>`, a: [[t('depart'), () => { S.run = 1; done(); }]] });
 }
@@ -342,7 +354,7 @@ function title() {
 async function boot() {
   await setLang(detect()).catch(() => setLang('ja')); $('name').textContent = t('title'); $('title').className = /^(ja|zh-Hant)$/.test(code) ? 'tate' : 'yoko';
   $('lang').innerHTML = Object.entries(LANGS).map(([k, n]) => `<option value="${k}"${k === code ? ' selected' : ''} lang="${k}">${n}</option>`).join(''); $('lang').onchange = async e => { await setLang(e.target.value, true); title(); };
-  const size = LITE ? 705e3 : 2080e3, audio = 10; let got = 0, a = 0; const show_ = () => { const p = Math.min(1, got / size * .75 + a / audio * .25); $('ld').style.width = p * 100 + '%'; $('ldt').textContent = `${t('loading')} ${Math.round(p * 100)}%`; }; show_();
+  const size = LITE ? 705e3 : 2080e3, audio = snd.NAMES.length; let got = 0, a = 0; const show_ = () => { const p = Math.min(1, got / size * .75 + a / audio * .25); $('ld').style.width = p * 100 + '%'; $('ldt').textContent = `${t('loading')} ${Math.round(p * 100)}%`; }; show_();
   const terr = (async () => { const r = await fetch(`assets/terrain-${LITE ? 's' : 'l'}.png`); if (!r.ok) throw Error('terrain'); const rd = r.body.getReader(), ch = []; for (;;) { const { done: d, value } = await rd.read(); if (d) break; ch.push(value); got += value.length; show_(); } return new Blob(ch, { type: 'image/png' }); })();
   try {
     const [blob] = await Promise.all([terr, snd.loadAudio(() => { a++; show_(); }), document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : 0]);
@@ -350,6 +362,7 @@ async function boot() {
   } catch (e) { console.error(e); $('ldt').textContent = t('loadfail'); return; }
   $('gl').addEventListener('webglcontextlost', () => location.reload());
   resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); $('load').hidden = true; $('menu').hidden = false; title(); requestAnimationFrame(frame);
-  if (location.hash === '#test') window.G = { snd, get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };
+  { const l = SCENES(), nx = () => { const u = l.shift(); if (u) { const i = new Image(); i.onload = i.onerror = nx; i.src = u; } }; nx(); nx(); }   // 情景の絵を先に取り寄せておく
+  if (location.hash === '#test') window.G = { snd, EVENTS, JISAI_END, CPSC, ui, sites, get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };
 }
 boot();

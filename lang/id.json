@@ -247,7 +247,8 @@
   "playAgain": "Berangkat lagi",
   "shareText": "Yamatai temuanku ada di 【{p}】! Laut {s} hari, darat {l} hari, cocok dengan naskah {a}/{b}. Kalau kamu, di mana benderamu?",
   "friend": "Dugaan teman",
-  "friendT": "Bendera kiriman"
+  "friendT": "Bendera kiriman",
+  "dayN": "Hari {n}"
  },
  "dir": [
   "utara",
@@ -297,6 +298,10 @@
   [
    "Waktu",
    "\"10 hari lewat laut, 1 bulan lewat darat\" dianggap seluruh jadwal dari berangkat hingga ibu kota. Satu hari satu menit. Setelah 40 hari, yaitu 40 menit, perjalanan berakhir dan bendera ditancapkan di tempatmu saat itu. Ada jeda dan percepatan."
+  ],
+  [
+   "Musim dan hari",
+   "Fajar, pagi, siang, senja, dan malam berputar dalam satu menit. Musim berganti tiap lima hari: semi, panas, gugur, dingin. Musim yang cepat ini hanya rekaan permainan. Menurut Weilüe, orang Wa menghitung tahun dari bajak musim semi dan panen musim gugur."
   ],
   [
    "Bekal, tenaga, sutra, percaya",
@@ -899,5 +904,18 @@
    "Serahkan pada para pelaut",
    "Lelaki itu memeluk hadiahnya dan naik ke darat tanpa sepatah kata."
   ]
- }
+ },
+ "season": [
+  "Semi",
+  "Panas",
+  "Gugur",
+  "Dingin"
+ ],
+ "tod": [
+  "Fajar",
+  "Pagi",
+  "Siang",
+  "Senja",
+  "Malam"
+ ]
 }

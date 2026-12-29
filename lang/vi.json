@@ -247,7 +247,8 @@
   "playAgain": "Lên đường lần nữa",
   "shareText": "Yamatai tôi tìm ra nằm ở 【{p}】! Đường thủy {s} ngày, đường bộ {l} ngày, khớp nguyên văn {a}/{b}. Còn bạn sẽ cắm cờ ở đâu?",
   "friend": "Phỏng đoán của bạn bè",
-  "friendT": "Lá cờ gửi đến"
+  "friendT": "Lá cờ gửi đến",
+  "dayN": "Ngày {n}"
  },
  "dir": [
   "bắc",
@@ -297,6 +298,10 @@
   [
    "Thời gian",
    "\"Đường thủy 10 ngày, đường bộ 1 tháng\" được hiểu là toàn bộ lịch trình từ lúc xuất phát đến kinh đô. Một ngày là một phút. Sau 40 ngày, tức 40 phút, hành trình kết thúc và cờ được cắm nơi bạn đang đứng. Có thể tạm dừng và tua nhanh."
+  ],
+  [
+   "Bốn mùa và một ngày",
+   "Bình minh, sáng, trưa, chiều tối và đêm trôi qua trong một phút. Cứ năm ngày lại đổi mùa: xuân, hạ, thu, đông. Mùa trôi nhanh là để trò chơi thêm đẹp. Sách Ngụy lược chép rằng người Oa tính năm theo cày xuân và gặt thu."
   ],
   [
    "Lương · Sức · Lụa · Tín",
@@ -899,5 +904,18 @@
    "Để thủy thủ lo liệu",
    "Người ấy ôm lễ vật, lặng lẽ lên bờ."
   ]
- }
+ },
+ "season": [
+  "Xuân",
+  "Hạ",
+  "Thu",
+  "Đông"
+ ],
+ "tod": [
+  "Bình minh",
+  "Sáng",
+  "Trưa",
+  "Chiều tối",
+  "Đêm"
+ ]
 }

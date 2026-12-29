@@ -36,6 +36,22 @@ def chirp(f,df,d,at,v): x=t(d); wrap(land,np.sin(2*np.pi*(f*x+df*x*x))*np.sin(np
 for a,f in ((1.2,2900),(1.5,3300),(1.75,2900),(5.1,2300),(5.5,2500),(8.6,3500),(8.8,3500),(9.0,3700),(10.4,2400)): chirp(f,900,.16,a,.55)
 for a in (3.1,3.6,7.2): chirp(1500,-160,.34,a,.3)
 land+=np.sin(2*np.pi*4200*T)*(np.sin(2*np.pi*22*T)>0)*.05*np.clip(np.sin(2*np.pi*T/3),0,1); save('land',land,'56k',1)
+# 夏: 蝉(ミーンミンミン)。秋と夜: 鈴虫とこおろぎ。冬と春の夜: 遠い梟と小鳥
+c=np.zeros(len(T))
+def semi(at,f,v):
+    for k,(o,d) in enumerate(((0,1.1),(1.2,.34),(1.6,.34),(2.0,.34),(2.4,.34),(2.8,1.0))):
+        x=t(d); e=np.minimum(1,x/.05)*np.minimum(1,(d-x)/.18)*(.6+.4*np.sin(2*np.pi*94*x)); wrap(c,sum(np.sin(2*np.pi*f*h*x*(1-.012*x))*a for h,a in((1,1),(1.31,.5),(.74,.35)))*e*v,at+o)
+semi(.3,3600,.5); semi(5.9,3420,.32); semi(8.2,3750,.18); save('cicada',c,'56k',1)
+c=np.zeros(len(T))
+for a in np.arange(.2,12,1.5):
+    x=t(1.1); wrap(c,np.sin(2*np.pi*4100*x)*np.sin(np.pi*x/1.1)*(np.sin(2*np.pi*13*x)>-.2)*.4,a)
+for a in np.arange(.7,12,2.0):
+    for k in range(4): x=t(.09); wrap(c,np.sin(2*np.pi*3100*x)*np.sin(np.pi*x/.09)*.25,a+k*.13)
+save('insect',c,'56k',1)
+c=np.zeros(len(T))
+for a,f,d,v in ((1.5,330,.32,.7),(2.0,330,.22,.6),(2.4,300,.6,.8),(8.0,330,.32,.35),(8.5,330,.22,.3),(8.9,300,.6,.4)): x=t(d); wrap(c,(np.sin(2*np.pi*f*x)+.2*np.sin(4*np.pi*f*x))*np.sin(np.pi*x/d)*v,a)
+for a in (5.2,5.45,10.6): x=t(.09); wrap(c,np.sin(2*np.pi*(5200*x-6000*x*x))*np.sin(np.pi*x/.09)*.16,a)
+save('winter',c,'56k',1)
 # 曲: 琴と笛(五音)
 B=.72; N=64; L=B*N; bgm=np.zeros(int(SR*L)); sc={'D':146.83,'E':164.81,'G':196,'A':220,'B':246.94,'d':293.66,'e':329.63,'g':392,'a':440,'b':493.88}
 for i,k in enumerate('D.A.d.e.d.A...G.E.A.B.d...B.A.E.D.A.d.g.e.d.B.A...G.A.B.d.A...D.'[:N]):
