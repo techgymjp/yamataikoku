@@ -3,7 +3,7 @@
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_people import *
 import render_people as RP
-PITCH = 34; TMP = os.environ.get('OUT', '/tmp') + '/map'; os.makedirs(TMP, exist_ok=True)
+PITCH = 34; DEN = 1; TMP = os.environ.get('OUT', '/tmp') + '/map'; os.makedirs(TMP, exist_ok=True)
 def scene(): 
     bpy.ops.wm.read_factory_settings(use_empty=True); return bpy.context.scene
 def shoot(name, W0, W1, Z0, Z1, px, smp=48, shadow=True):
@@ -47,7 +47,7 @@ def rng_(s): RP.rng = np.random.default_rng(s); globals()['rng'] = RP.rng
 # ---------- 建物 ----------
 def thatch(c, R, H, n, m, ridge=0, eave=.0, r0=.02):
     """茅葺き。ridge は棟の長さの半分"""
-    a = rng.uniform(0, 6.28, n); t0 = rng.random(n) ** .6; S = []; L_ = .26
+    n *= DEN; r0 /= DEN ** .5; a = rng.uniform(0, 6.28, n); t0 = rng.random(n) ** (.6 if DEN == 1 else .8) * (1 if DEN == 1 else rng.choice([1, .9, .8, .7, .6, .5, .4, .3, .2], n)); S = []; L_ = .26
     for A, T in zip(a, t0):
         o = []
         for q in np.linspace(0, 1, 4): t = min(1.04, T + q * L_); rr = R * t * (1 + .02 * math.sin(A * 9)); x = math.cos(A) * rr; y = math.sin(A) * rr; x += ridge * math.copysign(min(1, abs(math.cos(A)) * 2.5), math.cos(A)) * (1 - t * .25); o.append((c[0] + x, c[1] + y, c[2] + H * (1 - t) ** 1.0 + .05 + .06 * (1 - q) - (.10 * max(0, t - .9) * 5)))
@@ -60,7 +60,7 @@ def hut(x, y, s=1., a=0., seed=0):
     d = V3(math.cos(a), math.sin(a), 0); e = np.cross(V3(0, 0, 1), d); p = V3(x, y, .1) + d * R * .92; M = np.stack([d, e, V3(0, 0, 1)], 1); T = lambda b: (((b[0]) @ M.T) + p, b[1])
     mesh('door', *T(box((0.02, 0, .62), (.55, .48, .62))), mat('dark', (.012, .009, .007), 1), smooth=False); 
     for sg in (1, -1): mesh('jamb', *T(box((.58, sg * .52, .68), (.07, .07, .72))), wood_mat(), smooth=False)
-    S = [[p + d * (.62 - .9 * abs(w)) * 1 + e * (w * .95) + V3(0, 0, 1.75 - abs(w) * 1.0 - q_ * .05) + d * (q_ * -.9) for q_ in np.linspace(0, 1, 3)] for w in rng.uniform(-1, 1, 700)]; strands(S, .022, th, .7)
+    S = [[p + d * (.62 - .9 * abs(w)) * 1 + e * (w * .95) + V3(0, 0, 1.75 - abs(w) * 1.0 - q_ * .05) + d * (q_ * -.9) for q_ in np.linspace(0, 1, 3)] for w in rng.uniform(-1, 1, 700 * DEN)]; strands(S, .022 / DEN ** .5, th, .7)
     for z in (.93, .99): mesh('cap', *tube(spline([(x - .75 * s, y, .28 + H * z), (x, y, .34 + H * z), (x + .75 * s, y, .28 + H * z)], 12), .14 * s, 8), ST('#6d5a3a'))
 def posts(x, y, xs, ys, h, r, m): 
     for i in xs:
@@ -69,8 +69,8 @@ def gable(x, y, z, L_, W_, H_, th, a=0):
     """切妻の屋根。棟の端に千木"""
     c, s = math.cos(a), math.sin(a); R_ = np.array([(c, -s, 0), (s, c, 0), (0, 0, 1)]); q = V3(x, y, z); S = []
     for sg in (1, -1):
-        for _ in range(int(900 * L_)): u = rng.uniform(-1, 1); t = rng.random() ** .7; ex = 1 + .10 * (1 - t); S.append([R_ @ V3(u * L_ * ex, sg * W_ * min(1.05, t + k * .3), H_ * (1 - min(1.05, t + k * .3)) + .05) + q for k in (0, .5, 1)])
-    strands(S, .024, th, .7); v = np.array([(sx * L_, sy * W_, 0) for sx in (-1, 1) for sy in (-1, 1)] + [(-L_ * 1.06, 0, H_), (L_ * 1.06, 0, H_)], float) @ R_.T + q; mesh('roof', v, [(0, 4, 5, 2), (1, 3, 5, 4), (0, 1, 4), (2, 5, 3)], mat('u', hx('#5f4c2e'), 1), smooth=False); w = wood_mat('#7a5a38')
+        for _ in range(int(900 * L_) * DEN): u = rng.uniform(-1, 1); t = rng.random() ** .7; ex = 1 + .10 * (1 - t); S.append([R_ @ V3(u * L_ * ex, sg * W_ * min(1.05, t + k * .3), H_ * (1 - min(1.05, t + k * .3)) + .05) + q for k in (0, .5, 1)])
+    strands(S, .024 / DEN ** .5, th, .7); v = np.array([(sx * L_, sy * W_, 0) for sx in (-1, 1) for sy in (-1, 1)] + [(-L_ * 1.06, 0, H_), (L_ * 1.06, 0, H_)], float) @ R_.T + q; mesh('roof', v, [(0, 4, 5, 2), (1, 3, 5, 4), (0, 1, 4), (2, 5, 3)], mat('u', hx('#5f4c2e'), 1), smooth=False); w = wood_mat('#7a5a38')
     for sx in (-1, 1):
         for sy in (-1, 1): mesh('chigi', *tube([R_ @ V3(sx * L_ * 1.04, sy * W_ * .3, H_ * .72) + q, R_ @ V3(sx * L_ * 1.10, -sy * W_ * .20, H_ * 1.25) + q], .06, 6), w)
     mesh('ridge', *tube([R_ @ V3(-L_ * 1.08, 0, H_ + .08) + q, R_ @ V3(L_ * 1.08, 0, H_ + .08) + q], .13, 8), ST('#6d5a3a'))
@@ -249,11 +249,31 @@ def forest(s):
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; b = wd.node_tree.nodes['Background']; b.inputs[0].default_value = (.78, .88, .95, 1); b.inputs[1].default_value = 1.1
     r = sc.render; r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 12 if QUICK else 40; sc.cycles.use_denoising = True; sc.cycles.transparent_max_bounces = 16; r.resolution_x, r.resolution_y = (600, 300) if QUICK else (1200, 600); r.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .75; sc.cycles_curves.shape = 'RIBBONS'
     r.filepath = f'{TMP}/bg_forest{s}.png'; bpy.ops.render.render(write_still=True); Image.open(r.filepath).convert('RGB').save(f'{TMP}/bg_forest{s}.webp' if QUICK else f'{ROOT}/assets/scene/bg_forest{s}.webp', quality=74, method=6)
+def prop(k):
+    """情景に並べる家・倉・楼・松・塚を、低い目の高さから写す。大きさは js/scenes.js の今の幅に合わせる"""
+    global PITCH, DEN; PITCH = 9; DEN = 7; rng_(77)
+    if k == 'pine': tree('pine', (.040, .085, .026), 33); B = (-4.6, 4.6, -.8, 10.8)
+    else:
+        scene()
+        if k == 'hut': hut(0, 0, 1., -1.25, 2); B = (-4, 4, -1, 5.2)
+        if k == 'store': store(0, 0, .28, 1.); B = (-4.5, 4.5, -1.2, 7.5)
+        if k == 'tower': tower(0, 0, 1.); B = (-3.5, 3.5, -1, 11)
+        if k == 'mound':
+            R, H = 4.6, 2.5; X, Y = np.meshgrid(np.linspace(-1, 1, 120), np.linspace(-1, 1, 120)); q = np.clip(np.sqrt(X * X + Y * Y), 0, 1); z = H * (1 - q ** 2.6) + .05 * np.sin(X * 9 + Y * 4) * (1 - q); W = 120; i = (np.arange(119)[:, None] * W + np.arange(119)[None]).ravel(); mesh('m', np.stack([X * R, Y * R, z - .03], -1).reshape(-1, 3), np.stack([i, i + 1, i + W + 1, i + W], 1), mat('soil', hx('#5c4a30'), 1, [(4, .08, (1, 1, 1))], var=.4, scale=1.5))
+            S = []; n = 60000; a = rng.uniform(0, 6.28, n); r = np.sqrt(rng.random(n)) * .985
+            for A, r_ in zip(a, r): x, y = math.cos(A) * r_, math.sin(A) * r_; h = rng.uniform(.10, .26); dx, dy = rng.normal(0, .07, 2); z = H * (1 - r_ ** 2.6) + .05 * math.sin(x * 9 + y * 4) * (1 - r_) - .04; S.append([(x * R + dx * t * t, y * R + dy * t * t, z + h * t) for t in (0, .5, 1)])
+            strands(S, .009, leaf((.115, .165, .040), .6, 1.1, .3), .1); B = (-5.4, 5.4, -1.2, 3.6)
+    shoot('prop_' + k, *B, 46 if k in ('pine', 'tower') else 62, smp=20 if QUICK else 90, shadow=False)
+    im = Image.open(f'{TMP}/prop_{k}.png'); x0, y0, x1, y1 = im.getchannel('A').point(lambda a: 255 * (a > 8)).getbbox(); im = im.crop((x0, y0, x1, y1))
+    if QUICK: return
+    p = f'{ROOT}/js/scenes.js'; t = open(p).read(); i = t.index('{'); j = t.rindex('}') + 1; d = json.loads(t[i:j]); w = dict(hut=95.4, store=105, tower=62, pine=78, mound=128)[k]; h = w * im.height / im.width
+    d[k] = [round(-w / 2, 1), round(-h * .965, 1), round(w, 1), round(h, 1)]; open(p, 'w').write(t[:i] + json.dumps(d, separators=(',', ':')) + t[j:]); im.save(f'{ROOT}/assets/scene/{k}.webp', quality=84, method=6)
+for k in ('hut', 'store', 'tower', 'pine', 'mound'): JOB['prop_' + k] = (lambda k=k: prop(k), 0)
 for i in range(4): JOB[f'bg_forest{i}'] = (lambda i=i: forest(i), 0)
 def pack():
     """透明な縁を落とし、棚に並べて一枚にする"""
     I = []
-    for k in [x for x in JOB if x not in 'be' and x[:3] != 'bg_'] + [f'{x}{i}' for x in 'be' for i in range(5)]:
+    for k in [x for x in JOB if x not in 'be' and x[:3] != 'bg_' and x[:5] != 'prop_'] + [f'{x}{i}' for x in 'be' for i in range(5)]:
         p = f'{TMP}/{k}.png'; 
         if not os.path.exists(p): print('なし', k); continue
         W0, W1, Z0, Z1, px = json.load(open(p[:-3] + 'json')); im = Image.open(p); b = im.getchannel('A').point(lambda a: 255 * (a > 6)).getbbox(); im = im.crop(b); I.append((k, im, -W0 * px - b[0], Z1 * px - b[1], px))

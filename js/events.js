@@ -19,9 +19,9 @@ const EVENTS = [
     a:[{m:'i',e:{food:4,vigor:9}},{m:'bu',e:{food:5,vigor:-2}}]},
   {id:'gyuba',w:'land',t:'gyuba',s:()=>scene('forest',at('man',120,178,.95,{pose:'carry'})+at('man',190,180,.95)+at('wei',280,180,.95)),
     a:[{e:{days:.5,vigor:4,trust:3}},{e:{silk:-1,vigor:7,trust:4}}]},
-  {id:'san',w:'land',t:'sanbutsu',s:()=>scene('forest',PROP.pine(70,170,1.2)+at('man',170,178,.95,{pose:'give'})+'<path d="M184 117l7 3 2 7-5 4h-8l-3-6z" fill="#9c2f20"/><path d="M184 117l7 3-6 4-8 1z" fill="#cf5a43"/>'+at('wei',270,180,.95,{scroll:1})),
+  {id:'san',w:'land',t:'sanbutsu',s:()=>scene('forest',PROP.pine(70,170,1.2)+at('man',170,178,.95,{pose:'give'})+'<path d="M184 109l7 3 2 7-5 4h-8l-3-6z" fill="#9c2f20"/><path d="M184 109l7 3-6 4-8 1z" fill="#cf5a43"/>'+at('wei',270,180,.95,{scroll:1})),
     a:[{m:'sho',e:{vigor:2,trust:2}},{e:{silk:-1,trust:6}}]},
-  {id:'nusumi',w:'land',t:'ho',s:()=>scene('village',PROP.hut(80,160,.9)+at('man',200,182,.95,{pose:'give'})+'<path d="M190 132h20v13h-20z" fill="#7a3f86"/>'+at('wei',280,184,.95,{beard:1})),
+  {id:'nusumi',w:'land',t:'ho',s:()=>scene('village',PROP.hut(80,160,.9)+at('man',200,182,.95,{pose:'give'})+'<path d="M204 114.5l14-3 7 3.2-13 4z" fill="#a2688f"/><path d="M204 114.5l8 4.2v6l-8-4.400z" fill="#6d3a62"/><path d="M212 118.700l13-4v5.600l-13 4.400z" fill="#7f4672"/><path d="M212 120.700l13-4.100M212 122.700l13-4.2" stroke="#5b2f52" stroke-width=".6"/>'+at('wei',280,184,.95,{beard:1})),
     a:[{e:{trust:9}},{e:{silk:1,trust:1}}]},
   // 里の風俗
   {id:'koromo',w:'town',t:'koromo',s:()=>scene('village',PROP.hut(70,156,.9)+at('woman',160,184,1)+at('man',220,184,1)+at('wei',310,184,.95,{scroll:1})),
