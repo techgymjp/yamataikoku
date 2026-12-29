@@ -296,7 +296,8 @@ function report() {
 }
 
 // ---- 画面
-let tt; const toast = s => { const e = $('toast'); (dlg.open ? dlg : $('stage')).append(e); e.innerHTML = s; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); };
+let tt; const TO = $('toast'), toast = s => { const e = TO; (dlg.open ? dlg : $('stage')).append(e);   // 対話の書きかえで外れても失わないよう、枠を握っておく
+  e.innerHTML = s; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); };
 let hk = ''; function hud() {
   const lf = Math.max(0, TOTAL - total()) * 60, c = `${lf / 60 | 0}:${String(Math.floor(lf % 60)).padStart(2, '0')}`; $('clock').textContent = c; skyHud();
   const k = [S.sea.toFixed(1), S.land.toFixed(1), S.food | 0, Math.round(S.vigor), S.silk, Math.round(S.trust), code].join(); if (k === hk) return; hk = k;
