@@ -1,7 +1,7 @@
 // 音。始まる前にすべて読み込み、復号まで済ませる。
 const LOOP = { bgm: 46.08, sea: 12, land: 12, cicada: 12, insect: 12, winter: 12, war: 6.4 };
-export const NAMES = ['bgm', 'sea', 'land', 'cicada', 'insect', 'winter', 'war', 'hit', 'hurt', 'tap', 'arrive', 'flag', 'storm'];
-const VOL = { bgm: .34, sea: .4, land: .16, cicada: .1, insect: .12, winter: .14, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7 };
+export const NAMES = ['bgm', 'sea', 'land', 'cicada', 'insect', 'winter', 'war', 'hit', 'hurt', 'tap', 'arrive', 'flag', 'storm', 'swing', 'block', 'bow', 'warn'];
+const VOL = { bgm: .34, sea: .4, land: .16, cicada: .1, insect: .12, winter: .14, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7, swing: .35, block: .5, bow: .4, warn: .28 };
 let ac, master, buf = {}, on = {}; export let muted = false;
 export async function loadAudio(step) {
   const C = window.AudioContext || window.webkitAudioContext; if (!C) { NAMES.forEach(step); return; }

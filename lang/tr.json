@@ -90,7 +90,6 @@
   "li": "{n} li'den fazla",
   "liX": "{n} li",
   "km": "yaklaşık {n} km",
-  "perLi": "1 li ≈ {n} m",
   "orderNote": "Kayıttaki sıraya göre önce buradan geçilir: {p}.",
   "arrived": "Vardınız: {p}",
   "here2": "Burası: {p}",
@@ -110,7 +109,7 @@
   "openP2": "Önce kayıtta geçen yedi ülkeyi sırayla dolaşın. Yolculuk kırk gün sürer. Bir gün bir dakikada geçer.",
   "p2T": "Geriye 1300 li'den fazla",
   "p2P": "Eyaletten Fumi'ye 10.700 li'den, kraliçenin ülkesine 12.000 li'den fazla. Geriye 1300 li'den biraz fazlası kalıyor.",
-  "p2A": "Yolda ölçülen li ile: yaklaşık {n} km",
+  "p2A": "Kısa li ile (1 li yaklaşık 70–100 m): yaklaşık 90–130 km",
   "p2B": "Wei'nin resmî li'si ile: yaklaşık 560 km",
   "p2C": "Hangi li ile yazıldı? Güney gerçekten güney mi? Buradan sonra özgürce gezin ve başkent dediğiniz yere bayrak dikin.",
   "p2Go": "Kraliçenin başkentini ara",
@@ -135,7 +134,7 @@
   "readLock": "Fumi'ye varınca kalan 1300 li'nin nasıl okunacağını seçip başkentin olabileceği alanı haritaya çizebilirsiniz.",
   "readP": "Seçtiğiniz okumaya göre başkentin olabileceği alan haritada altın renginde çizilir.",
   "rDist": "Uzaklık",
-  "rLi": "Yolda ölçülen li ile say (yaklaşık {n} km)",
+  "rLi": "Kısa li ile say (1 li yaklaşık 70–100 m; yaklaşık 90–130 km)",
   "rWei": "Wei'nin resmî li'si ile say (yaklaşık 560 km)",
   "rDay": "Kalan kara günlerinde yürünebilen yere kadar",
   "rDir": "Yön",
@@ -190,16 +189,7 @@
   "fPayR": "Haydutlar ipeği kapışa kapışa uzaklaştı.",
   "fRunOk": "Yükü koruyarak kaçmayı başardınız.",
   "fRunNg": "Yetiştiler. Savaşmaktan başka çare yok.",
-  "fRound": "Düşmanı izleyip karşılığını seçin",
-  "fCharge": "Düşman kılıç savurarak dosdoğru üstünüze geliyor",
-  "fArrow": "Düşman yaylarını geriyor, ok yağdıracak",
-  "fWait": "Düşman durdu, bir araya toplanıp sıradaki hamleyi konuşuyor",
-  "fSpear": "Mızrak uzat",
-  "fShield": "Kalkan diz",
-  "fBow": "Ok at",
   "fGood": "Tam isabet",
-  "fBad": "Oyuna geldiniz",
-  "fLate": "Siz duraksarken darbe indi",
   "fFoe": "Düşman gücü",
   "fWinT": "Düşman püskürtüldü",
   "fWinP": "Haydutlar yüklerini atıp dağıldı. Muhafız başı soluklanıp güldü.",
@@ -248,7 +238,26 @@
   "shareText": "Benim bulduğum Yamatai: 【{p}】! Denizde {s} gün, karada {l} gün, metinle uyum {a}/{b}. Sen bayrağını nereye dikersin?",
   "friend": "Arkadaşın tahmini",
   "friendT": "Gelen bayrak",
-  "dayN": "{n}. gün"
+  "dayN": "{n}. gün",
+  "fAtk": "Hamle",
+  "fGrd": "Kalkan",
+  "fVol": "Ok desteği",
+  "fTip": "Haydut kılıcını kaldırınca kalkanla karşılayın ya da geri çekilin. Açık verince mızrakla vurun.",
+  "expLi": "Kısa li ile (1 li yaklaşık 70–100 m): yaklaşık {a}–{b} km",
+  "shortNote": "Yaklaşık 70–100 m’lik \"kısa li\" ile sayılınca bütün yol ortalamada oldukça iyi tutar. Ito–Na gibi bazı bölümler ise tutmaz.",
+  "dirT": "Ne yana gideceksiniz?",
+  "d1": "Güneye",
+  "d1s": "Kayıttaki gibi, Tsukushi ovasına",
+  "d2": "Daha güneye",
+  "d2s": "Karadaki günlere güvenip Hyuga’ya",
+  "d3": "Yürüyerek doğuya",
+  "d3s": "\"Güney\"i \"doğu\"nun yanlışı sayıp Buzen’e",
+  "d4": "Denizden doğuya",
+  "d4s": "Denizdeki günlere güvenip Yamato’ya",
+  "d5": "Haritadan kendim seçerim",
+  "zukT": "Bayrak atlası",
+  "zukN": "Bayrak dikilen yerler: {n}/{m}",
+  "zukC": "Bayrak: {n}"
  },
  "dir": [
   "kuzey",
@@ -309,7 +318,7 @@
   ],
   [
    "Fırtına ve haydutlar",
-   "Denizde fırtına ve korsanlar, karada haydutlar çıkar. Saldırıya mızrakla, oka kalkanla, durakladıklarında yayla karşılık verin. Metinde \"hırsızlık yapmazlar\" denir; haydutlar oyunun kurgusudur."
+   "Denizde fırtına ve korsanlar, karada haydutlar çıkar. Haydut kılıcını kaldırınca kalkanla karşılayın ya da geri çekilin. Açık verince mızrakla vurun. Metinde \"hırsızlık yapmazlar\" denir; haydutlar oyunun kurgusudur."
   ],
   [
    "Toprakları inceleme",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Kontroller",
-  "Gideceğiniz yere tıklayın. Sürükleyerek haritayı kaydırın, tekerlekle yaklaştırın, sağ tuşla sürükleyip döndürün. Ok tuşları, + ve − tuşları ile Enter da kullanılır."
+  "Gideceğiniz yere tıklayın. Sürükleyerek haritayı kaydırın, tekerlekle yaklaştırın, sağ tuşla sürükleyip döndürün. Ok tuşları, + ve − tuşları ile Enter da kullanılır. Dövüşte sol ve sağ ok tuşlarıyla hareket edin; Z hamle, X kalkan, C ok desteği."
  ],
  "text": {
   "jo": [

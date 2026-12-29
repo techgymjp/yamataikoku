@@ -90,7 +90,6 @@
   "li": "{n} li lebih",
   "liX": "{n} li",
   "km": "sekitar {n} km",
-  "perLi": "1 li sekitar {n} m",
   "orderNote": "Menurut urutan catatan, lewati {p} lebih dulu.",
   "arrived": "Tiba di {p}",
   "here2": "Inilah {p}",
@@ -110,7 +109,7 @@
   "openP2": "Pertama, susuri berurutan tujuh negeri dalam catatan. Perjalanan 40 hari, dan satu hari berlalu dalam satu menit.",
   "p2T": "Tersisa 1.300 li lebih",
   "p2P": "Dari komanderi ke Fumi 10.700 li lebih, ke negeri ratu 12.000 li lebih. Sisanya 1.300 li lebih.",
-  "p2A": "Dengan li terukur di jalan: sekitar {n} km",
+  "p2A": "Dalam li pendek (1 li sekitar 70–100 m): sekitar 90–130 km",
   "p2B": "Dengan li resmi Wei: sekitar 560 km",
   "p2C": "Li mana yang dipakai penulisnya? Apakah selatan benar-benar selatan? Mulai sini berjalanlah bebas dan tancapkan bendera di tempat yang kamu anggap ibu kota.",
   "p2Go": "Cari ibu kota ratu",
@@ -135,7 +134,7 @@
   "readLock": "Setelah tiba di Fumi, kamu bisa memilih tafsir sisa 1.300 li dan menggambar kisaran letak ibu kota di peta.",
   "readP": "Gambar dengan warna emas di peta kisaran letak ibu kota menurut tafsir pilihanmu.",
   "rDist": "Jarak",
-  "rLi": "Hitung dengan li terukur (sekitar {n} km)",
+  "rLi": "Hitung dengan li pendek (1 li sekitar 70–100 m; sekitar 90–130 km)",
   "rWei": "Hitung dengan li resmi Wei (sekitar 560 km)",
   "rDay": "Sejauh yang terjangkau dalam sisa hari darat",
   "rDir": "Arah",
@@ -190,16 +189,7 @@
   "fPayR": "Para penjahat pergi sambil berebut sutra.",
   "fRunOk": "Lolos dengan muatan utuh.",
   "fRunNg": "Terkejar. Terpaksa bertarung.",
-  "fRound": "Amati gerak lawan, pilih tanggapan",
-  "fCharge": "Penjahat mengayunkan bilah dan menyerbu lurus",
-  "fArrow": "Penjahat menarik busur, hendak menghujani panah",
-  "fWait": "Penjahat berhenti, bergerombol merundingkan siasat",
-  "fSpear": "Tusuk tombak",
-  "fShield": "Jajarkan perisai",
-  "fBow": "Lepas panah",
   "fGood": "Kena telak",
-  "fBad": "Terkecoh",
-  "fLate": "Diserang saat masih ragu",
   "fFoe": "Semangat lawan",
   "fWinT": "Penjahat dipukul mundur",
   "fWinP": "Para penjahat membuang barang dan kabur tercerai-berai. Kapten menarik napas lalu tertawa.",
@@ -248,7 +238,26 @@
   "shareText": "Yamatai temuanku ada di 【{p}】! Laut {s} hari, darat {l} hari, cocok dengan naskah {a}/{b}. Kalau kamu, di mana benderamu?",
   "friend": "Dugaan teman",
   "friendT": "Bendera kiriman",
-  "dayN": "Hari {n}"
+  "dayN": "Hari {n}",
+  "fAtk": "Tusuk",
+  "fGrd": "Perisai",
+  "fVol": "Bantuan panah",
+  "fTip": "Saat perampok mengangkat pedang, tangkis dengan perisai atau mundur. Tusuk dengan tombak begitu ada celah.",
+  "expLi": "Dalam li pendek (1 li sekitar 70–100 m): sekitar {a}–{b} km",
+  "shortNote": "Dihitung dengan \"li pendek\" sekitar 70–100 m, seluruh perjalanan cukup cocok secara rata-rata. Beberapa ruas, seperti Ito ke Na, tetap tidak cocok.",
+  "dirT": "Ke arah mana Anda pergi?",
+  "d1": "Ke selatan",
+  "d1s": "Sesuai catatan, ke dataran Tsukushi",
+  "d2": "Lebih jauh ke selatan",
+  "d2s": "Percaya jumlah hari di darat, ke Hyuga",
+  "d3": "Ke timur berjalan kaki",
+  "d3s": "Membaca \"selatan\" sebagai salah tulis \"timur\", ke Buzen",
+  "d4": "Ke timur lewat laut",
+  "d4s": "Percaya jumlah hari di laut, ke Yamato",
+  "d5": "Pilih sendiri di peta",
+  "zukT": "Atlas bendera",
+  "zukN": "Tempat berbendera: {n}/{m}",
+  "zukC": "Bendera: {n}"
  },
  "dir": [
   "utara",
@@ -309,7 +318,7 @@
   ],
   [
    "Badai dan penjahat",
-   "Di laut ada badai dan bajak laut, di darat ada perampok. Jika mereka menyerbu pakai tombak, jika memanah pakai perisai, jika berhenti pakai busur. Naskah asli menyebut mereka \"tidak mencuri\"; para penjahat adalah rekaan permainan ini."
+   "Di laut ada badai dan bajak laut, di darat ada perampok. Saat perampok mengangkat pedang, tangkis dengan perisai atau mundur. Tusuk dengan tombak begitu ada celah. Naskah asli menyebut mereka \"tidak mencuri\"; para penjahat adalah rekaan permainan ini."
   ],
   [
    "Menyelidiki daerah",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Kontrol",
-  "Klik tujuan. Seret untuk menggeser peta, roda untuk memperbesar, seret klik kanan untuk memutar. Tombol panah, +/-, dan Enter juga bisa dipakai."
+  "Klik tujuan. Seret untuk menggeser peta, roda untuk memperbesar, seret klik kanan untuk memutar. Tombol panah, +/-, dan Enter juga bisa dipakai. Dalam pertarungan: bergerak dengan tombol panah kiri dan kanan, Z menusuk, X perisai, C bantuan panah."
  ],
  "text": {
   "jo": [

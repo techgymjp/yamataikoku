@@ -90,7 +90,6 @@
   "li": "hơn {n} lý",
   "liX": "{n} lý",
   "km": "khoảng {n} km",
-  "perLi": "1 lý khoảng {n} m",
   "orderNote": "Theo thứ tự ghi chép, phải đi qua {p} trước.",
   "arrived": "Đã đến {p}",
   "here2": "Đây là {p}",
@@ -110,7 +109,7 @@
   "openP2": "Trước hết hãy lần lượt đi qua bảy nước được ghi trong sử. Hành trình kéo dài 40 ngày, mỗi ngày trôi qua trong một phút.",
   "p2T": "Còn hơn 1.300 lý",
   "p2P": "Từ quận đến Fumi hơn 10.700 lý, đến nước nữ vương hơn 12.000 lý. Còn lại hơn 1.300 lý.",
-  "p2A": "Theo lý đo trên đường: khoảng {n} km",
+  "p2A": "Theo lý ngắn (1 lý khoảng 70–100 m): khoảng 90–130 km",
   "p2B": "Theo lý chính thức nhà Ngụy: khoảng 560 km",
   "p2C": "Sách viết theo loại lý nào? Phương nam có thật là phương nam? Từ đây hãy tự do đi và cắm cờ ở nơi bạn cho là kinh đô.",
   "p2Go": "Tìm kinh đô nữ vương",
@@ -135,7 +134,7 @@
   "readLock": "Khi đến Fumi, bạn có thể chọn cách đọc hơn 1.300 lý còn lại và vẽ lên bản đồ phạm vi có thể có kinh đô.",
   "readP": "Vẽ bằng màu vàng trên bản đồ phạm vi kinh đô có thể nằm, theo cách đọc đã chọn.",
   "rDist": "Khoảng cách",
-  "rLi": "Tính theo lý đo trên đường (khoảng {n} km)",
+  "rLi": "Tính theo lý ngắn (1 lý khoảng 70–100 m; khoảng 90–130 km)",
   "rWei": "Tính theo lý chính thức nhà Ngụy (khoảng 560 km)",
   "rDay": "Đến nơi đi bộ tới được trong số ngày đường bộ còn lại",
   "rDir": "Phương hướng",
@@ -190,16 +189,7 @@
   "fPayR": "Bọn cướp vừa giành nhau lụa vừa bỏ đi.",
   "fRunOk": "Thoát được mà vẫn giữ nguyên hàng.",
   "fRunNg": "Bị đuổi kịp. Chỉ còn cách đánh.",
-  "fRound": "Xem động tác của giặc rồi chọn cách ứng phó",
-  "fCharge": "Giặc vung đao, lao thẳng tới",
-  "fArrow": "Giặc giương cung, sắp trút mưa tên",
-  "fWait": "Giặc dừng bước, chụm lại bàn mưu",
-  "fSpear": "Đâm giáo",
-  "fShield": "Dàn khiên",
-  "fBow": "Bắn cung",
   "fGood": "Trúng phóc",
-  "fBad": "Bị bắt bài",
-  "fLate": "Đang lưỡng lự thì bị đánh",
   "fFoe": "Khí thế giặc",
   "fWinT": "Đã đẩy lui giặc",
   "fWinP": "Bọn cướp vứt đồ chạy tán loạn. Đội trưởng thở phào cười.",
@@ -248,7 +238,26 @@
   "shareText": "Yamatai tôi tìm ra nằm ở 【{p}】! Đường thủy {s} ngày, đường bộ {l} ngày, khớp nguyên văn {a}/{b}. Còn bạn sẽ cắm cờ ở đâu?",
   "friend": "Phỏng đoán của bạn bè",
   "friendT": "Lá cờ gửi đến",
-  "dayN": "Ngày {n}"
+  "dayN": "Ngày {n}",
+  "fAtk": "Đâm",
+  "fGrd": "Khiên",
+  "fVol": "Cung yểm trợ",
+  "fTip": "Khi giặc vung đao, hãy giơ khiên đỡ hoặc lùi lại. Thấy sơ hở thì đâm giáo.",
+  "expLi": "Theo lý ngắn (1 lý khoảng 70–100 m): khoảng {a}–{b} km",
+  "shortNote": "Tính theo \"lý ngắn\" khoảng 70–100 m thì toàn hành trình khá khớp về trung bình. Một số chặng, như từ Ito đến Na, vẫn không khớp.",
+  "dirT": "Bạn sẽ đi hướng nào?",
+  "d1": "Về phía nam",
+  "d1s": "Theo ghi chép, đến đồng bằng Tsukushi",
+  "d2": "Xa hơn về nam",
+  "d2s": "Tin số ngày đường bộ, đến Hyuga",
+  "d3": "Đi bộ về phía đông",
+  "d3s": "Đọc \"nam\" là lỗi của \"đông\", đến Buzen",
+  "d4": "Vượt biển về phía đông",
+  "d4s": "Tin số ngày đường thủy, đến Yamato",
+  "d5": "Tự chọn trên bản đồ",
+  "zukT": "Tập bản đồ cờ",
+  "zukN": "Nơi đã cắm cờ: {n}/{m}",
+  "zukC": "Số cờ: {n}"
  },
  "dir": [
   "bắc",
@@ -309,7 +318,7 @@
   ],
   [
    "Bão và giặc cướp",
-   "Trên biển có bão và hải tặc, trên bộ có sơn tặc. Giặc lao tới thì dùng giáo, bắn tên thì dùng khiên, dừng bước thì dùng cung. Nguyên văn viết rằng dân ở đây \"không trộm cắp\"; giặc cướp là hư cấu của trò chơi."
+   "Trên biển có bão và hải tặc, trên bộ có sơn tặc. Khi giặc vung đao, hãy giơ khiên đỡ hoặc lùi lại. Thấy sơ hở thì đâm giáo. Nguyên văn viết rằng dân ở đây \"không trộm cắp\"; giặc cướp là hư cấu của trò chơi."
   ],
   [
    "Khảo sát đất",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Điều khiển",
-  "Nhấp vào nơi muốn đến. Kéo để di chuyển bản đồ, cuộn để phóng to, kéo chuột phải để xoay. Có thể dùng phím mũi tên, phím +/- và Enter."
+  "Nhấp vào nơi muốn đến. Kéo để di chuyển bản đồ, cuộn để phóng to, kéo chuột phải để xoay. Có thể dùng phím mũi tên, phím +/- và Enter. Khi giao chiến: dùng phím mũi tên trái phải để di chuyển, Z đâm, X giơ khiên, C gọi cung yểm trợ."
  ],
  "text": {
   "jo": [

@@ -90,7 +90,6 @@
   "li": "oltre {n} li",
   "liX": "{n} li",
   "km": "circa {n} km",
-  "perLi": "1 li ≈ {n} m",
   "orderNote": "Secondo il testo, prima si passa da {p}.",
   "arrived": "Arrivo: {p}",
   "here2": "Sei a: {p}",
@@ -110,7 +109,7 @@
   "openP2": "Per prima cosa tocca in ordine i sette paesi del testo. Il viaggio dura quaranta giorni. Un giorno passa in un minuto.",
   "p2T": "Restano oltre 1.300 li",
   "p2P": "Dalla commenda a Fumi sono oltre 10.700 li, fino al paese della regina oltre 12.000. Ne restano oltre 1.300.",
-  "p2A": "In li misurati in viaggio: circa {n} km",
+  "p2A": "In li corti (1 li = circa 70–100 m): circa 90–130 km",
   "p2B": "In li ufficiali Wei: circa 560 km",
   "p2C": "Quale li usa il testo? E il sud è davvero il sud? Da qui vai dove vuoi e pianta il vessillo dove credi sia la città.",
   "p2Go": "Cerca la città",
@@ -135,7 +134,7 @@
   "readLock": "A Fumi potrai scegliere come leggere i 1.300 li restanti e disegnare sulla mappa l’area possibile della città.",
   "readP": "L’area possibile secondo la tua lettura appare in oro sulla mappa.",
   "rDist": "Distanza",
-  "rLi": "Conta in li misurati in viaggio (circa {n} km)",
+  "rLi": "Contare in li corti (1 li = circa 70–100 m; circa 90–130 km)",
   "rWei": "Conta in li ufficiali Wei (circa 560 km)",
   "rDay": "Fin dove portano i giorni di marcia restanti",
   "rDir": "Direzione",
@@ -190,16 +189,7 @@
   "fPayR": "I briganti se ne andarono litigandosi la seta.",
   "fRunOk": "Siete fuggiti con tutto il carico.",
   "fRunNg": "Vi hanno raggiunti. Bisogna combattere.",
-  "fRound": "Osserva il nemico e scegli la risposta",
-  "fCharge": "I briganti brandiscono le lame e caricano dritti",
-  "fArrow": "I briganti tendono gli archi per una pioggia di frecce",
-  "fWait": "I briganti si fermano e confabulano in gruppo",
-  "fSpear": "Lance avanti",
-  "fShield": "Muro di scudi",
-  "fBow": "Tira con l’arco",
   "fGood": "Colpo perfetto",
-  "fBad": "Vi hanno beffati",
-  "fLate": "Troppe esitazioni: il nemico ha colpito",
   "fFoe": "Forza nemica",
   "fWinT": "Briganti respinti",
   "fWinP": "I briganti hanno mollato tutto e sono fuggiti. Il capitano tira il fiato e ride.",
@@ -248,7 +238,26 @@
   "shareText": "Ho trovato la mia Yamatai: 【{p}】! {s} gg per mare, {l} gg per terra, accordo con l’antica cronaca {a}/{b}. E tu dove pianteresti il vessillo?",
   "friend": "Ipotesi di un amico",
   "friendT": "È arrivato un vessillo",
-  "dayN": "Giorno {n}"
+  "dayN": "Giorno {n}",
+  "fAtk": "Affondo",
+  "fGrd": "Scudo",
+  "fVol": "Frecce amiche",
+  "fTip": "Quando un brigante alza la lama, para con lo scudo o arretra. Poi colpisci di lancia appena si scopre.",
+  "expLi": "In li corti (1 li = circa 70–100 m): circa {a}–{b} km",
+  "shortNote": "Contato in «li corti» di circa 70–100 m, l’intero percorso torna abbastanza bene in media. Alcune tappe, come da Ito a Na, non tornano.",
+  "dirT": "Da che parte andrai?",
+  "d1": "A sud",
+  "d1s": "Come dice il testo, verso la piana di Tsukushi",
+  "d2": "Più a sud",
+  "d2s": "Fidarsi dei giorni a piedi, verso Hyuga",
+  "d3": "A est a piedi",
+  "d3s": "Leggere «sud» come errore per «est», verso Buzen",
+  "d4": "A est per mare",
+  "d4s": "Fidarsi dei giorni in mare, verso Yamato",
+  "d5": "Scegli sulla mappa",
+  "zukT": "Atlante delle bandiere",
+  "zukN": "Luoghi con bandiera: {n}/{m}",
+  "zukC": "Bandiere: {n}"
  },
  "dir": [
   "nord",
@@ -309,7 +318,7 @@
   ],
   [
    "Tempeste e briganti",
-   "In mare tempeste e pirati, a terra briganti. Se caricano usa le lance, se tirano frecce gli scudi, se esitano gli archi. Il testo antico dice che là non si ruba: i briganti sono un’invenzione del gioco."
+   "In mare tempeste e pirati, a terra briganti. Quando un brigante alza la lama, para con lo scudo o arretra. Poi colpisci di lancia appena si scopre. Il testo antico dice che là non si ruba: i briganti sono un’invenzione del gioco."
   ],
   [
    "Esplorare",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Comandi",
-  "Clicca una destinazione. Trascina per spostare la mappa, usa la rotella per lo zoom, trascina col tasto destro per ruotare. Vanno anche le frecce, i tasti +/− e Invio."
+  "Clicca una destinazione. Trascina per spostare la mappa, usa la rotella per lo zoom, trascina col tasto destro per ruotare. Vanno anche le frecce, i tasti +/− e Invio. In combattimento: muoviti con le frecce sinistra e destra, affondo con Z, scudo con X, frecce amiche con C."
  ],
  "text": {
   "jo": [

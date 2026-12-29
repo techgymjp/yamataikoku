@@ -77,3 +77,8 @@ for i,k in enumerate(('d','e','g','a','b')): y=pluck(sc[k],3)*.6; j=int(i*.16*SR
 for i in (0,.9,1.4,1.7): y=drum(60,1.4); j=int(i*SR); a[j:j+len(y)]+=y*.8
 y=flute(sc['a'],2.6)*.3; j=int(1.0*SR); a[j:j+len(y)]+=y; save('flag',a)
 L=3; x=t(L); th=low(rng.normal(0,1,len(x)),160); save('storm',th*np.exp(-x*1.2)*6+band(rng.normal(0,1,len(x)),300,2500)*.25*np.minimum(1,(L-x)))
+# 立ち回りの音
+x=t(.28); save('swing',band(rng.normal(0,1,len(x)),700,4200)*np.sin(np.pi*np.minimum(1,x/.24))**2)
+x=t(.45); save('block',drum(130,.45,.6)+sum(np.sin(2*np.pi*f*x)*np.exp(-x*k) for f,k in((320,26),(510,30),(1480,18)))*.6)
+x=t(.4); save('bow',np.sin(2*np.pi*(190-120*x)*x)*np.exp(-x*14)+band(rng.normal(0,1,len(x)),1500,6000)*np.exp(-x*12)*.35)
+x=t(.22); save('warn',(np.sin(2*np.pi*620*x)+np.sin(2*np.pi*930*x)*.5)*np.exp(-x*16))

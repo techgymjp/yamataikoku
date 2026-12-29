@@ -90,7 +90,6 @@
   "li": "li {n}+",
   "liX": "li {n}",
   "km": "takriban km {n}",
-  "perLi": "li 1 ≈ m {n}",
   "orderNote": "Kwa mpangilio wa kumbukumbu, kwanza pitia: {p}.",
   "arrived": "Umefika: {p}",
   "here2": "Hapa ni: {p}",
@@ -110,7 +109,7 @@
   "openP2": "Kwanza zipitie kwa mpangilio nchi saba zilizoandikwa. Safari ni siku arobaini. Siku moja hupita kwa dakika moja.",
   "p2T": "Zimebaki zaidi ya li 1300",
   "p2P": "Toka mkoani hadi Fumi ni zaidi ya li 10,700; hadi nchi ya malkia ni zaidi ya li 12,000. Zimebaki li 1300 na kidogo.",
-  "p2A": "Kwa li zilizopimwa safarini: takriban km {n}",
+  "p2A": "Kwa li fupi (li 1 ni takriban m 70–100): takriban km 90–130",
   "p2B": "Kwa li rasmi za Wei: takriban km 560",
   "p2C": "Iliandikwa kwa li zipi? Na kusini ni kusini kweli? Kuanzia hapa tembea huru, usimike bendera unapoona ni mji mkuu.",
   "p2Go": "Tafuta mji wa malkia",
@@ -135,7 +134,7 @@
   "readLock": "Ukifika Fumi, utachagua namna ya kusoma li 1300 zilizobaki na kuchora ramanini eneo ambalo mji mkuu unaweza kuwa.",
   "readP": "Eneo ambalo mji mkuu unaweza kuwa, kulingana na tafsiri yako, litachorwa kwa rangi ya dhahabu.",
   "rDist": "Umbali",
-  "rLi": "Hesabu kwa li za safarini (takriban km {n})",
+  "rLi": "Hesabu kwa li fupi (li 1 ni takriban m 70–100; takriban km 90–130)",
   "rWei": "Hesabu kwa li rasmi za Wei (takriban km 560)",
   "rDay": "Hadi unapoweza kufika kwa siku za miguu zilizobaki",
   "rDir": "Upande",
@@ -190,16 +189,7 @@
   "fPayR": "Majambazi waliondoka wakinyang'anyana hariri.",
   "fRunOk": "Mmetoroka na mizigo salama.",
   "fRunNg": "Wamewafikia. Hakuna budi kupigana.",
-  "fRound": "Tazama adui anavyofanya, chagua jibu",
-  "fCharge": "Adui wanainua mapanga na kukujia moja kwa moja",
-  "fArrow": "Adui wanavuta pinde, mvua ya mishale inakuja",
-  "fWait": "Adui wamesimama, wamekusanyika wakishauriana",
-  "fSpear": "Choma mikuki",
-  "fShield": "Panga ngao",
-  "fBow": "Piga mishale",
   "fGood": "Umefanikiwa vizuri",
-  "fBad": "Wamekuzidi ujanja",
-  "fLate": "Ulisita, wakakupiga",
   "fFoe": "Nguvu za adui",
   "fWinT": "Adui wamefukuzwa",
   "fWinP": "Majambazi walitupa mizigo na kutawanyika. Mkuu wa walinzi anapumua na kucheka.",
@@ -248,7 +238,26 @@
   "shareText": "Yamatai niliyoigundua ni 【{p}】! Siku {s} baharini, siku {l} nchi kavu, kulingana na maandiko {a}/{b}. Wewe utasimika bendera wapi?",
   "friend": "Chaguo la rafiki",
   "friendT": "Bendera imekufikia",
-  "dayN": "Siku ya {n}"
+  "dayN": "Siku ya {n}",
+  "fAtk": "Choma",
+  "fGrd": "Ngao",
+  "fVol": "Msaada wa mishale",
+  "fTip": "Jambazi akiinua upanga, jikinge kwa ngao au rudi nyuma. Akiacha nafasi, mchome kwa mkuki.",
+  "expLi": "Kwa li fupi (li 1 ni takriban m 70–100): takriban km {a}–{b}",
+  "shortNote": "Ukihesabu kwa \"li fupi\" ya takriban m 70–100, safari nzima inalingana vizuri kwa wastani. Baadhi ya sehemu, kama Ito hadi Na, hazilingani.",
+  "dirT": "Utaelekea wapi?",
+  "d1": "Kusini",
+  "d1s": "Kama ilivyoandikwa, hadi uwanda wa Tsukushi",
+  "d2": "Kusini zaidi",
+  "d2s": "Kuamini siku za nchi kavu, kuelekea Hyuga",
+  "d3": "Mashariki kwa miguu",
+  "d3s": "Kusoma \"kusini\" kama kosa la \"mashariki\", kuelekea Buzen",
+  "d4": "Mashariki kwa bahari",
+  "d4s": "Kuamini siku za baharini, kuelekea Yamato",
+  "d5": "Chagua mwenyewe kwenye ramani",
+  "zukT": "Atlasi ya bendera",
+  "zukN": "Mahali penye bendera: {n}/{m}",
+  "zukC": "Bendera: {n}"
  },
  "dir": [
   "kaskazini",
@@ -309,7 +318,7 @@
   ],
   [
    "Dhoruba na majambazi",
-   "Baharini kuna dhoruba na maharamia, nchi kavu majambazi. Wakikushambulia tumia mikuki, wakipiga mishale tumia ngao, wakisimama tumia pinde. Maandiko yanasema \"hawaibi\"; majambazi ni ubunifu wa mchezo huu."
+   "Baharini kuna dhoruba na maharamia, nchi kavu majambazi. Jambazi akiinua upanga, jikinge kwa ngao au rudi nyuma. Akiacha nafasi, mchome kwa mkuki. Maandiko yanasema \"hawaibi\"; majambazi ni ubunifu wa mchezo huu."
   ],
   [
    "Kuchunguza nchi",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Udhibiti",
-  "Bofya unakotaka kwenda. Buruta kusogeza ramani, gurudumu kukuza, buruta kwa kitufe cha kulia kuzungusha. Vitufe vya mishale, + na −, na Enter pia vinafanya kazi."
+  "Bofya unakotaka kwenda. Buruta kusogeza ramani, gurudumu kukuza, buruta kwa kitufe cha kulia kuzungusha. Vitufe vya mishale, + na −, na Enter pia vinafanya kazi. Katika pigano: sogea kwa vitufe vya mshale kushoto na kulia, Z kuchoma, X ngao, C msaada wa mishale."
  ],
  "text": {
   "jo": [

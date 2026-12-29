@@ -90,7 +90,6 @@
   "li": "Más de {n} li",
   "liX": "{n} li",
   "km": "Unos {n} km",
-  "perLi": "1 li son unos {n} m",
   "orderNote": "Según el orden del relato, antes se pasa por {p}.",
   "arrived": "Llegada a {p}",
   "here2": "Esto es {p}",
@@ -110,7 +109,7 @@
   "openP2": "Primero recorre en orden los siete países registrados. Tienes cuarenta días; cada día pasa en un minuto.",
   "p2T": "Quedan unos 1300 li",
   "p2P": "De la comandancia a Fumi hay más de 10 700 li; al país de la Reina, más de 12 000. Quedan unos 1300 li.",
-  "p2A": "Con el li medido en tu viaje: unos {n} km",
+  "p2A": "En li cortos (1 li = unos 70–100 m): unos 90–130 km",
   "p2B": "Con el li oficial de Wei: unos 560 km",
   "p2C": "¿Qué li usaron al escribirlo? ¿Y el «sur» es de verdad el sur? Desde aquí, avanza libremente y planta tu bandera donde creas que está la capital.",
   "p2Go": "Buscar la capital",
@@ -135,7 +134,7 @@
   "readLock": "Al llegar a Fumi podrás elegir cómo leer los últimos 1300 li y dibujar en el mapa dónde puede estar la capital.",
   "readP": "La zona posible de la capital según tu lectura se dibuja en dorado en el mapa.",
   "rDist": "Distancia",
-  "rLi": "Contar en el li medido en el viaje (unos {n} km)",
+  "rLi": "Contar en li cortos (1 li = unos 70–100 m; unos 90–130 km)",
   "rWei": "Contar en el li oficial de Wei (unos 560 km)",
   "rDay": "Hasta donde alcancen los días a pie restantes",
   "rDir": "Rumbo",
@@ -190,16 +189,7 @@
   "fPayR": "Los asaltantes se fueron disputándose la seda.",
   "fRunOk": "Escapasteis con la carga intacta.",
   "fRunNg": "Os alcanzaron. Hay que luchar.",
-  "fRound": "Observa al enemigo y elige tu respuesta",
-  "fCharge": "Los asaltantes blanden sus hojas y cargan de frente",
-  "fArrow": "Los asaltantes tensan los arcos para lanzar una lluvia de flechas",
-  "fWait": "Los asaltantes se detienen y se juntan a planear",
-  "fSpear": "Atacar con lanzas",
-  "fShield": "Alzar escudos",
-  "fBow": "Disparar arcos",
   "fGood": "Jugada perfecta",
-  "fBad": "Te han burlado",
-  "fLate": "Dudaste y atacaron",
   "fFoe": "Fuerza enemiga",
   "fWinT": "Enemigo rechazado",
   "fWinP": "Los asaltantes soltaron el botín y huyeron. Tu capitán toma aliento y ríe.",
@@ -248,7 +238,26 @@
   "shareText": "¡Encontré Yamatai en [{p}]! {s} días por mar, {l} días a pie y {a}/{b} coincidencias con el texto antiguo. ¿Dónde plantarías tú la bandera?",
   "friend": "Apuesta amiga",
   "friendT": "Te llegó una bandera",
-  "dayN": "Día {n}"
+  "dayN": "Día {n}",
+  "fAtk": "Lanza",
+  "fGrd": "Escudo",
+  "fVol": "Flechas de apoyo",
+  "fTip": "Cuando un asaltante alce la hoja, cúbrete con el escudo o retrocede. Luego ataca con la lanza en el hueco.",
+  "expLi": "En li cortos (1 li = unos 70–100 m): unos {a}–{b} km",
+  "shortNote": "Contado en «li cortos» de unos 70–100 m, el trayecto completo encaja bastante bien de media. Algunos tramos, como el de Ito a Na, no encajan.",
+  "dirT": "¿Hacia dónde irás?",
+  "d1": "Al sur",
+  "d1s": "Según el texto, a la llanura de Tsukushi",
+  "d2": "Más al sur",
+  "d2s": "Dar peso a los días por tierra e ir a Hyuga",
+  "d3": "Al este a pie",
+  "d3s": "Leer «sur» como error por «este» e ir a Buzen",
+  "d4": "Al este por mar",
+  "d4s": "Dar peso a los días por mar e ir a Yamato",
+  "d5": "Elegir en el mapa",
+  "zukT": "Atlas de banderas",
+  "zukN": "Lugares con bandera: {n}/{m}",
+  "zukC": "Banderas: {n}"
  },
  "dir": [
   "Norte",
@@ -309,7 +318,7 @@
   ],
   [
    "Tormentas y asaltos",
-   "En el mar hay tormentas y piratas; en tierra, bandidos. Usa lanzas si cargan, escudos contra flechas y arcos si se detienen. El texto dice que la gente «no roba»: los asaltantes son invención del juego."
+   "En el mar hay tormentas y piratas; en tierra, bandidos. Cuando un asaltante alce la hoja, cúbrete con el escudo o retrocede. Luego ataca con la lanza en el hueco. El texto dice que la gente «no roba»: los asaltantes son invención del juego."
   ],
   [
    "Explorar tierras",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Controles",
-  "Haz clic en un destino. Arrastra para mover el mapa, usa la rueda para ampliar y arrastra con el botón derecho para girar. También sirven las flechas, las teclas + y - y Enter."
+  "Haz clic en un destino. Arrastra para mover el mapa, usa la rueda para ampliar y arrastra con el botón derecho para girar. También sirven las flechas, las teclas + y - y Enter. En combate: muévete con las flechas izquierda y derecha, ataca con Z, cúbrete con X y pide flechas de apoyo con C."
  ],
  "text": {
   "jo": [

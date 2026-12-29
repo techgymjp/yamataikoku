@@ -90,7 +90,6 @@
   "li": "{n}+ li",
   "liX": "{n} li",
   "km": "About {n} km",
-  "perLi": "1 li is about {n} m",
   "orderNote": "In the order of the record, you pass through {p} first.",
   "arrived": "Arrived at {p}",
   "here2": "This is {p}",
@@ -110,7 +109,7 @@
   "openP2": "First, visit the seven recorded countries in order. You have forty days, and each day passes in one minute.",
   "p2T": "Some 1,300 li remain",
   "p2P": "From the commandery to Fumi is over 10,700 li; to the Queen's country, over 12,000. Some 1,300 li remain.",
-  "p2A": "In li as measured on your journey: about {n} km",
+  "p2A": "In short li (1 li = about 70–100 m): about 90–130 km",
   "p2B": "In the official li of Wei: about 560 km",
   "p2C": "Which li was meant? And is \"south\" truly south? From here, roam freely and plant your flag where you believe the capital lies.",
   "p2Go": "Seek the Queen's city",
@@ -135,7 +134,7 @@
   "readLock": "Once you reach Fumi, you can choose how to read the last 1,300 li and draw on the map where the capital may lie.",
   "readP": "The area where the capital could be, by your chosen reading, is drawn in gold on the map.",
   "rDist": "Distance",
-  "rLi": "Count in li as measured on the way (about {n} km)",
+  "rLi": "Count in short li (1 li = about 70–100 m; about 90–130 km)",
   "rWei": "Count in Wei's official li (about 560 km)",
   "rDay": "As far as the remaining land days allow",
   "rDir": "Direction",
@@ -190,16 +189,7 @@
   "fPayR": "The raiders left, squabbling over the silk.",
   "fRunOk": "You got away with the cargo intact.",
   "fRunNg": "They caught up. You must fight.",
-  "fRound": "Watch the raiders and choose your response",
-  "fCharge": "The raiders brandish blades and charge straight at you",
-  "fArrow": "The raiders draw their bows to loose a rain of arrows",
-  "fWait": "The raiders halt and huddle to plan their next move",
-  "fSpear": "Thrust spears",
-  "fShield": "Raise shields",
-  "fBow": "Shoot bows",
   "fGood": "A perfect move",
-  "fBad": "Outwitted",
-  "fLate": "Too slow, they struck",
   "fFoe": "Foe strength",
   "fWinT": "Raiders repelled",
   "fWinP": "The raiders dropped their loot and scattered. Your captain catches a breath and laughs.",
@@ -248,7 +238,26 @@
   "shareText": "I found Yamatai at [{p}]! {s} days by sea, {l} days by land, {a}/{b} matches with the ancient text. Where would you plant your flag?",
   "friend": "Friend's guess",
   "friendT": "A flag from a friend",
-  "dayN": "Day {n}"
+  "dayN": "Day {n}",
+  "fAtk": "Thrust",
+  "fGrd": "Shield",
+  "fVol": "Arrow cover",
+  "fTip": "When a raider lifts his blade, block with the shield or step back. Then thrust into the opening.",
+  "expLi": "In short li (1 li = about 70–100 m): about {a}–{b} km",
+  "shortNote": "Counted in \"short li\" of about 70–100 m, the whole route fits fairly well on average. Some legs, such as Ito to Na, still do not.",
+  "dirT": "Which way will you go?",
+  "d1": "South",
+  "d1s": "As recorded, to the plains of Tsukushi",
+  "d2": "Further south",
+  "d2s": "Trust the days on land and head for Hyuga",
+  "d3": "East on foot",
+  "d3s": "Read \"south\" as a slip for \"east\" and head for Buzen",
+  "d4": "East by sea",
+  "d4s": "Trust the days at sea and head for Yamato",
+  "d5": "Choose on the map",
+  "zukT": "Flag atlas",
+  "zukN": "Places flagged: {n}/{m}",
+  "zukC": "Flags: {n}"
  },
  "dir": [
   "North",
@@ -309,7 +318,7 @@
   ],
   [
    "Storms and raiders",
-   "You may meet storms and pirates at sea, and bandits on land. Use spears against a charge, shields against arrows, and bows when they halt. The text says the people \"do not steal\"; the raiders are this game's invention."
+   "You may meet storms and pirates at sea, and bandits on land. When a raider lifts his blade, block with the shield or step back. Then thrust into the opening. The text says the people \"do not steal\"; the raiders are this game's invention."
   ],
   [
    "Surveying",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Controls",
-  "Click a destination. Drag to move the map, use the wheel to zoom and right-drag to rotate. Arrow keys, + and - keys and Enter also work."
+  "Click a destination. Drag to move the map, use the wheel to zoom and right-drag to rotate. Arrow keys, + and - keys and Enter also work. In a fight, move with the left and right arrow keys, thrust with Z, block with X, and call arrow cover with C."
  ],
  "text": {
   "jo": [

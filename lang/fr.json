@@ -90,7 +90,6 @@
   "li": "plus de {n} li",
   "liX": "{n} li",
   "km": "env. {n} km",
-  "perLi": "1 li ≈ {n} m",
   "orderNote": "D’après le texte, on passe d’abord par {p}.",
   "arrived": "Arrivée : {p}",
   "here2": "Vous êtes ici : {p}",
@@ -110,7 +109,7 @@
   "openP2": "Suivez d’abord, dans l’ordre, les sept pays du texte. Le voyage dure quarante jours. Chaque jour passe en une minute.",
   "p2T": "Encore plus de 1 300 li",
   "p2P": "De la commanderie à Fumi : plus de 10 700 li. Jusqu’au pays de la reine : plus de 12 000. Il en reste plus de 1 300.",
-  "p2A": "En li mesurés pendant le voyage : env. {n} km",
+  "p2A": "En li courts (1 li = environ 70–100 m) : environ 90–130 km",
   "p2B": "En li officiels des Wei : env. 560 km",
   "p2C": "Quel li le texte emploie-t-il ? Et le sud est-il vraiment le sud ? Désormais, allez où vous voulez et plantez la bannière là où vous situez la cité.",
   "p2Go": "Chercher la cité",
@@ -135,7 +134,7 @@
   "readLock": "À Fumi, vous pourrez choisir comment lire les 1 300 li restants et tracer sur la carte la zone possible de la cité.",
   "readP": "La zone possible selon votre lecture s’affiche en or sur la carte.",
   "rDist": "Distance",
-  "rLi": "Compter en li mesurés en route (env. {n} km)",
+  "rLi": "Compter en li courts (1 li = environ 70–100 m ; environ 90–130 km)",
   "rWei": "Compter en li officiels des Wei (env. 560 km)",
   "rDay": "Aussi loin que mènent les jours de marche restants",
   "rDir": "Direction",
@@ -190,16 +189,7 @@
   "fPayR": "Les brigands sont partis en se disputant la soie.",
   "fRunOk": "Vous avez fui sans rien perdre.",
   "fRunNg": "Rattrapés. Il faut se battre.",
-  "fRound": "Observez l’ennemi et choisissez la riposte",
-  "fCharge": "Les brigands brandissent leurs lames et chargent droit sur vous",
-  "fArrow": "Les brigands bandent leurs arcs pour une pluie de flèches",
-  "fWait": "Les brigands s’arrêtent et se concertent en groupe serré",
-  "fSpear": "Lances en avant",
-  "fShield": "Mur de boucliers",
-  "fBow": "Tirer à l’arc",
   "fGood": "Superbe réussite",
-  "fBad": "Pris à revers",
-  "fLate": "Trop d’hésitation : l’ennemi a frappé",
   "fFoe": "Force ennemie",
   "fWinT": "Brigands repoussés",
   "fWinP": "Les brigands ont lâché leur butin et détalé. Le capitaine souffle et rit.",
@@ -248,7 +238,26 @@
   "shareText": "J’ai trouvé mon Yamatai : 【{p}】 ! {s} j de mer, {l} j de terre, accord avec la chronique {a}/{b}. Et toi, où planterais-tu ta bannière ?",
   "friend": "Hypothèse d’un ami",
   "friendT": "Une bannière vous parvient",
-  "dayN": "Jour {n}"
+  "dayN": "Jour {n}",
+  "fAtk": "Lance",
+  "fGrd": "Bouclier",
+  "fVol": "Tir de soutien",
+  "fTip": "Quand un brigand lève sa lame, parez au bouclier ou reculez. Frappez à la lance dès qu’il se découvre.",
+  "expLi": "En li courts (1 li = environ 70–100 m) : environ {a}–{b} km",
+  "shortNote": "Compté en « li courts » d’environ 70–100 m, l’ensemble du trajet concorde assez bien en moyenne. Certaines étapes, comme d’Ito à Na, ne concordent pas.",
+  "dirT": "Quelle direction prendre ?",
+  "d1": "Vers le sud",
+  "d1s": "Selon le texte, vers la plaine de Tsukushi",
+  "d2": "Plus loin au sud",
+  "d2s": "Se fier aux jours de marche, vers Hyuga",
+  "d3": "Vers l’est à pied",
+  "d3s": "Lire « sud » comme une erreur pour « est », vers Buzen",
+  "d4": "Vers l’est par mer",
+  "d4s": "Se fier aux jours de navigation, vers Yamato",
+  "d5": "Choisir sur la carte",
+  "zukT": "Atlas des drapeaux",
+  "zukN": "Lieux marqués : {n}/{m}",
+  "zukC": "Drapeaux : {n}"
  },
  "dir": [
   "nord",
@@ -309,7 +318,7 @@
   ],
   [
    "Tempêtes et brigands",
-   "En mer, tempêtes et pirates ; à terre, des brigands. Répondez à la charge par les lances, aux flèches par les boucliers, et à l’hésitation par les arcs. Le texte ancien dit qu’on ne vole pas là-bas : les brigands sont une invention du jeu."
+   "En mer, tempêtes et pirates ; à terre, des brigands. Quand un brigand lève sa lame, parez au bouclier ou reculez. Frappez à la lance dès qu’il se découvre. Le texte ancien dit qu’on ne vole pas là-bas : les brigands sont une invention du jeu."
   ],
   [
    "Explorer",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Commandes",
-  "Cliquez sur une destination. Glissez pour déplacer la carte, molette pour zoomer, glisser droit pour pivoter. Les flèches, les touches +/− et Entrée fonctionnent aussi."
+  "Cliquez sur une destination. Glissez pour déplacer la carte, molette pour zoomer, glisser droit pour pivoter. Les flèches, les touches +/− et Entrée fonctionnent aussi. En combat : flèches gauche et droite pour bouger, Z pour frapper, X pour parer, C pour le tir de soutien."
  ],
  "text": {
   "jo": [

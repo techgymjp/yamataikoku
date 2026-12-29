@@ -90,7 +90,6 @@
   "li": "gut {n} Li",
   "liX": "{n} Li",
   "km": "ca. {n} km",
-  "perLi": "1 Li ≈ {n} m",
   "orderNote": "Laut Aufzeichnung führt der Weg zuerst durch {p}.",
   "arrived": "Ankunft: {p}",
   "here2": "Hier ist {p}",
@@ -110,7 +109,7 @@
   "openP2": "Folge zuerst den sieben verzeichneten Ländern der Reihe nach. Die Reise dauert vierzig Tage. Ein Tag vergeht in einer Minute.",
   "p2T": "Noch gut 1300 Li",
   "p2P": "Von der Kommandantur bis Fumi sind es gut 10.700 Li, bis zum Land der Königin gut 12.000 Li. Es bleiben gut 1300 Li.",
-  "p2A": "In den unterwegs gemessenen Li: ca. {n} km",
+  "p2A": "In kurzen Li (1 Li = etwa 70–100 m): etwa 90–130 km",
   "p2B": "In den amtlichen Li von Wei: ca. 560 km",
   "p2C": "In welchen Li wurde gerechnet? Und ist mit Süden wirklich Süden gemeint? Ab hier gehst du, wohin du willst. Setze deine Fahne, wo du die Stadt vermutest.",
   "p2Go": "Die Königinnenstadt suchen",
@@ -135,7 +134,7 @@
   "readLock": "Ab Fumi kannst du wählen, wie die restlichen 1300 Li zu lesen sind, und das mögliche Gebiet der Stadt auf der Karte einzeichnen.",
   "readP": "Das nach deiner Lesart mögliche Gebiet wird golden auf der Karte markiert.",
   "rDist": "Entfernung",
-  "rLi": "In gemessenen Reise-Li rechnen (ca. {n} km)",
+  "rLi": "In kurzen Li zählen (1 Li = etwa 70–100 m; etwa 90–130 km)",
   "rWei": "In amtlichen Li von Wei rechnen (ca. 560 km)",
   "rDay": "So weit die restlichen Landtage zu Fuß reichen",
   "rDir": "Richtung",
@@ -190,16 +189,7 @@
   "fPayR": "Die Räuber zogen ab und stritten sich um die Seide.",
   "fRunOk": "Ihr seid entkommen, die Fracht ist unversehrt.",
   "fRunNg": "Eingeholt. Jetzt hilft nur noch Kämpfen.",
-  "fRound": "Beobachte den Gegner und wähle die Antwort",
-  "fCharge": "Die Räuber stürmen mit erhobenen Klingen geradewegs heran",
-  "fArrow": "Die Räuber spannen die Bögen für einen Pfeilhagel",
-  "fWait": "Die Räuber halten inne und beraten dicht gedrängt",
-  "fSpear": "Speere vorstoßen",
-  "fShield": "Schildwall",
-  "fBow": "Pfeile schießen",
   "fGood": "Volltreffer",
-  "fBad": "Überlistet",
-  "fLate": "Zu lange gezögert, der Gegner schlug zu",
   "fFoe": "Gegnerstärke",
   "fWinT": "Angriff abgewehrt",
   "fWinP": "Die Räuber ließen alles fallen und flohen. Der Hauptmann atmet auf und lacht.",
@@ -248,7 +238,26 @@
   "shareText": "Ich habe Yamatai gefunden: 【{p}】! {s} Tage zur See, {l} Tage über Land, Übereinstimmung mit der alten Chronik {a}/{b}. Wo setzt du deine Fahne?",
   "friend": "Vermutung eines Freundes",
   "friendT": "Eine Fahne ist eingetroffen",
-  "dayN": "Tag {n}"
+  "dayN": "Tag {n}",
+  "fAtk": "Stoß",
+  "fGrd": "Schild",
+  "fVol": "Pfeilhilfe",
+  "fTip": "Hebt ein Räuber die Klinge, blocke mit dem Schild oder weiche zurück. Stoße zu, sobald er offen steht.",
+  "expLi": "In kurzen Li (1 Li = etwa 70–100 m): etwa {a}–{b} km",
+  "shortNote": "In „kurzen Li“ von etwa 70–100 m gezählt passt der ganze Weg im Durchschnitt recht gut. Einzelne Abschnitte wie Ito–Na passen nicht.",
+  "dirT": "Wohin geht die Reise?",
+  "d1": "Nach Süden",
+  "d1s": "Wie überliefert, in die Ebene von Tsukushi",
+  "d2": "Weiter nach Süden",
+  "d2s": "Den Tagen zu Land folgen, nach Hyuga",
+  "d3": "Zu Fuß nach Osten",
+  "d3s": "„Süden“ als Irrtum für „Osten“ lesen, nach Buzen",
+  "d4": "Über See nach Osten",
+  "d4s": "Den Tagen zur See folgen, nach Yamato",
+  "d5": "Auf der Karte wählen",
+  "zukT": "Fahnenatlas",
+  "zukN": "Orte mit Fahne: {n}/{m}",
+  "zukC": "Fahnen: {n}"
  },
  "dir": [
   "Norden",
@@ -309,7 +318,7 @@
   ],
   [
    "Stürme und Räuber",
-   "Auf See drohen Stürme und Piraten, an Land Räuber. Gegen Ansturm helfen Speere, gegen Pfeile Schilde, und wenn sie innehalten, deine Bögen. Der alte Text sagt, man stehle dort nicht; die Räuber sind eine Erfindung des Spiels."
+   "Auf See drohen Stürme und Piraten, an Land Räuber. Hebt ein Räuber die Klinge, blocke mit dem Schild oder weiche zurück. Stoße zu, sobald er offen steht. Der alte Text sagt, man stehle dort nicht; die Räuber sind eine Erfindung des Spiels."
   ],
   [
    "Gegenden erkunden",
@@ -326,7 +335,7 @@
  ],
  "howPc": [
   "Steuerung",
-  "Ziel anklicken. Ziehen verschiebt die Karte, das Mausrad zoomt, Rechtsziehen dreht. Pfeiltasten, +/− und Enter funktionieren ebenfalls."
+  "Ziel anklicken. Ziehen verschiebt die Karte, das Mausrad zoomt, Rechtsziehen dreht. Pfeiltasten, +/− und Enter funktionieren ebenfalls. Im Kampf: mit den Pfeiltasten links und rechts bewegen, Z Stoß, X Schild, C Pfeilhilfe."
  ],
  "text": {
   "jo": [
