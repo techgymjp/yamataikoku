@@ -4,6 +4,6 @@
     <string name="title_activity_main">Yamatai</string>
     <string name="package_name">jp.techgym.yamataikoku</string>
     <string name="custom_url_scheme">jp.techgym.yamataikoku</string>
-    <!-- AdMob のアプリ ID。いまは Google のテスト用。AdMob に登録したら本番の ID に替える -->
-    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <!-- AdMob のアプリ ID -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-6411535997477460~7068525398</string>
 </resources>

@@ -1,7 +1,7 @@
 // Google AdMob の広告。アプリのときだけ動き、Web 版では何もしない
 const UNITS = {
   test: { inter: 'ca-app-pub-3940256099942544/1033173712', reward: 'ca-app-pub-3940256099942544/5224354917', banner: 'ca-app-pub-3940256099942544/9214589741' },   // Google 公式のテスト用
-  production: { inter: '', reward: '', banner: '' },   // AdMob で作った広告ユニットの ID。空の種類は出さない
+  production: { inter: '', reward: '', banner: 'ca-app-pub-6411535997477460/6876953702' },   // AdMob で作った広告ユニットの ID。空の種類は出さない
 };
 const cap = window.Capacitor; export const app = !!cap?.isNativePlatform?.(); export const plug = n => app ? cap.Plugins?.[n] : null;
 const A = plug('AdMob'), testing = window.AD_MODE !== 'production', ID = UNITS[testing ? 'test' : 'production'], RETRY = 20000;
