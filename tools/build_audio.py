@@ -30,11 +30,12 @@ L=12; T=t(L); w=shaped(L,lambda f:1/(1+(f/500)**1.6)*(f>40)); w/=w.std(); h=shap
 sw=.45+.55*np.clip(np.sin(2*np.pi*T/6)+.4*np.sin(2*np.pi*T/4),-.6,1.3); sea=w*sw+h*.35*np.clip(sw,0,2)**3
 for a in (2.2,8.1): x=t(.5); wrap(sea,np.sin(2*np.pi*(190+60*np.sin(9*x))*x)*np.exp(-x*7)*.5*np.sign(np.sin(2*np.pi*38*x)),a)
 save('sea',sea,'56k',1)
-# 陸: 風、鳥、虫
-g=shaped(L,lambda f:(f>120)/(1+(f/420)**2)); g/=g.std(); land=g*(.5+.25*np.sin(2*np.pi*T/L)+.2*np.sin(2*np.pi*T/4))*.5
-for a,f in ((1.2,2900),(1.5,3300),(1.75,2900),(5.1,2300),(5.5,2500),(8.6,3500),(8.8,3500),(9.0,3700),(10.4,2400)):
-    x=t(.16); wrap(land,np.sin(2*np.pi*(f*x+900*x*x))*np.sin(np.pi*x/.16)**2*.55,a)
-c=np.sin(2*np.pi*4200*T)*(np.sin(2*np.pi*22*T)>0)*.05*np.clip(np.sin(2*np.pi*T/3),0,1); save('land',land+c,'56k',1)
+# 陸: 鳥と虫だけ。風の雑音は波に聞こえるので入れない
+land=np.zeros(len(T))
+def chirp(f,df,d,at,v): x=t(d); wrap(land,np.sin(2*np.pi*(f*x+df*x*x))*np.sin(np.pi*x/d)**2*v,at)
+for a,f in ((1.2,2900),(1.5,3300),(1.75,2900),(5.1,2300),(5.5,2500),(8.6,3500),(8.8,3500),(9.0,3700),(10.4,2400)): chirp(f,900,.16,a,.55)
+for a in (3.1,3.6,7.2): chirp(1500,-160,.34,a,.3)
+land+=np.sin(2*np.pi*4200*T)*(np.sin(2*np.pi*22*T)>0)*.05*np.clip(np.sin(2*np.pi*T/3),0,1); save('land',land,'56k',1)
 # 曲: 琴と笛(五音)
 B=.72; N=64; L=B*N; bgm=np.zeros(int(SR*L)); sc={'D':146.83,'E':164.81,'G':196,'A':220,'B':246.94,'d':293.66,'e':329.63,'g':392,'a':440,'b':493.88}
 for i,k in enumerate('D.A.d.e.d.A...G.E.A.B.d...B.A.E.D.A.d.g.e.d.B.A...G.A.B.d.A...D.'[:N]):

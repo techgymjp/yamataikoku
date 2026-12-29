@@ -136,15 +136,19 @@ function advance(d) {
     else if (m.foe && m.days > m.foe && !dlg.open) { m.foe = 0; ambush(S.boat); }
   }
   if (total() >= TOTAL - 1e-6) return plantFlag(true);
+  ambience();
   hud(); if (S.vigor <= 0 && !fight) return collapse();
   if (dlg.open) return;
   if (pending) { const p = pending; pending = null; return visit(p); }
   if (day && moving) daily();
 }
+// 波の音と嵐は海の上だけ。川の舟では鳴らさない
+const atSea = () => S.boat && !S.over && GRID[cellAt(S)] === 0;
+function ambience() { const w = atSea(); snd.loop('sea', w); snd.loop('land', !w); }
 function daily() {
-  if (S.boat && rough(total()) && Math.random() < .5) return storm();
+  if (atSea() && rough(total()) && Math.random() < .5) return storm();
   if (!S.boat && !S.ill && Math.random() < .07) return illness();
-  if (Math.random() < .55) { const l = EVENTS.filter(e => e.w === (S.boat ? 'sea' : 'land') && !S.ev[e.id] && (e.id !== 'jisai1' || (S.jisai && S.been.kuya))); if (l.length) event(pick(l)); }
+  if (Math.random() < .55) { const l = EVENTS.filter(e => e.w === (atSea() ? 'sea' : S.boat ? '' : 'land') && !S.ev[e.id] && (e.id !== 'jisai1' || (S.jisai && S.been.kuya))); if (l.length) event(pick(l)); }
 }
 function sight() { for (const id in SITES) if (!S.seen[id] && kmBetween(S, SITES[id]) < 34) { S.seen[id] = 1; sites(); if (!CPS.includes(id)) toast(t('smoke')); } }
 const sites = () => { if (V) V.sites = Object.keys(SITES).filter(id => idle || S?.seen[id] || CPS.includes(id)).map(id => ({ x: SITES[id].x * PX, z: SITES[id].y * PX })); };
@@ -313,7 +317,7 @@ const VIEW = {
 };
 const F = { next: () => setPlan(CPS[S.cp]), nop: () => { plan = null; ui(); }, stop: () => { moving = null; ui(); }, flag: askFlag, report, again: () => begin(fresh()), how: () => howto(), quit: () => show({ h: t('quitQ'), p: t('quitP'), a: [[t('go'), done], [t('quitY'), () => begin(fresh())]], esc: () => dlg.close() }) };
 function ui() {
-  if (!S || idle) return; hk = ''; hud(); need = true; snd.loop('sea', S.boat && !S.over); snd.loop('land', !S.boat || S.over);
+  if (!S || idle) return; hk = ''; hud(); need = true; ambience();
   $('tabs').innerHTML = Object.keys(VIEW).map(k => `<button data-t="${k}" aria-selected="${k === tab}">${t('tab' + k)}</button>`).join('');
   const b = $('body'), same = b.dataset.t === tab, y = b.scrollTop; b.innerHTML = VIEW[tab](); b.dataset.t = tab; b.scrollTop = same && tab !== 'Trip' ? y : 0;
   $('pause').textContent = t(paused ? 'resume' : 'pause'); $('fast').textContent = t(fast ? 'normal' : 'fast'); $('mute').textContent = t(snd.muted ? 'unmute' : 'mute'); $('lleft').textContent = t('left'); $('here').textContent = t('here'); $('zin').ariaLabel = t('zin'); $('zout').ariaLabel = t('zout'); cv.ariaLabel = t('mapAria'); $('msea').querySelector('span').textContent = t('sea'); $('mland').querySelector('span').textContent = t('land'); $('veil').hidden = !paused; $('veil').textContent = t('paused'); $('pause').hidden = $('fast').hidden = !!S.over;
@@ -346,6 +350,6 @@ async function boot() {
   } catch (e) { console.error(e); $('ldt').textContent = t('loadfail'); return; }
   $('gl').addEventListener('webglcontextlost', () => location.reload());
   resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); $('load').hidden = true; $('menu').hidden = false; title(); requestAnimationFrame(frame);
-  if (location.hash === '#test') window.G = { get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };
+  if (location.hash === '#test') window.G = { snd, get S() { return S; }, get V() { return V; }, get moving() { return moving; }, view, look, setPlan, go, get plan() { return plan; }, advance, ambush, storm, begin, fresh, visit, plantFlag, get dlg() { return dlg; } };
 }
 boot();

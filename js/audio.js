@@ -1,6 +1,6 @@
 // 音。始まる前にすべて読み込み、復号まで済ませる。
 const LOOP = { bgm: 46.08, sea: 12, land: 12, war: 6.4 }, NAMES = ['bgm', 'sea', 'land', 'war', 'hit', 'hurt', 'tap', 'arrive', 'flag', 'storm'];
-const VOL = { bgm: .34, sea: .4, land: .3, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7 };
+const VOL = { bgm: .34, sea: .4, land: .16, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7 };
 let ac, master, buf = {}, on = {}; export let muted = false;
 export async function loadAudio(step) {
   const C = window.AudioContext || window.webkitAudioContext; if (!C) { NAMES.forEach(step); return; }
@@ -15,4 +15,5 @@ export function loop(n, want) { // 滑らかに入り、滑らかに消える
   if (want && !o) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[n]; s.loop = true; s.loopStart = .1; s.loopEnd = .1 + LOOP[n]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(VOL[n], t + 1.2); s.connect(g).connect(master); s.start(0, .1); on[n] = { s, g }; }
   if (!want && o) { o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(o.g.gain.value, t); o.g.gain.linearRampToValueAtTime(0, t + 1); o.s.stop(t + 1.1); on[n] = null; }
 }
+export const playing = () => Object.keys(on).filter(n => on[n]);
 export const suspend = h => { if (ac) h ? ac.suspend() : ac.resume(); };
