@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""音をすべて計算で作り、mp3にする(要 numpy, scipy, ffmpeg)。 python3 build_audio.py ../assets/audio"""
+"""音をすべて計算で作り、mp3にする(要 numpy, scipy, ffmpeg)。 python3 build_audio.py ../assets/audio [作る音の名…]"""
 import sys, os, subprocess, numpy as np
 from scipy.signal import lfilter, butter
 from scipy.io import wavfile
-OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True); SR=32000; rng=np.random.default_rng(3)
+OUT=sys.argv[1]; ONLY=sys.argv[2:]; os.makedirs(OUT,exist_ok=True); SR=32000; rng=np.random.default_rng(3)
 def t(d): return np.arange(int(SR*d))/SR
 def band(x,a,b): B,A=butter(2,[a/(SR/2),b/(SR/2)],'band'); return lfilter(B,A,x)
 def low(x,a): B,A=butter(2,a/(SR/2)); return lfilter(B,A,x)
 def save(n,x,br='64k',loop=0):
+    if ONLY and n not in ONLY: return
     x=x/np.max(np.abs(x))*.85
     if loop: x=np.concatenate([x,x[:int(SR*.4)]])      # 頭と尾を重ね、本体側で .1秒〜.1秒+長さ を繰り返す
     wavfile.write('/tmp/_a.wav',SR,(x*32767).astype(np.int16)); subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/_a.wav','-ac','1','-b:a',br,f'{OUT}/{n}.mp3'],check=True)
@@ -82,3 +83,79 @@ x=t(.28); save('swing',band(rng.normal(0,1,len(x)),700,4200)*np.sin(np.pi*np.min
 x=t(.45); save('block',drum(130,.45,.6)+sum(np.sin(2*np.pi*f*x)*np.exp(-x*k) for f,k in((320,26),(510,30),(1480,18)))*.6)
 x=t(.4); save('bow',np.sin(2*np.pi*(190-120*x)*x)*np.exp(-x*14)+band(rng.normal(0,1,len(x)),1500,6000)*np.exp(-x*12)*.35)
 x=t(.22); save('warn',(np.sin(2*np.pi*620*x)+np.sin(2*np.pi*930*x)*.5)*np.exp(-x*16))
+
+# ---- 場面ごとの曲。音は midi の番号、並びは (拍, 音, 長さ)
+hz=lambda m: 440*2**((m-69)/12)
+def tune(n,beat,beats,f): b=np.zeros(int(SR*beat*beats)); f(b,beat,beats); save(n,b,'48k',1); print(n,round(beat*beats,3))
+def ko(b,B,at,m,v=.5,d=2.6,br=.5): wrap(b,pluck(hz(m),d,br)*v,at*B)
+def fu(b,B,mel,v=.2):
+    for at,m,d in mel: wrap(b,flute(hz(m),d*B*1.12)*v,at*B)
+def bell(f,d=5): # 銅の鐸
+    T=t(d); return sum(a*np.sin(2*np.pi*f*h*T)*np.exp(-T*k) for h,a,k in((.5,.35,.8),(1,1,1.1),(1.19,.5,1.5),(2.0,.4,2.4),(2.74,.3,3.6),(4.1,.15,6)))*np.minimum(1,T/.004)
+def clap(v=1): x=t(.09); return band(rng.normal(0,1,len(x)),1200,3200)*np.exp(-x*60)*v
+def wood(f=820): x=t(.12); return np.sin(2*np.pi*f*x)*np.exp(-x*50)
+def ocarina(f,d): # 土笛。まるい音
+    T=t(d); e=np.minimum(1,T/.04)*np.minimum(1,(d-T)/.09); return e*(np.sin(2*np.pi*f*T+.03*np.sin(2*np.pi*5.5*T))+.07*np.sin(4*np.pi*f*T))
+def drone(L,ms): # 継ぎ目のない低い響き。周波数を曲の長さに合わせる
+    T=t(L); y=np.zeros(len(T))
+    for m in ms:
+        for h,a in((1,1),(2,.45),(3,.2)): k=round(hz(m)*h*L); y+=a*np.sin(2*np.pi*k/L*T)*(.75+.25*np.sin(2*np.pi*round(L/6)*T/L+m))
+    return y
+# 題: ゆるやかな琴の上がりと笛
+def _title(b,B,N):
+    for i,c in enumerate(([50,57,62,64],[47,54,59,62],[43,50,55,59],[45,52,57,64])*2):
+        for j,m in enumerate(c+[c[2]+12,c[3],c[2],c[1]]): ko(b,B,i*4+j*.5,m,.42 if j else .6,3.4)
+    fu(b,B,((4,69,3),(7,71,1),(8,74,3.4),(12,71,1.5),(13.5,69,2.4),(16,66,2),(18,69,2),(20,71,3.6),(24,74,2),(26,76,2),(28,74,3.6)),.24)
+    for i in (0,16): wrap(b,drum(58,1.6)*.5,i*B); wrap(b,bell(hz(62),5)*.1,i*B)
+tune('title',.9,32,_title)
+# 船旅: 三つ刻みで揺れる
+def _voy(b,B,N):
+    for i,c in enumerate(([45,52,57,60,57,52],[45,52,57,60,57,52],[41,48,53,57,53,48],[43,50,55,59,55,50])*2):
+        for j in range(12): ko(b,B,i*12+j,c[j%6]+(12 if j in(3,9) else 0),.5 if j%6==0 else .28,1.8,.35)
+        wrap(b,drum(52,1.1)*.45,i*12*B); wrap(b,drum(60,.7)*.2,(i*12+6)*B); wrap(b,wood(520)*.07,(i*12+9)*B)
+    fu(b,B,((6,69,6),(12,72,3),(15,74,3),(18,76,6),(24,72,5),(29,69,1),(30,69,6),(37,67,5),(42,71,5),(54,76,3),(57,79,3),(60,81,8),(69,79,3),(72,76,6),(78,72,6),(84,74,5),(90,71,6)),.24)
+tune('voyage',.29,96,_voy)
+# 里: 土笛と手拍子
+def _town(b,B,N):
+    mel='D.EGA.G.E.GAB...A.BdB.A.G.EGA...D.EGA.B.d.BdE...e.dBA.G.EGED...'; sc2={'D':74,'E':76,'G':79,'A':81,'B':83,'d':86,'e':88}
+    mel=mel.replace('dE.','de.')
+    for i,k in enumerate(mel):
+        if k!='.':
+            d=1
+            while i+d<len(mel) and mel[i+d]=='.' and d<3: d+=1
+            wrap(b,ocarina(hz(sc2[k]-12),d*B*.92)*.3,i*B); ko(b,B,i+64,sc2[k]-(12 if i%16<8 else 0),.62,2,.7)   # 後半は琴が歌う
+    for i,(lo,hi) in enumerate(((50,57),(52,59),(55,62),(57,64),(50,57),(55,62),(57,64),(50,57))*2):
+        for j in range(8): ko(b,B,i*8+j,(lo,hi,lo+12,hi)[j%4],.4 if j%4==0 else .24,1.3,.6)
+        for j in (2,6): wrap(b,clap(.5),(i*8+j)*B)
+        wrap(b,drum(78,.5,.2)*.4,i*8*B); wrap(b,drum(92,.4,.2)*.22,(i*8+5)*B)
+tune('town',.27,128,_town)
+# 都を探す土地: くり返す低い琴、遠い鐸、途切れる笛
+def _seek(b,B,N):
+    for i in range(8):
+        c=(40,47,52,55,52,47,50,47) if i%4<2 else (36,43,48,52,48,43,47,43) if i%4==2 else (38,45,50,54,50,45,47,45)
+        for j,m in enumerate(c): ko(b,B,i*8+j,m,.5 if j==0 else .27,2.4,.2)
+    for i,m in ((0,64),(20,71),(32,67),(52,62)): wrap(b,bell(hz(m),6)*.16,i*B)
+    fu(b,B,((10,71,4),(14,74,1.5),(15.5,76,4),(26,79,2),(28,76,1.6),(30,74,3),(42,76,2.5),(44.5,79,1.5),(46,83,4.5),(56,78,2),(58,74,2),(60,76,3)),.17)
+    for i in range(0,N,16): wrap(b,drum(50,1.5)*.4,i*B); wrap(b,drum(50,1.2)*.22,(i+1.5)*B)
+tune('seek',.46,64,_seek)
+# 嵐: 低い響きと乱れ打ち
+def _squall(b,B,N):
+    b+=drone(len(b)/SR,(33,34,40))*.09
+    for i in range(N):
+        a=(1,.3,.5,.3,.8,.3,.6,.7)[i%8]; wrap(b,drum(56 if i%8 in(0,4) else 74,.6)*a*.7,i*B)
+    for i in range(0,N,4):
+        for j,m in enumerate((57,58,64,58)): ko(b,B,i+j,m+(12 if i%16>=8 else 0),.26,.7,.9)
+    fu(b,B,((8,76,5),(13,77,3),(24,81,4),(28,77,1.5),(29.5,76,2.4),(48,82,6),(56,81,6)),.17)
+tune('squall',.2,64,_squall)
+# 女王の都: 鐸と太鼓、ゆっくりした琴
+def _queen(b,B,N):
+    b+=drone(len(b)/SR,(38,45))*.045
+    for i,(c,m) in enumerate((((50,57,62,66),62),((47,54,59,62),59),((43,50,55,59),67),((45,52,57,61),57))*2):
+        wrap(b,bell(hz(m),6)*.2,i*4*B); wrap(b,drum(54,1.7)*.6,i*4*B); wrap(b,drum(54,1.2)*.25,(i*4+3)*B)
+        for j,x in enumerate(c): ko(b,B,i*4+j*.12,x,.4,4); ko(b,B,i*4+2+j*.12,x+12,.2,3)
+    fu(b,B,((2,74,2),(4,78,2),(6,76,1),(7,74,1),(8,71,3.5),(12,73,2),(14,76,2),(16,78,3),(19,81,1),(20,83,3.4),(24,79,2),(26,78,1),(27,76,1),(28,76,1.6),(29.6,74,2.2)),.25)
+tune('queen',.92,32,_queen)
+# 一夜: 休むときの短い調べ
+a=np.zeros(int(SR*5.4))
+for i,m in enumerate((74,71,69,66,64,62)): y=pluck(hz(m),2.6,.2)*(.6-.05*i); j=int(i*.42*SR); a[j:j+len(y)]+=y[:len(a)-j]
+y=flute(hz(69),2.4)*.12; j=int(2.4*SR); a[j:j+len(y)]+=y; save('night',a,'48k')

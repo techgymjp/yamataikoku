@@ -72,6 +72,7 @@ const lead = () => { const p = moving.path.pts, e = p[p.length - 1], l = Math.hy
 let idleT = 0, lastF = 0, acc = 0, saveT = 0, uiT = 0;
 function frame(n) {
   requestAnimationFrame(frame); if (Ads.app) { if (Ads.isShowing()) { lastF = n; return; } Ads.banner(!!(idle || paused || Fight.state()?.paused || dlg.open && dlg.dataset.k)); } let dt = (n - lastF) / 1000; if (LITE && dt < .03) return; lastF = n; dt = Math.min(dt, .25);
+  music(n);
   if (vw < 2) resize(); if (Fight.on()) { if (!paused && !Fight.state().paused) { advance(dt / 60); } if (Fight.on()) { Fight.step(dt); return; } }   // 立ち回りの間は地図を描かず、力を回す
   if (S && !idle && !S.over && !paused && S.run) { advance(dt / 60 * (fast && !dlg.open ? 6 : 1)); if ((saveT += dt) > 5) { saveT = 0; save(); } }
   if (idle) { view.yaw += dt * .012; need = true; }
@@ -150,6 +151,10 @@ const atSea = () => S.boat && !S.over && GRID[cellAt(S)] === 0;
 function ambience() { // 春は鳥、夏は蝉、秋は虫、冬は静かに。夜は虫と梟
   const w = atSea(), s = Math.floor(season() + 1e-9) % 4, n = todI(tod()) === 4, k = w ? 'sea' : s === 3 || (n && s === 0) ? 'winter' : n ? 'insect' : s === 1 ? 'cicada' : 'land';
   for (const x of ['sea', 'land', 'cicada', 'insect', 'winter']) snd.loop(x, x === k); }
+// 場面の曲: 題・争い・嵐・女王の都・船旅・里・都を探す土地・道。境目で行き来しても替わりすぎないよう、すこし続いてから替える
+let gale = false, wantT = '', wantAt = 0;
+const mood = () => idle ? 'title' : !S ? null : S.over ? 'queen' : fight ? 'war' : gale ? 'squall' : S.at ? 'town' : atSea() ? 'voyage' : S.cp >= CPS.length ? 'seek' : 'bgm';
+function music(now) { const m = mood(); if (m !== wantT) { wantT = m; wantAt = now + (['title', 'queen', 'war', 'squall'].includes(m) ? 0 : 900); } if (now >= wantAt) snd.tune(m, m === 'queen' ? 3200 : 0); }
 // 一日の時刻(0 = 夜明け)と季節(五日で一つ進む)
 const SEASON = 5, tod = () => total() % 1, season = () => total() / SEASON, todI = f => f < .07 || f >= .97 ? 0 : f < .28 ? 1 : f < .5 ? 2 : f < .66 ? 3 : 4;
 let sk = '', seaS = -1; function skyHud() {
@@ -198,8 +203,8 @@ function illness() {
   show({ s: s(), h: t('sickT'), p: t('sickP', { p: L.crew[who][0] }), a: [[t('sickA'), r(t('sickAr'), { days: 1, vigor: 4 }, 1)], [t('sickB'), r(t('sickBr'), { vigor: -5 })]] });
 }
 function storm() {
-  snd.play('storm'); if (V) V.storm = true; const g = (sick('bu') ? 1.4 : 1) * (S.jisai ? 1 : 1.3), sea = () => scene('sea', PROP.boat(200, 138, 1.1));
-  const r = (txt, e) => () => { const x = apply(e), n = learn('jisai'); if (V) V.storm = false; show({ s: sea(), h: t('stormT'), p: `${txt}<p class="eff">${x}</p><p class="small">${n}</p>`, a: [[t('stGo'), done]] }); }, sm = k => `<small>${t(k)}</small>`;
+  snd.play('storm'); gale = true; if (V) V.storm = true; const g = (sick('bu') ? 1.4 : 1) * (S.jisai ? 1 : 1.3), sea = () => scene('sea', PROP.boat(200, 138, 1.1));
+  const r = (txt, e) => () => { const x = apply(e), n = learn('jisai'); gale = false; if (V) V.storm = false; show({ s: sea(), h: t('stormT'), p: `${txt}<p class="eff">${x}</p><p class="small">${n}</p>`, a: [[t('stGo'), done]] }); }, sm = k => `<small>${t(k)}</small>`;
   const a = S.jisai ? [[t('st1') + sm('st1s'), r(t('st1r'), { vigor: -13 * g, trust: 6 })]] : [[t('st4') + sm('st1s'), r(t('st4r'), { vigor: -18 })]]; a.push([t('st2') + sm('st2s'), r(t('st2r'), { food: -6, silk: S.silk ? -1 : 0, vigor: -4 * g })]);
   if (S.jisai && S.been.kuya) a.push([t('st3') + sm('st3s'), () => { S.jisai = false; r(t('st3r'), { vigor: -3, trust: -9 })(); }]);
   show({ s: scene('storm', PROP.boat(200, 136, 1.1) + (S.been.kuya && S.jisai ? at('jisai', 130, 126, .95) : '')), h: t('stormT'), p: S.jisai && S.been.kuya ? t('stormP') : t('stormP2').split(/(?<=[。.।!])\s*/)[0], a });
@@ -207,7 +212,7 @@ function storm() {
 
 // ---- 賊。戦うなら立ち回り(fight.js)へ
 function ambush(boat) {
-  S[boat ? 'pir' : 'ban']++; fight = { boat, look: view.d }; fast = false; snd.loop('war', true); snd.loop('bgm', false); snd.play('hurt'); view.yaw = 0; look(S, 22); if (V) V.foe = { boat, mode: 'wait', t: 0 }; Fight.KEYS.forEach(k => { new Image().src = `assets/scene/${k}.webp`; }); ui();
+  S[boat ? 'pir' : 'ban']++; fight = { boat, look: view.d }; fast = false; snd.play('hurt'); view.yaw = 0; look(S, 22); if (V) V.foe = { boat, mode: 'wait', t: 0 }; Fight.KEYS.forEach(k => { new Image().src = `assets/scene/${k}.webp`; }); ui();
   const a = [[t('fFight') + by(sick('bu') ? '' : 'bu'), brawl]]; if (S.silk >= 2) a.push([t('fPay'), () => { const x = apply({ silk: -2, vigor: -2 }); endFight(t(boat ? 'pirT' : 'banT'), t('fPayR'), x); }]);
   a.push([`${t('fRun')}<small>${t('fRunS')}</small>`, () => { if (Math.random() * 110 < S.vigor * .75) endFight(t('fRun'), t('fRunOk'), apply({ vigor: -8 })); else { const x = apply({ vigor: -8 }); show({ low: 1, h: t('fRun'), p: `${t('fRunNg')}<p class="eff">${x}</p>`, a: [[t('fFight'), brawl]] }); } }]);
   show({ low: 1, h: t(boat ? 'pirT' : 'banT'), p: t(boat ? 'pirP' : 'banP'), a });
@@ -221,7 +226,7 @@ function rematch(lose) {
   const skip = () => { clearTimeout(redoT); if (dlg.open) dlg.close(); lose(); };
   show({ low: 1, h: t('fLoseT'), p: '<div class="wait"><i></i></div>', a: [[`${t('redo')}<small>${t('redoS', { n: REDO - (S.redo || 0) })}</small>`, async () => { clearTimeout(redoT); if (await Ads.reward()) { S.redo = (S.redo || 0) + 1; brawl(); } else lose(); }], [t('go'), skip]] }); redoT = setTimeout(skip, 12000);
 }
-function endFight(h, p, x) { const d = fight?.look; fight = null; if (V) V.foe = null; snd.loop('war', false); snd.loop('bgm', true); show({ low: 1, h, p: `${p}<p class="eff">${x}</p>`, a: [[t('go'), () => { look(S, d); done(); }]] }); }
+function endFight(h, p, x) { const d = fight?.look; fight = null; if (V) V.foe = null; show({ low: 1, h, p: `${p}<p class="eff">${x}</p>`, a: [[t('go'), () => { look(S, d); done(); }]] }); }
 
 // ---- 国に着く
 function visit(id) {
@@ -255,7 +260,7 @@ const HEAR = 55, over = () => Math.max(0, S.trust - 40), isle = () => S.at === '
 const told = () => (S.told ||= []), hear = id => { const l = told(); if (l.includes(id)) return l.indexOf(id) + 1; if (l.length > 4 || S.trust < HEAR) return 0; return l.push(id); };
 const canBuy = () => S.silk >= 1 && S.food < 60;
 function deed(k, s, p, e, more) {
-  const b = { ...S }, x = apply(e); snd.play('tap'); hud(); if (S.over) return;
+  const b = { ...S }, x = apply(e); if (e.days) { snd.play('night'); snd.hush(4.6); } else snd.play('tap'); hud(); if (S.over) return;
   const row = ['food', 'vigor', 'silk', 'trust'].map(n => [n, Math.floor(b[n]), Math.floor(S[n])]).filter(([, u, v]) => u !== v).map(([n, u, v]) => `<div><dt>${t(n)}</dt><dd><bdi>${u} → <b>${v}</b></bdi></dd></div>`).join('');
   show({ s: `<div${e.days ? ' class="nite"' : ''}>${s}</div>`, h: t(k), p: `${p}<p class="eff">${x}</p>${row ? `<dl class="chg">${row}</dl>` : ''}`, a: [[t('go'), done], more?.()].filter(Boolean), esc: () => { dlg.close(); done(); } });
 }
@@ -273,7 +278,7 @@ const ACT = {
 // ---- 旗を立てて終わる
 function askFlag() { if (S.boat && GRID[cellAt(S)] < 2) return toast(t('flagSea')); show({ h: t('flagQ'), p: t('flagP'), a: [[t('flagYes'), () => plantFlag(false)], [t('flagNo'), done]], esc: () => dlg.close() }); }
 function plantFlag(timeup) {
-  if (S.over) return; if (Fight.on()) Fight.stop(); if (fight) { fight = null; if (V) V.foe = null; snd.loop('war', false); } if (dlg.open) dlg.close(); if (V) V.storm = false;
+  if (S.over) return; if (Fight.on()) Fight.stop(); if (fight) { fight = null; if (V) V.foe = null; } if (dlg.open) dlg.close(); gale = false; if (V) V.storm = false;
   S.over = true; moving = plan = pending = null; fast = false; S.flag = { x: S.x, y: S.y }; ['kyu', 'himiko', 'kagami', 'sonogo'].forEach(learn); S.res = judge(); const f = S.flag;
   flags.push({ lon: +(T.lon0 + f.x / MAPW * (T.lon1 - T.lon0)).toFixed(2), lat: +(T.lat1 - f.y / MAPH * (T.lat1 - T.lat0)).toFixed(2), a: S.res.a, s: +S.sea.toFixed(1), l: +S.land.toFixed(1), t: new Date().toISOString().slice(0, 10) }); flags = flags.slice(-200); try { localStorage.setItem(KF, JSON.stringify(flags)); } catch {}
   save(); setFlags(); view.yaw = 0; look(S, 40); snd.play('flag'); ui();
@@ -370,17 +375,18 @@ function howto() { const top = idle, shut = () => { if (top) ad(() => {}); }, o 
 function setFlags() { if (V) V.setFlags([...(S?.flag ? [S.flag] : []), ...(friend ? [friend] : []), ...flags.map(f => xy(f.lon, f.lat))].map(p => ({ x: p.x * PX, z: p.y * PX }))); }
 
 function begin(s) {
-  if (Fight.on()) Fight.stop(); snd.loop('war', false); S = s; idle = false; moving = plan = pending = fight = null; paused = fast = false; tab = 'Trip'; if (dlg.open) dlg.close(); if (V) { V.foe = null; V.storm = false; }
-  $('title').hidden = true; seaS = -1; for (const i of ['hud', 'tools', 'panel', 'sky']) $(i).hidden = false; resetFog(); sight(); sites(); setFlags(); view.yaw = 0; look(S, 42, true); resize(); snd.loop('bgm', true); save(); ui();
+  if (Fight.on()) Fight.stop(); S = s; idle = false; moving = plan = pending = fight = null; paused = fast = false; tab = 'Trip'; if (dlg.open) dlg.close(); if (V) { V.foe = null; V.storm = false; } { gale = false; }
+  $('title').hidden = true; seaS = -1; for (const i of ['hud', 'tools', 'panel', 'sky']) $(i).hidden = false; resetFog(); sight(); sites(); setFlags(); view.yaw = 0; look(S, 42, true); resize(); save(); ui();
   if (S.over) report();
   else if (!S.run) show({ s: scene('shore', PROP.boat(100, 142, .9) + at('wei', 190, 184, 1.05, { box: 1, beard: 1 }) + at('wei', 240, 184, .95, { scroll: 1, robe: '#3a4f7a' }) + at('wei', 288, 184, .95, { robe: '#3e6a52' }) + at('guard', 336, 184, .98)), h: t('openT'), o: TEXT.shishi.o, p: `${t('openP')}<p>${t('openP2')}</p>`, a: [[t('depart'), () => { S.run = 1; done(); }]] });
 }
 function toTitle() { // 旅は残したまま、題の画面へ
-  save(); if (Fight.on()) Fight.stop(); if (dlg.open) dlg.close(); for (const x of snd.playing()) snd.loop(x, false); S = moving = plan = pending = fight = aim = null; idle = true; paused = fast = false; if (V) { V.foe = null; V.storm = false; }
+  save(); if (Fight.on()) Fight.stop(); if (dlg.open) dlg.close(); for (const x of snd.playing()) snd.loop(x, false); S = moving = plan = pending = fight = aim = null; idle = true; paused = fast = false; if (V) { V.foe = null; V.storm = false; } { gale = false; }
   for (const i of ['hud', 'tools', 'panel', 'sky', 'veil']) $(i).hidden = true; $('title').hidden = false; Object.assign(view, VIEW0); resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); title();
 }
 function title() {
   const v = /^(ja|zh-Hant)$/.test(code); $('name').textContent = t('title'); $('title').className = v ? 'tate' : 'yoko'; $('how').textContent = t('howto'); const old = load(), ok = old?.track && old.run && !old.over; $('cont').hidden = !ok; $('cont').textContent = t('cont'); $('new').textContent = t(ok ? 'restart' : 'start'); $('new').className = ok ? '' : 'main'; $('langl').textContent = t('lang');
+  document.addEventListener('click', () => snd.wake(), { once: true });   // 触れるまでは鳴らせないので、題の曲は最初の一触れから
   $('cont').onclick = () => { snd.wake(); snd.play('tap'); ad(() => begin(old)); }; $('new').onclick = () => { snd.wake(); snd.play('tap'); ad(() => begin(fresh())); }; $('how').onclick = () => { snd.wake(); howto(); }; $('zuk').textContent = t('zukT'); $('zuk').hidden = !flags.length; $('zuk').onclick = () => { snd.wake(); zukan(); }; need = true;
 }
 async function boot() {
