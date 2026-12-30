@@ -139,6 +139,7 @@ function advance(d) {
     if (m.i >= P.length) { moving = null; if (m.site) { S.at = m.site; S.boat = false; S.x = SITES[m.site].x; S.y = SITES[m.site].y; pending = m.site; } save(); ui(); }
     else if (m.foe && m.days > m.foe && !dlg.open) { m.foe = 0; ambush(S.boat); }
   }
+  if (fight || spoils) { ambience(); return hud(); }   // 戦いとその結果を見る間は、出来事も時間切れも待たせる
   if (total() >= TOTAL - 1e-6) return plantFlag(true);
   ambience();
   hud(); if (S.vigor <= 0 && !fight) return collapse();
@@ -226,7 +227,7 @@ function rematch(lose) {
   const skip = () => { clearTimeout(redoT); if (dlg.open) dlg.close(); lose(); };
   show({ low: 1, h: t('fLoseT'), p: '<div class="wait"><i></i></div>', a: [[`${t('redo')}<small>${t('redoS', { n: REDO - (S.redo || 0) })}</small>`, async () => { clearTimeout(redoT); if (await Ads.reward()) { S.redo = (S.redo || 0) + 1; brawl(); } else lose(); }], [t('go'), skip]] }); redoT = setTimeout(skip, 12000);
 }
-function endFight(h, p, x) { const d = fight?.look; fight = null; if (V) V.foe = null; show({ low: 1, h, p: `${p}<p class="eff">${x}</p>`, a: [[t('go'), () => { look(S, d); done(); }]] }); }
+let spoils = false; function endFight(h, p, x) { const d = fight?.look; fight = null; spoils = true; if (V) V.foe = null; show({ low: 1, h, p: `${p}<p class="eff">${x}</p>`, a: [[t('go'), () => { spoils = false; look(S, d); done(); }]] }); }
 
 // ---- 国に着く
 function visit(id) {
@@ -375,13 +376,13 @@ function howto() { const top = idle, shut = () => { if (top) ad(() => {}); }, o 
 function setFlags() { if (V) V.setFlags([...(S?.flag ? [S.flag] : []), ...(friend ? [friend] : []), ...flags.map(f => xy(f.lon, f.lat))].map(p => ({ x: p.x * PX, z: p.y * PX }))); }
 
 function begin(s) {
-  if (Fight.on()) Fight.stop(); S = s; idle = false; moving = plan = pending = fight = null; paused = fast = false; tab = 'Trip'; if (dlg.open) dlg.close(); if (V) { V.foe = null; V.storm = false; } { gale = false; }
+  if (Fight.on()) Fight.stop(); S = s; idle = false; moving = plan = pending = fight = null; paused = fast = false; tab = 'Trip'; if (dlg.open) dlg.close(); if (V) { V.foe = null; V.storm = false; } { gale = spoils = false; }
   $('title').hidden = true; seaS = -1; for (const i of ['hud', 'tools', 'panel', 'sky']) $(i).hidden = false; resetFog(); sight(); sites(); setFlags(); view.yaw = 0; look(S, 42, true); resize(); save(); ui();
   if (S.over) report();
   else if (!S.run) show({ s: scene('shore', PROP.boat(100, 142, .9) + at('wei', 190, 184, 1.05, { box: 1, beard: 1 }) + at('wei', 240, 184, .95, { scroll: 1, robe: '#3a4f7a' }) + at('wei', 288, 184, .95, { robe: '#3e6a52' }) + at('guard', 336, 184, .98)), h: t('openT'), o: TEXT.shishi.o, p: `${t('openP')}<p>${t('openP2')}</p>`, a: [[t('depart'), () => { S.run = 1; done(); }]] });
 }
 function toTitle() { // 旅は残したまま、題の画面へ
-  save(); if (Fight.on()) Fight.stop(); if (dlg.open) dlg.close(); for (const x of snd.playing()) snd.loop(x, false); S = moving = plan = pending = fight = aim = null; idle = true; paused = fast = false; if (V) { V.foe = null; V.storm = false; } { gale = false; }
+  save(); if (Fight.on()) Fight.stop(); if (dlg.open) dlg.close(); for (const x of snd.playing()) snd.loop(x, false); S = moving = plan = pending = fight = aim = null; idle = true; paused = fast = false; if (V) { V.foe = null; V.storm = false; } { gale = spoils = false; }
   for (const i of ['hud', 'tools', 'panel', 'sky', 'veil']) $(i).hidden = true; $('title').hidden = false; Object.assign(view, VIEW0); resetFog(false); sites(); setFlags(); if (friend) look(friend, 160, true); resize(); title();
 }
 function title() {
