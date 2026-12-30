@@ -2,6 +2,7 @@ import { L, LANGS, code, detect, setLang, t, num } from './i18n.js';
 import * as snd from './audio.js';
 import * as Fight from './fight.js';
 import * as Ads from './ads.js';
+import * as Gala from './gala.js';
 const $ = id => document.getElementById(id), KEY = 'yamataikoku2', KF = 'yamataikoku.flags', URL0 = 'https://techgymjp.github.io/yamataikoku/';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[Math.random() * a.length | 0];
 const LITE = matchMedia('(pointer:coarse)').matches || innerWidth < 820, PC = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -28,7 +29,7 @@ const toS = p => V ? V.project(p.x * PX, p.y * PX) : { x: (p.x - view.x) * pxs()
 const toM = p => { if (V) { const q = V.pick(p.x, p.y); return q && { x: q.x / PX, y: q.z / PX }; } return { x: (p.x - vw / 2) / pxs() + view.x, y: (p.y - vh / 2) / pxs() + view.y }; };
 function fit() { view.d = clamp(view.d, 14, 1050); view.x = clamp(view.x, 0, MAPW); view.y = clamp(view.y, 0, MAPH); need = true; }
 let aim = null; const look = (p, d, quick) => { aim = { x: p.x, y: p.y, d: d || view.d }; if (quick) { Object.assign(view, aim); aim = null; } fit(); };
-function resize() { vw = cv.clientWidth; vh = cv.clientHeight; if (!vw || !vh) return; dpr = Math.min(LITE ? 1.5 : 2, devicePixelRatio || 1); cv.width = vw * dpr; cv.height = vh * dpr; V?.resize(vw, vh); need = true; }
+addEventListener('resize', () => Gala.fit(dlg)); function resize() { vw = cv.clientWidth; vh = cv.clientHeight; if (!vw || !vh) return; dpr = Math.min(LITE ? 1.5 : 2, devicePixelRatio || 1); cv.width = vw * dpr; cv.height = vh * dpr; V?.resize(vw, vh); need = true; }
 new ResizeObserver(resize).observe(cv);
 function zone() {
   const r = S.read, z = { ...SITES.fumi }, u = 1300 * (r.dist === 'li' ? .1 : LI_WEI);
@@ -75,6 +76,7 @@ function frame(n) {
   music(n);
   if (vw < 2) resize(); if (Fight.on()) { if (!paused && !Fight.state().paused) { advance(dt / 60); } if (Fight.on()) { Fight.step(dt); return; } }   // 立ち回りの間は地図を描かず、力を回す
   if (S && !idle && !S.over && !paused && S.run) { advance(dt / 60 * (fast && !dlg.open ? 6 : 1)); if ((saveT += dt) > 5) { saveT = 0; save(); } }
+  if (dlg.className === 'gala') return;   // 見せ場の間は地図を描かず、力を回す
   if (idle) { view.yaw += dt * .012; need = true; }
   if (moving && !paused && !ptr.size && !aim) { const k = 1 - Math.exp(-dt * 2), q = lead(); view.x += (q.x - view.x) * k; view.y += (q.y - view.y) * k; need = true; }
   if (aim) { const k = 1 - Math.exp(-dt * 4); if (moving) Object.assign(aim, lead()); for (const a of ['x', 'y', 'd']) view[a] += (aim[a] - view[a]) * k; if (Math.abs(aim.d - view.d) < aim.d * .01 && Math.hypot(aim.x - view.x, aim.y - view.y) < 2) aim = null; need = true; }
@@ -154,8 +156,9 @@ function ambience() { // 春は鳥、夏は蝉、秋は虫、冬は静かに。�
   for (const x of ['sea', 'land', 'cicada', 'insect', 'winter']) snd.loop(x, x === k); }
 // 場面の曲: 題・争い・嵐・女王の都・船旅・里・都を探す土地・道。境目で行き来しても替わりすぎないよう、すこし続いてから替える
 let gale = false, wantT = '', wantAt = 0;
-const mood = () => idle ? 'title' : !S ? null : S.over ? 'queen' : fight ? 'war' : gale ? 'squall' : S.at ? 'town' : atSea() ? 'voyage' : S.cp >= CPS.length ? 'seek' : 'bgm';
-function music(now) { const m = mood(); if (m !== wantT) { wantT = m; wantAt = now + (['title', 'queen', 'war', 'squall'].includes(m) ? 0 : 900); } if (now >= wantAt) snd.tune(m, m === 'queen' ? 3200 : 0); }
+const theme = () => Gala.GALA[S.at] ? 'c_' + S.at : 'town';
+const mood = () => idle ? 'title' : !S ? null : S.over ? 'queen' : fight ? 'war' : gale ? 'squall' : S.at ? theme() : atSea() ? 'voyage' : S.cp >= CPS.length ? 'seek' : 'bgm';
+function music(now) { const m = mood(); if (m !== wantT) { wantT = m; wantAt = now + (['title', 'queen', 'war', 'squall'].includes(m) || dlg.className === 'gala' ? 0 : 900); } if (now >= wantAt) snd.tune(m, m === 'queen' ? 3200 : 0); }
 // 一日の時刻(0 = 夜明け)と季節(五日で一つ進む)
 const SEASON = 5, tod = () => total() % 1, season = () => total() / SEASON, todI = f => f < .07 || f >= .97 ? 0 : f < .28 ? 1 : f < .5 ? 2 : f < .66 ? 3 : 4;
 let sk = '', seaS = -1; function skyHud() {
@@ -180,10 +183,10 @@ function collapse() {
 // ---- 対話
 const dlg = $('dlg'); let onEsc = null; dlg.addEventListener('cancel', e => { e.preventDefault(); onEsc?.(); });
 let redoT = 0; function show({ k = '', s = '', h, p = '', o = '', a, low, esc }) {
-  onEsc = esc || null; clearTimeout(redoT); dlg.dataset.k = k; dlg.className = low ? 'low' : '';
+  onEsc = esc || null; clearTimeout(redoT); dlg.dataset.k = k; dlg.className = low === 'gala' ? low : low ? 'low' : '';
   dlg.innerHTML = `${s}<div class="in"><h2>${h}</h2>${o ? slips(o) : ''}<div>${p}</div><div class="acts">${a.map((x, i) => x[2] || `<button data-i="${i}"${i ? '' : ' class="main"'}>${x[0]}</button>`).join('')}</div></div>`;
   dlg.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { snd.play('tap'); const f = a[b.dataset.i][1]; dlg.close(); f(); });
-  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; Gala.fit(dlg); dlg.querySelectorAll('canvas[data-fx]').forEach(Gala.run);
 }
 const done = () => { save(); need = true; ui(); };
 const LAB = ['food', 'vigor', 'silk', 'trust', 'days'];
@@ -195,8 +198,8 @@ function apply(e = {}) {
 const learn = k => { if (k && !S.lore[k]) { S.lore[k] = 1; return t('added'); } return ''; };
 const by = m => m ? `<small>${t('by', { p: L.crew[m][0] })}</small>` : '';
 function event(ev, after = done) {
-  S.ev[ev.id] = 1; const E = L.ev[ev.id], s = ev.s();
-  show({ s, h: E[0], p: E[1], a: ev.a.map((c, i) => [c, i]).filter(([c]) => (!c.m || !sick(c.m)) && S.silk >= -(c.e.silk || 0)).map(([c, i]) => [E[2 + i * 2] + by(c.m), () => { const x = apply(c.e), n = learn(ev.t); show({ s: ev.s(), h: E[0], p: `${E[3 + i * 2]}<p class="eff">${x}</p><p class="small">${n}</p>`, o: ev.t ? TEXT[ev.t].o : '', a: [[t('go'), after]] }); }]) });
+  S.ev[ev.id] = 1; const E = L.ev[ev.id], town = ev.w === 'town', pic = () => town ? Gala.wrap(ev.s(), ev.id) : ev.s(), s = pic(); if (town) { snd.play('e_' + ev.id); snd.hush(2.6); }
+  show({ s, h: E[0], p: E[1], a: ev.a.map((c, i) => [c, i]).filter(([c]) => (!c.m || !sick(c.m)) && S.silk >= -(c.e.silk || 0)).map(([c, i]) => [E[2 + i * 2] + by(c.m), () => { const x = apply(c.e), n = learn(ev.t); show({ s: pic(), h: E[0], p: `${E[3 + i * 2]}<p class="eff">${x}</p><p class="small">${n}</p>`, o: ev.t ? TEXT[ev.t].o : '', a: [[t('go'), after]] }); }]) });
 }
 function illness() {
   const who = pick(['yaku', 'sho', 'soku', 'bu']); S.ill = who; const s = () => scene('forest', PROP.fire(200, 186, .9) + at('wei', 120, 184, .95, { robe: '#3e6a52' }) + at('guard', 290, 184, .95));
@@ -231,7 +234,7 @@ let spoils = false; function endFight(h, p, x) { const d = fight?.look; fight = 
 
 // ---- 国に着く
 function visit(id) {
-  const first = !S.been[id]; S.been[id] = S.seen[id] = 1; need = true; sites(); look(S, 48); snd.play('arrive');
+  const first = !S.been[id]; S.been[id] = S.seen[id] = 1; need = true; sites(); look(S, 48); if (!first || !Gala.GALA[id]) snd.play('arrive');
   if (S.ill && first) { S.ill = ''; toast(t('healed')); }
   if (S.jisai && S.been.matsuro && !S.ev.jisai2) return event(JISAI_END, () => { S.been[id] = first ? 0 : 1; visit2(id, first); });
   visit2(id, first);
@@ -245,7 +248,8 @@ const CPSC = { kuya: () => scene('shore', PROP.boat(110, 142, .9) + at('jisai', 
 function checkpoint(id, i) {
   const n0 = S.cp; while (S.cp < CPS.length && S.been[CPS[S.cp]]) S.cp++; learn(id); if (id === 'ito') { learn('sotsu'); learn('tsu'); } if (id === 'kuya') S.food = Math.max(S.food, 30);
   const g = LEGS[i], m = measureLeg(g), x = (id === 'kuya' ? `<p>${t('kuyaX')}</p>` : '') + (id === 'ito' ? `<p>${t('itoX')}</p>` : '') + (n0 === S.cp ? `<p>${t('orderNote', { p: name(CPS[S.cp]) })}</p>` : '');
-  show({ s: CPSC[id](), h: t('arrived', { p: name(id) }), o: TEXT[id].o, p: `${L.text[id][1]}<div class="sum">${t('textLi')} <b>${t(g.yo ? 'li' : 'liX', { n: num(g.li) })}</b>${g.d ? ` ${L.dir[g.d]}` : ''}<br>${t('measured')} <b>${t('km', { n: Math.round(m.km) })}</b>${g.d ? ` ${d8(m.br)}` : ''}<br>${t('expLi', { a: num(Math.round(g.li * .07)), b: num(Math.round(g.li * .1)) })}</div>${x}<p class="small">${t('nowIs', { p: now(id) })}</p>`, a: [[t('enter'), () => S.cp === 7 && !S.ev.p2 ? phaseTwo() : done()]] });
+  const tell = () => show({ s: `<div class="ev">${CPSC[id]()}<canvas data-fx="${Gala.GALA[id].fx[1]}"></canvas></div>`, h: t('arrived', { p: name(id) }), o: TEXT[id].o, p: `${L.text[id][1]}<div class="sum">${t('textLi')} <b>${t(g.yo ? 'li' : 'liX', { n: num(g.li) })}</b>${g.d ? ` ${L.dir[g.d]}` : ''}<br>${t('measured')} <b>${t('km', { n: Math.round(m.km) })}</b>${g.d ? ` ${d8(m.br)}` : ''}<br>${t('expLi', { a: num(Math.round(g.li * .07)), b: num(Math.round(g.li * .1)) })}</div>${x}<p class="small">${t('nowIs', { p: now(id) })}</p>`, a: [[t('enter'), () => S.cp === 7 && !S.ev.p2 ? phaseTwo() : done()]] });
+  show({ low: 'gala', s: Gala.html(id, name(id)), h: name(id), a: [[t('go'), tell]] });   // まず見せ場、それから原文
 }
 function phaseTwo() {
   S.ev.p2 = 1; ['yama', 'toma', 'kunu', 'li'].forEach(learn);
@@ -286,7 +290,7 @@ function plantFlag(timeup) {
   show({ s: scene('village', PROP.tower(70, 160, 1.05) + PROP.tower(335, 160, 1.05) + PROP.store(200, 140, .9) + at('spear', 150, 186, 1) + at('spear', 250, 186, 1)), h: t(timeup ? 'timeT' : 'gateT'), o: TEXT.kyu.o, p: t(timeup ? 'timeP' : 'gateP'), a: [[t('gateA'), queen]] });
 }
 function queen() {
-  show({ s: scene('hall', at('queen', 200, 150, 1.05) + '<path d="M96 10h208v132H96z" fill="#d9c48f" opacity=".42"/>' + Array.from({ length: 20 }, (_, i) => `<path d="M96 ${14 + i * 6.6}h208" stroke="#8b6b34" opacity=".6"/>`).join('') + at('woman', 66, 184, .9) + at('woman', 336, 184, .9)), h: t('queenT'), o: TEXT.himiko.o, p: t('queenP'), a: [[t('queenA'), () => show({ s: scene('hall', at('wei', 130, 182, 1.15, { box: 1, beard: 1 }) + at('chief', 260, 180, 1.15) + '<g transform="translate(196 60)"><path d="M-16 0h32v18h-32z" fill="#e3b93f"/><path d="M-9 0q9-16 18 0z" fill="#c9982a"/></g>'), h: t('wangT'), o: TEXT.keisho.o, p: L.text.keisho[1], a: [[t('wangA'), report]] })]] });
+  show({ s: Gala.wrap(scene('hall', at('queen', 200, 150, 1.05) + '<path d="M96 10h208v132H96z" fill="#d9c48f" opacity=".42"/>' + Array.from({ length: 20 }, (_, i) => `<path d="M96 ${14 + i * 6.6}h208" stroke="#8b6b34" opacity=".6"/>`).join('') + at('woman', 66, 184, .9) + at('woman', 336, 184, .9)), 'hall'), h: t('queenT'), o: TEXT.himiko.o, p: t('queenP'), a: [[t('queenA'), () => show({ s: Gala.wrap(scene('hall', at('wei', 130, 182, 1.15, { box: 1, beard: 1 }) + at('chief', 260, 180, 1.15) + '<g transform="translate(196 60)"><path d="M-16 0h32v18h-32z" fill="#e3b93f"/><path d="M-9 0q9-16 18 0z" fill="#c9982a"/></g>'), 'hall'), h: t('wangT'), o: TEXT.keisho.o, p: L.text.keisho[1], a: [[t('wangA'), report]] })]] });
 }
 function judge() {
   const p = S.flag, F = SITES.fumi, pa = findPath(F, p, 'sea'), km = pa ? pa.km : kmBetween(F, p), li = km / 1.3, br = bearing(F, p), avg = 101, rt = [li / avg, li / 434], sd = angDiff(br, 180);

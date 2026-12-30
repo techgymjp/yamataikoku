@@ -1,9 +1,9 @@
 // 音。始まる前にすべて読み込み、復号まで済ませる。
 // 曲(TUNES)は一度に一つだけ流す。読み込みは始めに済ませ、復号は使うときに行い、鳴り終えたら捨てて記憶を空ける
-export const TUNES = ['bgm', 'title', 'voyage', 'town', 'seek', 'squall', 'queen', 'war'];
-const LOOP = { title: 28.8, voyage: 27.84, town: 34.56, seek: 29.44, squall: 12.8, queen: 29.44, bgm: 46.08, sea: 12, land: 12, cicada: 12, insect: 12, winter: 12, war: 6.4 };
-export const NAMES = ['bgm', 'title', 'voyage', 'town', 'seek', 'squall', 'queen', 'night', 'sea', 'land', 'cicada', 'insect', 'winter', 'war', 'hit', 'hurt', 'tap', 'arrive', 'flag', 'storm', 'swing', 'block', 'bow', 'warn'];
-const VOL = { title: .26, voyage: .23, town: .3, seek: .3, squall: .36, queen: .27, night: .4, bgm: .34, sea: .4, land: .16, cicada: .1, insect: .12, winter: .14, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7, swing: .35, block: .5, bow: .4, warn: .28 };
+export const TUNES = ['bgm', 'title', 'voyage', 'town', 'seek', 'squall', 'queen', 'war', 'c_kuya', 'c_tsushima', 'c_iki', 'c_matsuro', 'c_ito', 'c_na', 'c_fumi'];   // c_ は国ごとの曲
+const LOOP = { c_kuya: 19.2, c_tsushima: 20, c_iki: 21.12, c_matsuro: 20.16, c_ito: 21.6, c_na: 21.28, c_fumi: 21, title: 28.8, voyage: 27.84, town: 34.56, seek: 29.44, squall: 12.8, queen: 29.44, bgm: 46.08, sea: 12, land: 12, cicada: 12, insect: 12, winter: 12, war: 6.4 };
+export const NAMES = ['bgm', 'title', 'voyage', 'town', 'seek', 'squall', 'queen', 'night', 'c_kuya', 'c_tsushima', 'c_iki', 'c_matsuro', 'c_ito', 'c_na', 'c_fumi', 'e_koromo', 'e_teshoku', 'e_hadashi', 'e_mo', 'e_sake', 'e_haku', 'e_ine', 'e_ichi', 'e_hei', 'sea', 'land', 'cicada', 'insect', 'winter', 'war', 'hit', 'hurt', 'tap', 'arrive', 'flag', 'storm', 'swing', 'block', 'bow', 'warn'];
+const VOL = { c_kuya: 0.25, c_tsushima: 0.26, c_iki: 0.24, c_matsuro: 0.28, c_ito: 0.27, c_na: 0.33, c_fumi: 0.21, e_koromo: 0.27, e_teshoku: 0.36, e_hadashi: 0.46, e_mo: 0.43, e_sake: 0.33, e_haku: 0.58, e_ine: 0.41, e_ichi: 0.47, e_hei: 0.37, title: .26, voyage: .23, town: .3, seek: .3, squall: .36, queen: .27, night: .4, bgm: .34, sea: .4, land: .16, cicada: .1, insect: .12, winter: .14, war: .5, hit: .5, hurt: .6, tap: .22, arrive: .5, flag: .7, storm: .7, swing: .35, block: .5, bow: .4, warn: .28 };
 let ac, master, buf = {}, on = {}, raw = {}, cur = null, node = null, pos = {}, wait = 0; export let muted = false;
 export async function loadAudio(step) {
   const C = window.AudioContext || window.webkitAudioContext; if (!C) { NAMES.forEach(step); return; }
