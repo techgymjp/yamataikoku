@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Cerita warga",
+  "hintNo": "Warga enggan bicara soal ibu kota. Jika kepercayaan {n}, mungkin mereka mau.",
+  "trP": "Warga percaya padamu: tambahan {n}",
+  "h1": "“Katanya dari komanderi ke negeri ratu lebih dari 12.000 li, sampai Fumi 10.700. Sisanya sekitar 1.300.”",
+  "h2": "“Kata ayahku, ibu kota ratu ada di selatan negeri-negeri utara.”",
+  "h3": "“Lewat air sepuluh hari, lewat darat sebulan. Tukang perahu dan pemikul semua bilang begitu.”",
+  "h4": "“Menyeberangi laut ke timur negeri ratu, ada lagi negeri orang Wa. Berarti di timur ibu kota ada laut.”",
+  "h5": "“Kunu yang tak tunduk pada ratu ada di selatan perbatasannya. Di selatan ibu kota pasti masih ada tempat untuk satu negeri.”",
+  "buyP": "Kamu membentangkan sutra di pasar dan orang-orang berkumpul. Penerjemah menyepakati harga; beras, ikan kering, dan kacang pun dikemas.",
+  "restP": "Kalian makan di sekeliling api, memijat kaki, lalu tidur. Saat fajar, semua tampak lebih segar.",
+  "restH": "Obat tabib juga manjur. {p} sudah sembuh.",
+  "campP": "Rombongan menangkap ikan di sungai dan memetik sayuran di padang. Menjelang senja, keranjang sudah penuh.",
+  "campB": "Kalian menurunkan kail dari perahu dan memancing sepanjang hari.",
   "title": "Jalan ke Yamatai: Mencari Ibu Kota Sang Ratu",
   "start": "Berangkat",
   "cont": "Lanjutkan",
@@ -320,7 +333,7 @@
   ],
   [
    "Bekal, tenaga, sutra, percaya",
-   "Bekal berkurang 1 per hari; jika habis, tenaga turun. Jika tenaga habis, kamu kehilangan dua hari. Sutra untuk berbelanja dan berunding. Percaya adalah kepercayaan penduduk desa."
+   "Bekal berkurang 1 per hari; jika habis, tenaga turun. Jika tenaga habis, kamu kehilangan dua hari. Sutra untuk berbelanja dan berunding. Percaya adalah kepercayaan penduduk desa. Makin tinggi kepercayaan, makin banyak makanan di pasar dan tenaga yang pulih saat beristirahat di desa. Mulai 55, menyelidiki tempat juga memberi petunjuk tentang ibu kota."
   ],
   [
    "Badai dan penjahat",

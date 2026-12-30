@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "What villagers say",
+  "hintNo": "The villagers are wary of speaking about the capital. With trust at {n}, they might.",
+  "trP": "The villagers trust you: {n} extra",
+  "h1": "\"They say it is over 12,000 li from the commandery to the queen's land, and 10,700 to Fumi. That leaves some 1,300.\"",
+  "h2": "\"My father said the queen's capital lies to the south of the northern countries.\"",
+  "h3": "\"Ten days by water, one month by land. Boatmen and bearers all say the same.\"",
+  "h4": "\"Cross the sea east of the queen's land and there are more countries of the Wa. So there must be sea to the east of the capital.\"",
+  "h5": "\"Kunu, which defies the queen, lies south of her border. There must be room for another country south of the capital.\"",
+  "buyP": "You spread out the silk at the market and a crowd gathers. The interpreter settles the price, and rice, dried fish and beans are packed for you.",
+  "restP": "You eat around the fire, rub your tired feet and sleep. By dawn everyone looks stronger.",
+  "restH": "The physician's medicine worked too. {p} has recovered.",
+  "campP": "The party fished in the stream and picked greens in the fields. By dusk the baskets were full.",
+  "campB": "You let down lines from the boat and fished all day.",
   "title": "Road to Yamatai: The Lost Queen's Capital",
   "start": "Set out",
   "cont": "Continue",
@@ -320,7 +333,7 @@
   ],
   [
    "Food, spirit, silk, trust",
-   "Food drops by 1 each day; when it runs out, your spirit falls. If spirit runs out, you lose two days. Silk is for buying and bargaining. Trust is the faith villagers have in you."
+   "Food drops by 1 each day; when it runs out, your spirit falls. If spirit runs out, you lose two days. Silk is for buying and bargaining. Trust is the faith villagers have in you. The higher your trust, the more food you get at markets and the more spirit you regain when resting in a village. At 55 or more, surveying also brings clues about the capital."
   ],
   [
    "Storms and raiders",

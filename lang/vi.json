@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Lời kể của dân làng",
+  "hintNo": "Dân làng ngại nói về kinh đô. Khi lòng tin đạt {n}, có lẽ họ sẽ kể.",
+  "trP": "Dân làng tin tưởng bạn: thêm {n}",
+  "h1": "“Nghe nói từ quận đến nước của nữ vương hơn 12.000 lý, đến Fumi là 10.700. Còn lại chừng 1.300.”",
+  "h2": "“Cha tôi bảo kinh đô nữ vương nằm về phía nam các nước phương bắc.”",
+  "h3": "“Đường thủy mười ngày, đường bộ một tháng. Người chèo thuyền hay phu khuân vác đều nói vậy.”",
+  "h4": "“Từ nước nữ vương vượt biển về phía đông lại có nước của người Oa. Vậy phía đông kinh đô hẳn là biển.”",
+  "h5": "“Nước Kunu không theo nữ vương nằm ở phía nam bờ cõi của bà. Phía nam kinh đô hẳn còn đất cho một nước nữa.”",
+  "buyP": "Bạn trải lụa ra giữa chợ, người dân xúm lại. Thông ngôn chốt giá, rồi gạo, cá khô và đậu được đóng vào bao.",
+  "restP": "Cả đoàn quây quần bên lửa ăn no, xoa bóp chân rồi ngủ. Trời sáng, ai nấy đều khỏe lại.",
+  "restH": "Thuốc của y quan cũng có tác dụng. {p} đã khỏi bệnh.",
+  "campP": "Cả đoàn bắt cá bên sông và hái rau ngoài đồng. Đến chiều tối, giỏ đã đầy.",
+  "campB": "Mọi người thả câu từ thuyền và bắt cá suốt một ngày.",
   "title": "Đường đến Yamatai: Tìm kinh đô nữ vương",
   "start": "Lên đường",
   "cont": "Chơi tiếp",
@@ -320,7 +333,7 @@
   ],
   [
    "Lương · Sức · Lụa · Tín",
-   "Lương giảm 1 mỗi ngày, hết lương thì sức giảm. Kiệt sức thì mất hai ngày. Lụa dùng để mua bán và thương lượng. Tín là lòng tin của dân làng."
+   "Lương giảm 1 mỗi ngày, hết lương thì sức giảm. Kiệt sức thì mất hai ngày. Lụa dùng để mua bán và thương lượng. Tín là lòng tin của dân làng. Lòng tin càng cao, lương thực mua ở chợ và sức lực hồi lại khi nghỉ trong làng càng nhiều. Từ 55 trở lên, khi khảo sát bạn còn nghe được manh mối về kinh đô."
   ],
   [
    "Bão và giặc cướp",

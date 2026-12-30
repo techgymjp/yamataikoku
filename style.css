@@ -151,3 +151,7 @@ dialog h3:first-child{margin-top:0}
 }
 @media(max-width:520px){#menu,#load{width:min(230px,54vw)}#tabs button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+/* 行いの前と後 */
+.chg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 0;padding:10px 14px;background:var(--lac2);border-radius:4px}.chg div{display:flex;gap:8px;align-items:baseline}.chg dt{color:var(--dim);font-size:14px}.chg dd{margin:0;font-size:18px;font-variant-numeric:tabular-nums}.chg b{color:var(--bam)}
+.nite{animation:nite 2.4s ease-in-out}@keyframes nite{0%{filter:none}40%,55%{filter:brightness(.22) saturate(.6) hue-rotate(14deg)}100%{filter:none}}
+@media(prefers-reduced-motion:reduce){.nite{animation:none}}

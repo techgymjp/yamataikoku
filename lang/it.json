@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Quello che dice la gente",
+  "hintNo": "Gli abitanti non parlano volentieri della capitale. Con fiducia {n}, forse lo faranno.",
+  "trP": "Gli abitanti si fidano di te: {n} in più",
+  "h1": "«Dal comando al paese della regina ci sono oltre 12.000 li, fino a Fumi 10.700. Ne restano circa 1.300.»",
+  "h2": "«Mio padre diceva che la capitale della regina è a sud dei paesi del nord.»",
+  "h3": "«Dieci giorni per acqua, un mese per terra. Barcaioli e portatori dicono tutti così.»",
+  "h4": "«Attraversando il mare a est del paese della regina ci sono altri paesi dei Wa. A est della capitale dev’esserci il mare.»",
+  "h5": "«Kunu, che non obbedisce alla regina, sta a sud del suo confine. A sud della capitale dev’esserci posto per un altro paese.»",
+  "buyP": "Stendi la seta al mercato e la gente si raduna. L’interprete concorda il prezzo; riso, pesce secco e fagioli vengono imballati.",
+  "restP": "Mangiate attorno al fuoco, vi massaggiate i piedi e dormite. All’alba tutti hanno ripreso le forze.",
+  "restH": "Anche la medicina ha funzionato. {p}: malattia guarita.",
+  "campP": "Il gruppo ha pescato nel fiume e raccolto erbe nei campi. Al tramonto le ceste erano piene.",
+  "campB": "Avete calato le lenze dalla barca e pescato tutto il giorno.",
   "title": "La via per Yamatai: la regina perduta",
   "start": "Parti",
   "cont": "Continua",
@@ -320,7 +333,7 @@
   ],
   [
    "Cibo, forze, seta, fiducia",
-   "Il cibo cala di 1 al giorno; quando finisce, le forze crollano. Senza forze perdi due giorni. La seta serve per comprare e trattare. La fiducia è quella della gente dei villaggi."
+   "Il cibo cala di 1 al giorno; quando finisce, le forze crollano. Senza forze perdi due giorni. La seta serve per comprare e trattare. La fiducia è quella della gente dei villaggi. Più alta è la fiducia, più cibo ottieni al mercato e più forze recuperi riposando in un villaggio. Da 55 in su, esplorando senti anche indizi sulla capitale."
   ],
   [
    "Tempeste e briganti",

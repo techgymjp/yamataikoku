@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Ce que disent les villageois",
+  "hintNo": "Les villageois hésitent à parler de la capitale. Avec {n} de confiance, ils le feraient peut-être.",
+  "trP": "Les villageois vous font confiance : {n} de plus",
+  "h1": "« De la commanderie au pays de la reine, on compte plus de 12 000 li, et 10 700 jusqu’à Fumi. Il en reste 1 300 environ. »",
+  "h2": "« Mon père disait que la capitale de la reine est au sud des pays du nord. »",
+  "h3": "« Dix jours par l’eau, un mois par la terre. Bateliers et porteurs disent tous pareil. »",
+  "h4": "« En traversant la mer à l’est du pays de la reine, on trouve d’autres pays des Wa. Il doit y avoir la mer à l’est de la capitale. »",
+  "h5": "« Kunu, qui n’obéit pas à la reine, est au sud de sa frontière. Il doit rester de la place pour un pays au sud de la capitale. »",
+  "buyP": "Vous étalez la soie au marché et la foule s’approche. L’interprète fixe le prix ; on vous emballe riz, poisson séché et haricots.",
+  "restP": "On mange autour du feu, on se masse les pieds et on dort. À l’aube, chacun a repris des forces.",
+  "restH": "Le remède a agi, lui aussi. {p} : guérison complète.",
+  "campP": "La troupe a pêché dans la rivière et cueilli des herbes dans les champs. Au soir, les paniers étaient pleins.",
+  "campB": "Vous avez jeté les lignes depuis le bateau et pêché toute la journée.",
   "title": "La route de Yamatai : la reine perdue",
   "start": "Partir en voyage",
   "cont": "Continuer",
@@ -320,7 +333,7 @@
   ],
   [
    "Vivres, énergie, soie, crédit",
-   "Les vivres baissent de 1 par jour ; épuisés, l’énergie chute. Sans énergie, vous perdez deux jours. La soie sert à acheter et à négocier. Le crédit est la confiance des villageois."
+   "Les vivres baissent de 1 par jour ; épuisés, l’énergie chute. Sans énergie, vous perdez deux jours. La soie sert à acheter et à négocier. Le crédit est la confiance des villageois. Plus la confiance est haute, plus vous obtenez de vivres au marché et de forces en vous reposant au village. À partir de 55, explorer un lieu apporte aussi des indices sur la capitale."
   ],
   [
    "Tempêtes et brigands",

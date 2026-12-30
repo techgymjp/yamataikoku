@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "O que o povo conta",
+  "hintNo": "Os aldeões evitam falar da capital. Com {n} de confiança, talvez falem.",
+  "trP": "Os aldeões confiam em você: {n} a mais",
+  "h1": "“Dizem que da comandância até o país da rainha são mais de 12.000 li, e 10.700 até Fumi. Restam uns 1.300.”",
+  "h2": "“Meu pai dizia que a capital da rainha fica ao sul dos países do norte.”",
+  "h3": "“Dez dias por água, um mês por terra. Barqueiros e carregadores dizem o mesmo.”",
+  "h4": "“Cruzando o mar a leste do país da rainha, há mais países dos wa. A leste da capital deve haver mar.”",
+  "h5": "“Kunu, que não obedece à rainha, fica ao sul da fronteira dela. Ao sul da capital deve caber outro país.”",
+  "buyP": "Você estende a seda no mercado e as pessoas se juntam. O intérprete acerta o preço, e arroz, peixe seco e feijão são embalados.",
+  "restP": "Vocês comem em volta do fogo, massageiam os pés e dormem. Ao amanhecer, todos parecem mais fortes.",
+  "restH": "O remédio também fez efeito. {p}: doença curada.",
+  "campP": "O grupo pescou no rio e colheu verduras no campo. Ao anoitecer, os cestos estavam cheios.",
+  "campB": "Vocês lançaram as linhas do barco e pescaram o dia todo.",
   "title": "Rumo a Yamatai: a capital perdida",
   "start": "Partir",
   "cont": "Continuar",
@@ -320,7 +333,7 @@
   ],
   [
    "Comida, ânimo, seda, confiança",
-   "A comida cai 1 por dia; se acabar, o ânimo diminui. Sem ânimo, você perde dois dias. A seda serve para compras e negociações. A confiança é a fé que os aldeões têm em você."
+   "A comida cai 1 por dia; se acabar, o ânimo diminui. Sem ânimo, você perde dois dias. A seda serve para compras e negociações. A confiança é a fé que os aldeões têm em você. Quanto maior a confiança, mais comida você consegue no mercado e mais ânimo recupera ao descansar numa aldeia. Com 55 ou mais, ao explorar você também ouve pistas sobre a capital."
   ],
   [
    "Tempestades e assaltos",

@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Köylülerin anlattıkları",
+  "hintNo": "Köylüler başkentten söz etmek istemiyor. Güven {n} olursa anlatabilirler.",
+  "trP": "Köylüler size güveniyor: {n} fazla",
+  "h1": "“Eyaletten kraliçenin ülkesine 12.000 li’den fazla derler, Fumi’ye kadar 10.700. Geriye 1.300 kadar kalır.”",
+  "h2": "“Babam, kraliçenin başkentinin kuzeydeki ülkelerin güneyinde olduğunu söylerdi.”",
+  "h3": "“Suyla on gün, karadan bir ay. Kayıkçılar da hamallar da hep böyle der.”",
+  "h4": "“Kraliçenin ülkesinden doğuya deniz aşılınca yine Wa ülkeleri varmış. Demek başkentin doğusunda deniz var.”",
+  "h5": "“Kraliçeye boyun eğmeyen Kunu, onun sınırının güneyinde. Başkentin güneyinde bir ülkeye daha yer olmalı.”",
+  "buyP": "Pazarda ipeği serince insanlar toplandı. Tercüman fiyatta anlaştı; pirinç, kuru balık ve fasulye paketlendi.",
+  "restP": "Ateşin çevresinde karnınızı doyurdunuz, ayaklarınızı ovup uyudunuz. Şafakta herkesin yüzüne güç gelmişti.",
+  "restH": "İlaç da işe yaradı. {p}: hastalığı geçti.",
+  "campP": "Ekip derede balık tuttu, kırda ot topladı. Akşama sepetler dolmuştu.",
+  "campB": "Tekneden oltaları sarkıtıp bütün gün balık tuttunuz.",
   "title": "Yamatai Yolu: Kraliçenin Kayıp Başkenti",
   "start": "Yola çık",
   "cont": "Devam et",
@@ -320,7 +333,7 @@
   ],
   [
    "Yiyecek, güç, ipek, güven",
-   "Yiyecek günde 1 azalır; bitince güç düşer. Güç tükenirse iki gün kaybedersiniz. İpek alışveriş ve pazarlıkta kullanılır. Güven, köylülerin size inancıdır."
+   "Yiyecek günde 1 azalır; bitince güç düşer. Güç tükenirse iki gün kaybedersiniz. İpek alışveriş ve pazarlıkta kullanılır. Güven, köylülerin size inancıdır. Güven arttıkça pazarda daha çok yiyecek alır, köyde dinlenince daha çok güç toplarsın. 55 ve üstünde, araştırma yaparken başkentle ilgili ipuçları da duyarsın."
   ],
   [
    "Fırtına ve haydutlar",

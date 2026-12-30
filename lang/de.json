@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Was die Leute erzählen",
+  "hintNo": "Die Dorfleute sprechen ungern über die Hauptstadt. Bei Vertrauen {n} vielleicht schon.",
+  "trP": "Die Dorfleute vertrauen euch: {n} mehr",
+  "h1": "„Von der Kommandantur bis zum Land der Königin sind es über 12.000 Li, bis Fumi 10.700. Bleiben gut 1.300.“",
+  "h2": "„Mein Vater sagte, die Stadt der Königin liege südlich der Länder im Norden.“",
+  "h3": "„Zehn Tage zu Wasser, ein Monat über Land. Das sagen Schiffer und Träger gleichermaßen.“",
+  "h4": "„Fährt man vom Land der Königin nach Osten übers Meer, kommen weitere Länder der Wa. Östlich der Hauptstadt muss also Meer sein.“",
+  "h5": "„Kunu, das der Königin nicht gehorcht, liegt südlich ihrer Grenze. Südlich der Hauptstadt muss noch Platz für ein Land sein.“",
+  "buyP": "Du breitest die Seide auf dem Markt aus, und Leute strömen herbei. Der Dolmetscher handelt den Preis aus; Reis, Trockenfisch und Bohnen werden eingepackt.",
+  "restP": "Ihr esst am Feuer, reibt euch die müden Füße und schlaft. Am Morgen sehen alle kräftiger aus.",
+  "restH": "Auch die Arznei hat gewirkt. {p}: wieder gesund.",
+  "campP": "Die Gruppe fischte im Bach und sammelte Kräuter auf den Wiesen. Am Abend waren die Körbe voll.",
+  "campB": "Ihr warft vom Boot die Leinen aus und fischtet den ganzen Tag.",
   "title": "Der Weg nach Yamatai: Die verlorene Königin",
   "start": "Reise beginnen",
   "cont": "Weiterspielen",
@@ -320,7 +333,7 @@
   ],
   [
    "Essen, Kraft, Seide, Vertrauen",
-   "Der Proviant sinkt täglich um 1. Ist er aufgebraucht, schwindet die Kraft. Ohne Kraft verlierst du zwei Tage. Seide dient zum Kaufen und Verhandeln. Vertrauen ist das Ansehen bei den Dorfleuten."
+   "Der Proviant sinkt täglich um 1. Ist er aufgebraucht, schwindet die Kraft. Ohne Kraft verlierst du zwei Tage. Seide dient zum Kaufen und Verhandeln. Vertrauen ist das Ansehen bei den Dorfleuten. Je höher das Vertrauen, desto mehr Essen gibt es auf dem Markt und desto mehr Kraft bringt die Rast im Dorf. Ab 55 hört ihr beim Erkunden auch Hinweise auf die Hauptstadt."
   ],
   [
    "Stürme und Räuber",

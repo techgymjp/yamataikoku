@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Lo que cuenta la gente",
+  "hintNo": "Los aldeanos no quieren hablar de la capital. Con {n} de confianza quizá lo hagan.",
+  "trP": "Los aldeanos confían en ti: {n} más",
+  "h1": "«Dicen que de la comandancia al país de la reina hay más de 12 000 li, y 10 700 hasta Fumi. Quedan unos 1300.»",
+  "h2": "«Mi padre decía que la capital de la reina está al sur de los países del norte.»",
+  "h3": "«Diez días por agua, un mes por tierra. Barqueros y porteadores dicen lo mismo.»",
+  "h4": "«Si cruzas el mar al este del país de la reina, hay más países de los wa. Al este de la capital debe de haber mar.»",
+  "h5": "«Kunu, que no obedece a la reina, está al sur de su frontera. Al sur de la capital debe de caber otro país.»",
+  "buyP": "Extiendes la seda en el mercado y se reúne la gente. El intérprete acuerda el precio y os cargan arroz, pescado seco y judías.",
+  "restP": "Coméis junto al fuego, os frotáis los pies y dormís. Al amanecer todos tienen mejor cara.",
+  "restH": "La medicina también hizo efecto. {p}: enfermedad curada.",
+  "campP": "El grupo pescó en el río y recogió hierbas en el campo. Al anochecer las cestas estaban llenas.",
+  "campB": "Echasteis los sedales desde el barco y pescasteis todo el día.",
   "title": "Camino a Yamatai: la capital perdida",
   "start": "Partir",
   "cont": "Continuar",
@@ -320,7 +333,7 @@
   ],
   [
    "Comida, ánimo, seda, confianza",
-   "La comida baja 1 cada día; si se acaba, decae el ánimo. Si el ánimo se agota, pierdes dos días. La seda sirve para comprar y negociar. La confianza es la fe que los aldeanos tienen en ti."
+   "La comida baja 1 cada día; si se acaba, decae el ánimo. Si el ánimo se agota, pierdes dos días. La seda sirve para comprar y negociar. La confianza es la fe que los aldeanos tienen en ti. Cuanta más confianza, más comida obtienes en el mercado y más ánimo recuperas al descansar en una aldea. Con 55 o más, al explorar también oirás pistas sobre la capital."
   ],
   [
    "Tormentas y asaltos",

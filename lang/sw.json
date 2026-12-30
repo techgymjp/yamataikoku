@@ -1,5 +1,18 @@
 {
  "ui": {
+  "hintT": "Wasemavyo wanakijiji",
+  "hintNo": "Wanakijiji hawapendi kuzungumzia mji mkuu. Imani ikifika {n}, huenda wakasema.",
+  "trP": "Wanakijiji wanakuamini: {n} zaidi",
+  "h1": "“Wanasema kutoka mkoani hadi nchi ya malkia ni zaidi ya li 12,000, na hadi Fumi ni 10,700. Zinabaki kama 1,300.”",
+  "h2": "“Baba alisema mji wa malkia uko kusini mwa nchi za kaskazini.”",
+  "h3": "“Siku kumi kwa maji, mwezi mmoja nchi kavu. Mabaharia na wapagazi wote husema hivyo.”",
+  "h4": "“Ukivuka bahari mashariki mwa nchi ya malkia, kuna nchi nyingine za Wa. Basi mashariki mwa mji mkuu lazima kuna bahari.”",
+  "h5": "“Kunu isiyomtii malkia iko kusini mwa mpaka wake. Kusini mwa mji mkuu lazima kuna nafasi ya nchi nyingine.”",
+  "buyP": "Unatandaza hariri sokoni na watu wanakusanyika. Mkalimani anakubaliana bei, kisha mchele, samaki wakavu na maharage vinafungwa.",
+  "restP": "Mnakula kando ya moto, mnakanda miguu na kulala. Alfajiri nyuso zote zina nguvu tena.",
+  "restH": "Dawa ya tabibu pia imefanya kazi. {p} amepona.",
+  "campP": "Kikosi kilivua samaki mtoni na kuchuma mboga mashambani. Jioni vikapu vilikuwa vimejaa.",
+  "campB": "Mlishusha ndoano kutoka kwenye mashua na kuvua samaki siku nzima.",
   "title": "Njia ya Yamatai: Mji Uliopotea wa Malkia",
   "start": "Anza safari",
   "cont": "Endelea",
@@ -320,7 +333,7 @@
   ],
   [
    "Chakula, nguvu, hariri, imani",
-   "Chakula hupungua 1 kila siku; kikiisha, nguvu hushuka. Nguvu zikiisha unapoteza siku mbili. Hariri ni ya kununulia na kujadiliana. Imani ni uaminifu wa wanakijiji kwako."
+   "Chakula hupungua 1 kila siku; kikiisha, nguvu hushuka. Nguvu zikiisha unapoteza siku mbili. Hariri ni ya kununulia na kujadiliana. Imani ni uaminifu wa wanakijiji kwako. Imani ikiwa juu, unapata chakula zaidi sokoni na nguvu zaidi ukipumzika kijijini. Ikifika 55 au zaidi, ukichunguza utasikia pia dalili za mji mkuu."
   ],
   [
    "Dhoruba na majambazi",
