@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "App Android (Google Play)",
   "hintT": "Quello che dice la gente",
   "hintNo": "Gli abitanti non parlano volentieri della capitale. Con fiducia {n}, forse lo faranno.",
   "trP": "Gli abitanti si fidano di te: {n} in più",

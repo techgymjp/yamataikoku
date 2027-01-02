@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "App para Android (Google Play)",
   "hintT": "O que o povo conta",
   "hintNo": "Os aldeões evitam falar da capital. Com {n} de confiança, talvez falem.",
   "trP": "Os aldeões confiam em você: {n} a mais",

@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Ứng dụng Android (Google Play)",
   "hintT": "Lời kể của dân làng",
   "hintNo": "Dân làng ngại nói về kinh đô. Khi lòng tin đạt {n}, có lẽ họ sẽ kể.",
   "trP": "Dân làng tin tưởng bạn: thêm {n}",

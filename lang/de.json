@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Android-App (Google Play)",
   "hintT": "Was die Leute erzählen",
   "hintNo": "Die Dorfleute sprechen ungern über die Hauptstadt. Bei Vertrauen {n} vielleicht schon.",
   "trP": "Die Dorfleute vertrauen euch: {n} mehr",

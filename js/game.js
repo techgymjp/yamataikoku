@@ -304,6 +304,8 @@ function judge() {
   return { km, li, br, k, a: k.reduce((x, v) => x + v, 0) / 2, near, nd: kmBetween(p, SITES[near]), nb: bearing(SITES[near], p), th: th[1] < 26 ? th[0] : '', stop: !phase2() };
 }
 const place = r => r.nd < 7 ? t('resAt', { p: now(r.near) }) : t('resNear', { p: now(r.near), d: d8(r.nb), n: Math.round(r.nd) });
+let store = () => '';   // アプリの案内は Web 版だけ。次の行はアプリに同梱するとき取り除かれる
+store = () => Ads.app ? '' : `<a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=jp.techgym.yamataikoku">${t('store')}</a>`;   // @web-only
 function report() {
   const r = S.res, f = flags[flags.length - 1], url = `${URL0}?f=${f.lon},${f.lat}`, all = Object.keys(TEXT).length;
   const txt = t('shareText', { p: place(r), s: Math.round(S.sea), l: Math.round(S.land), a: r.a, b: 6 }) + (S.redo ? ` ${t('redoN', { n: S.redo })}` : '') + '\n#techgym', K = [[t('k1'), t('k1r', { n: num(r.km), m: Math.round(r.li) })], [t('k2'), t('k2r', { d: d8(r.br) })], [t('k3'), t('k34r', { n: S.sea.toFixed(1) })], [t('k4'), t('k34r', { n: S.land.toFixed(1) })], [t('k5'), ''], [t('k6'), '']];
@@ -312,7 +314,7 @@ function report() {
     <h3>${t('resFit', { a: r.a, b: 6 })}</h3><ul class="fit">${K.map(([a, b], i) => `<li><i class="k${r.k[i]}">${t(['no', 'near', 'yes'][r.k[i]])}</i><span><b>${a}</b>${b ? `<br><span class="small">${b}</span>` : ''}</span></li>`).join('')}</ul>
     <h3>${t('resTheory')}</h3><p>${r.th ? `<b>${L.theory[r.th][0]}</b><br>${L.theory[r.th][1]}` : t('resNoTheory')}</p>
     <p class="small" style="margin-top:12px">${t('resDist')} ${num(S.km)}km　${t('resNotes')} ${Object.keys(S.lore).length}/${all}${S.redo ? `　${t('redoN', { n: S.redo })}` : ''}</p>
-    <div class="acts"><button id="zk">${t('zukT')}<small>${t('zukN', zukN())}</small></button></div><h3>${t('after')}</h3>${slips(TEXT.sonogo.o)}<p>${L.text.sonogo[1]}</p><p class="small" style="margin-top:12px">${t('resOpen')}</p>`, a: [[t('viewMap'), done], [t('playAgain'), () => ad(() => begin(fresh()))], [t('toTitle'), () => ad(toTitle)]] });
+    <div class="acts"><button id="zk">${t('zukT')}<small>${t('zukN', zukN())}</small></button>${store()}</div><h3>${t('after')}</h3>${slips(TEXT.sonogo.o)}<p>${L.text.sonogo[1]}</p><p class="small" style="margin-top:12px">${t('resOpen')}</p>`, a: [[t('viewMap'), done], [t('playAgain'), () => ad(() => begin(fresh()))], [t('toTitle'), () => ad(toTitle)]] });
   dlg.querySelector('[data-i="0"]').classList.remove('main');
   const copy = async () => { try { await navigator.clipboard.writeText(txt + '\n' + url); toast(t('copied')); $('cp').textContent = t('copied'); } catch { prompt(t('copy'), txt + '\n' + url); } };
   $('sh').onclick = async () => { const P = Ads.plug('Share'); if (P) { try { await P.share({ text: txt, url }); } catch {} } else if (navigator.share) { try { await navigator.share({ text: txt, url }); } catch (e) { if (e.name !== 'AbortError') copy(); } } else copy(); }; $('cp').onclick = copy; $('zk').onclick = () => { snd.play('tap'); dlg.close(); zukan(); dlg.querySelector('.acts [data-i]').onclick = () => { dlg.close(); report(); }; };

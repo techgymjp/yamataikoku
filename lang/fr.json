@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Appli Android (Google Play)",
   "hintT": "Ce que disent les villageois",
   "hintNo": "Les villageois hésitent à parler de la capitale. Avec {n} de confiance, ils le feraient peut-être.",
   "trP": "Les villageois vous font confiance : {n} de plus",

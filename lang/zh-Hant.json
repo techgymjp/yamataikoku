@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Android 版（Google Play）",
   "hintT": "村人的話",
   "hintNo": "村人不願多談都城的事。信任達到{n}，或許就肯說了。",
   "trP": "村人十分信任你們，多得{n}",

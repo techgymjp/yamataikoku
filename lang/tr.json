@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Android uygulaması (Google Play)",
   "hintT": "Köylülerin anlattıkları",
   "hintNo": "Köylüler başkentten söz etmek istemiyor. Güven {n} olursa anlatabilirler.",
   "trP": "Köylüler size güveniyor: {n} fazla",

@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "App para Android (Google Play)",
   "hintT": "Lo que cuenta la gente",
   "hintNo": "Los aldeanos no quieren hablar de la capital. Con {n} de confianza quizá lo hagan.",
   "trP": "Los aldeanos confían en ti: {n} más",

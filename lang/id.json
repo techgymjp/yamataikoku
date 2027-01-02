@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Aplikasi Android (Google Play)",
   "hintT": "Cerita warga",
   "hintNo": "Warga enggan bicara soal ibu kota. Jika kepercayaan {n}, mungkin mereka mau.",
   "trP": "Warga percaya padamu: tambahan {n}",

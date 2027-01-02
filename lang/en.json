@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Android app (Google Play)",
   "hintT": "What villagers say",
   "hintNo": "The villagers are wary of speaking about the capital. With trust at {n}, they might.",
   "trP": "The villagers trust you: {n} extra",

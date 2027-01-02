@@ -1,5 +1,6 @@
 {
  "ui": {
+  "store": "Programu ya Android (Google Play)",
   "hintT": "Wasemavyo wanakijiji",
   "hintNo": "Wanakijiji hawapendi kuzungumzia mji mkuu. Imani ikifika {n}, huenda wakasema.",
   "trP": "Wanakijiji wanakuamini: {n} zaidi",
